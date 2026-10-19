@@ -1,0 +1,602 @@
+.concept-one {
+  background: #191d17;
+  color: #e8e5da;
+  --nav-bg: #191d17;
+}
+.header-one {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  color: #eee9da;
+  border-bottom: 1px solid #ddd8b91c;
+}
+.header-one .brand {
+  font-family: var(--serif);
+  padding: 8px 0;
+  font-size: 36px;
+}
+.header-one .brand > .moment-mark {
+  position: absolute;
+  width: 86px;
+  height: 86px;
+  top: -15px;
+  left: 27px;
+  opacity: 0.24;
+}
+.header-one nav {
+  color: #dedec9;
+}
+.one-hero {
+  position: relative;
+  isolation: isolate;
+  min-height: max(780px, 100svh);
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+.one-hero-photo {
+  position: absolute;
+  inset: 0 0 0 26%;
+  z-index: -3;
+}
+.one-hero-photo img {
+  object-position: 57% 52%;
+}
+.one-hero-shade {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background:
+    linear-gradient(
+      90deg,
+      #141b13 0%,
+      #141b13ee 21%,
+      #141b1399 43%,
+      #141b1300 76%
+    ),
+    linear-gradient(
+      0deg,
+      #141b13ed 0%,
+      transparent 24%,
+      transparent 75%,
+      #10180e55 100%
+    );
+}
+.hero-clock {
+  position: absolute;
+  left: 1.5%;
+  top: 22%;
+  width: min(45vw, 620px);
+  opacity: 0.075;
+  color: #c1bd95;
+  z-index: -1;
+}
+.one-hero-content {
+  padding: 165px 8.5% 160px;
+  width: 100%;
+  animation: enter 1.3s ease both;
+}
+.one-hero-content .eyebrow {
+  color: #b8bba0;
+  font-size: 9px;
+  letter-spacing: 0.19em;
+}
+.one-hero h1 {
+  font-family: var(--serif);
+  font-size: clamp(88px, 9vw, 145px);
+  font-weight: 400;
+  letter-spacing: -0.04em;
+  line-height: 0.84;
+  margin: 35px 0;
+  max-width: 820px;
+}
+.one-hero h1 em {
+  color: #d3d3b5;
+}
+.one-hero-content > p {
+  font-size: 13px;
+  line-height: 1.9;
+  color: #c5c9b7;
+}
+.one-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 42px;
+  border: 1px solid #bbb89470;
+  padding: 18px 23px;
+  font-size: 10px;
+  transition: background 0.3s;
+}
+.one-button:hover {
+  background: #aaa77a18;
+}
+.one-button .arrow {
+  width: 20px;
+  height: 20px;
+}
+.one-hero-content .one-button {
+  margin-top: 35px;
+}
+.one-hero-bottom {
+  position: absolute;
+  bottom: 33px;
+  left: 5%;
+  right: 5%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  border-top: 1px solid #ddd8b930;
+  padding-top: 23px;
+  color: #b9bda4;
+  font-size: 7px;
+  letter-spacing: 0.1em;
+}
+.one-hero-bottom a {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+  letter-spacing: 0;
+  font-size: 9px;
+}
+.one-hero-bottom a > span {
+  font-size: 16px;
+}
+.one-philosophy {
+  background: #eae6db;
+  color: #343a2d;
+  display: grid;
+  grid-template-columns: 1fr 2.4fr;
+  gap: 6%;
+}
+.one-section-index .moment-mark {
+  width: 105px;
+  margin-top: 80px;
+  color: #8b9370;
+}
+.one-philosophy h2 {
+  font-family: var(--serif);
+  font-size: clamp(54px, 5.2vw, 80px);
+  font-weight: 400;
+  line-height: 0.97;
+  letter-spacing: -0.035em;
+}
+.one-philosophy h2 em {
+  color: #7b8360;
+}
+.one-philosophy-body {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 45px;
+  margin: 40px 0 15px;
+  max-width: 650px;
+}
+.one-philosophy-body p {
+  font-size: 13px;
+  line-height: 1.9;
+  color: #666d5d;
+}
+.one-philosophy .text-link {
+  font-size: 10px;
+  margin-top: 12px;
+}
+.one-collection {
+  background: #24271f;
+}
+.one-collection .section-heading h2 {
+  font-family: var(--serif);
+  font-size: clamp(50px, 5.3vw, 80px);
+  font-weight: 400;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  margin-top: 20px;
+}
+.one-collection .section-heading h2 em {
+  color: #bbbea0;
+}
+.one-collection .section-heading > p {
+  color: #b4baa5;
+}
+.collection-one .collection-tools {
+  border-color: #d9d8bd30;
+}
+.collection-one .product-grid {
+  grid-template-columns: 1fr 1fr 0.83fr;
+  gap: 30px;
+}
+.collection-one .product-matcha-ritual {
+  margin-top: 85px;
+}
+.collection-one .product-caption h3 {
+  font-family: var(--serif);
+  font-size: clamp(25px, 2.5vw, 38px);
+  letter-spacing: -0.035em;
+  line-height: 1;
+  margin: 10px 0;
+}
+.collection-one .product-type {
+  display: none;
+}
+.collection-one .product-image {
+  aspect-ratio: 3/4;
+}
+.collection-one .product-matcha-ritual .product-image {
+  aspect-ratio: 1/1.1;
+}
+.collection-one .product-matcha-ritual .photo img {
+  filter: saturate(0.75) brightness(0.86);
+}
+.dialog-one h2 {
+  font-family: var(--serif);
+  font-size: 56px;
+  font-weight: 400;
+}
+.one-ritual {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 650px;
+  background: #1a2018;
+}
+.one-ritual-image {
+  min-height: 650px;
+}
+.one-ritual-image img {
+  object-position: 37% 50%;
+  filter: saturate(0.76) brightness(0.86);
+}
+.one-ritual-copy {
+  padding: 90px 14%;
+}
+.one-small-orbit {
+  display: block;
+  font-size: 50px;
+  font-family: var(--serif);
+  margin: 35px 0 22px;
+  color: #a8b18c;
+  line-height: 1;
+}
+.one-ritual h2 {
+  font-family: var(--serif);
+  font-size: clamp(35px, 3.7vw, 57px);
+  font-weight: 400;
+  letter-spacing: -0.035em;
+  line-height: 1.03;
+  margin-bottom: 30px;
+}
+.one-ritual h2 em {
+  color: #bdc4a8;
+}
+.one-ritual p {
+  font-size: 13px;
+  line-height: 1.9;
+  color: #b3bda5;
+  margin-top: 17px;
+  max-width: 310px;
+}
+.one-ritual .text-link {
+  margin-top: 30px;
+  color: #d0d5bd;
+  font-size: 10px;
+  gap: 25px;
+}
+.one-space {
+  position: relative;
+  min-height: 680px;
+  display: flex;
+  align-items: end;
+  isolation: isolate;
+}
+.one-space > .photo {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+}
+.one-space-shade {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(90deg, #111910c4 0%, #11191055 50%, transparent 85%),
+    linear-gradient(0deg, #111910bb 0%, transparent 60%);
+}
+.one-space-copy {
+  padding: 90px 8.5%;
+}
+.one-space h2 {
+  font-family: var(--serif);
+  font-size: clamp(60px, 7vw, 110px);
+  font-weight: 400;
+  line-height: 0.9;
+  letter-spacing: -0.04em;
+  margin: 27px 0;
+}
+.one-space-copy > p {
+  font-size: 11px;
+  line-height: 1.9;
+  color: #c8cbb8;
+}
+.atmosphere-caption {
+  position: absolute;
+  bottom: 21px;
+  right: 5%;
+  font-size: 6px;
+  letter-spacing: 0.13em;
+  color: #d2d2bd;
+}
+.one-visit {
+  background: #e6e3d6;
+  color: #353f2c;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.one-visit > .moment-mark {
+  width: 100px;
+  margin: 33px auto 28px;
+  color: #8c9673;
+}
+.one-visit h2 {
+  font-family: var(--serif);
+  font-size: clamp(60px, 6.5vw, 100px);
+  font-weight: 400;
+  line-height: 0.94;
+  letter-spacing: -0.045em;
+}
+.one-visit h2 em {
+  color: #7a8560;
+}
+.one-visit > p {
+  font-size: 11px;
+  margin: 30px 0;
+  color: #616c54;
+}
+.one-visit .one-button {
+  border-color: #353f2c65;
+}
+.visit-note {
+  display: block;
+  font-size: 8px;
+  opacity: 0.6;
+  line-height: 1.8;
+  margin-top: 26px;
+}
+.footer-one {
+  background: #171d15;
+  color: #c2c8b1;
+}
+.footer-one .footer-brand {
+  font-family: var(--serif);
+}
+.footer-one .footer-bottom {
+  border-color: #c2c8b140;
+}
+@media (min-width: 1700px) {
+  .one-hero {
+    min-height: 940px;
+  }
+  .one-hero-content {
+    padding-left: 10%;
+  }
+}
+@media (max-width: 1000px) {
+  .one-hero {
+    min-height: 800px;
+  }
+  .one-hero h1 {
+    font-size: 100px;
+  }
+  .one-hero-photo {
+    left: 15%;
+  }
+  .one-hero-shade {
+    background:
+      linear-gradient(
+        90deg,
+        #141b13f9 0%,
+        #141b13e6 20%,
+        #141b1388 50%,
+        #141b1315 100%
+      ),
+      linear-gradient(0deg, #141b13ee 0%, transparent 35%);
+  }
+  .one-hero-bottom > span:last-child {
+    display: none;
+  }
+  .one-philosophy {
+    grid-template-columns: 0.8fr 2fr;
+    gap: 5%;
+  }
+  .one-philosophy-body {
+    gap: 25px;
+  }
+  .collection-one .product-grid {
+    gap: 20px;
+  }
+  .one-ritual-copy {
+    padding: 70px 11%;
+  }
+  .one-ritual,
+  .one-ritual-image {
+    min-height: 610px;
+  }
+  .one-ritual .text-link {
+    gap: 15px;
+    font-size: 9px;
+  }
+  .one-space {
+    min-height: 600px;
+  }
+}
+@media (max-width: 760px) {
+  .header-one .brand {
+    font-size: 30px;
+  }
+  .header-one .brand > .moment-mark {
+    width: 72px;
+    height: 72px;
+    top: -12px;
+    left: 24px;
+  }
+  .one-hero {
+    min-height: 820px;
+    align-items: end;
+  }
+  .one-hero-photo {
+    inset: 0 0 28% 0;
+  }
+  .one-hero-photo img {
+    object-position: 61% 30%;
+  }
+  .one-hero-shade {
+    background: linear-gradient(
+      0deg,
+      #141b13 0%,
+      #141b13 21%,
+      #141b13d9 40%,
+      #141b1300 72%,
+      #141b1377 100%
+    );
+  }
+  .hero-clock {
+    left: auto;
+    right: 5%;
+    top: 18%;
+    width: 62%;
+    opacity: 0.12;
+  }
+  .one-hero-content {
+    padding: 350px 7% 120px;
+  }
+  .one-hero-content .eyebrow {
+    font-size: 7px;
+    letter-spacing: 0.12em;
+  }
+  .one-hero h1 {
+    font-size: clamp(70px, 16.7vw, 108px);
+    margin: 24px 0;
+    line-height: 0.88;
+  }
+  .one-hero-content > p {
+    font-size: 12px;
+  }
+  .one-hero-content .one-button {
+    margin-top: 26px;
+  }
+  .one-button {
+    padding: 15px 19px;
+    gap: 35px;
+  }
+  .one-hero-bottom {
+    bottom: 25px;
+    left: 7%;
+    right: 7%;
+    padding-top: 20px;
+    font-size: 6px;
+  }
+  .one-hero-bottom a {
+    font-size: 8px;
+    gap: 12px;
+  }
+  .one-philosophy {
+    display: block;
+  }
+  .one-section-index .moment-mark {
+    display: none;
+  }
+  .one-philosophy-copy {
+    margin-top: 30px;
+  }
+  .one-philosophy h2 {
+    font-size: clamp(49px, 11.6vw, 72px);
+  }
+  .one-philosophy-body {
+    margin: 28px 0 12px;
+    gap: 22px;
+  }
+  .one-philosophy-body p {
+    font-size: 12px;
+    line-height: 1.9;
+  }
+  .one-collection .section-heading h2 {
+    font-size: clamp(47px, 11vw, 70px);
+  }
+  .collection-one .product-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 35px 15px;
+  }
+  .collection-one .product-matcha-ritual {
+    margin-top: 0;
+  }
+  .collection-one .product-caption h3 {
+    font-size: 27px;
+  }
+  .collection-one .product-matcha-ritual .product-image {
+    aspect-ratio: 3/2;
+  }
+  .collection-one .product-matcha-ritual .product-caption h3 {
+    font-size: 34px;
+  }
+  .one-ritual {
+    grid-template-columns: 1fr;
+  }
+  .one-ritual-image {
+    height: 360px;
+    min-height: 0;
+  }
+  .one-ritual-image img {
+    object-position: 40% 45%;
+  }
+  .one-ritual-copy {
+    padding: 55px 7% 65px;
+  }
+  .one-small-orbit {
+    margin: 24px 0;
+    font-size: 43px;
+  }
+  .one-ritual h2 {
+    font-size: clamp(39px, 9vw, 60px);
+  }
+  .one-ritual p {
+    max-width: 400px;
+    font-size: 12px;
+  }
+  .one-ritual .text-link {
+    font-size: 10px;
+    gap: 35px;
+  }
+  .one-space {
+    min-height: 580px;
+  }
+  .one-space > .photo img {
+    object-position: 65% 50%;
+  }
+  .one-space-copy {
+    padding: 60px 7%;
+  }
+  .one-space h2 {
+    font-size: clamp(56px, 13vw, 85px);
+  }
+  .one-space-copy > p {
+    font-size: 10px;
+  }
+  .atmosphere-caption {
+    left: 7%;
+    right: auto;
+    font-size: 5px;
+  }
+  .one-visit h2 {
+    font-size: clamp(48px, 12vw, 72px);
+  }
+  .one-visit > p {
+    font-size: 10px;
+  }
+  .one-visit > .moment-mark {
+    width: 80px;
+    margin: 25px auto;
+  }
+  .visit-note {
+    font-size: 7px;
+  }
+}

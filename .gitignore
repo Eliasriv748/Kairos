@@ -1,0 +1,10 @@
+node_modules/
+.next/
+out/
+qa/*.png
+*.tsbuildinfo
+.env*
+
+/*.webp
+/*.jxl
+qa/
