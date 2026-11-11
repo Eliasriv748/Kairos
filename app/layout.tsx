@@ -1,13 +1,20 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import "./coin.css";
+import "./responsive.css";
+import "./palette.css";
+import { env } from "@/lib/env";
 export const metadata: Metadata = {
   title: {
-    default: "KAIROS — Digital Experience Exploration",
+    default: "KAIROS — Tea, Fragrance & Meaningful Moments",
     template: "%s | KAIROS",
   },
   description:
-    "Two creative directions for KAIROS. A tea-inspired boutique of fragrance, ritual, and considered objects.",
-  robots: { index: false, follow: false },
+    "Japanese-inspired tea and niche fragrance. A new meeting of ritual and sensory discovery in New York City.",
+  metadataBase: new URL(env().SITE_URL),
+  openGraph: { type: "website", siteName: "Kairos", locale: "en_US" },
+  icons: { icon: "/assets/kairos-mark.svg" },
+  robots: { index: env().COMMERCE_PROVIDER !== "demo", follow: true },
 };
 export default function RootLayout({
   children,

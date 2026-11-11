@@ -4,6 +4,11 @@ out/
 qa/*.png
 *.tsbuildinfo
 .env*
+!.env.example
+data/
+public/uploads/
+test-results/
+playwright-report/
 
 /*.webp
 /*.jxl

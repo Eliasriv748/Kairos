@@ -1,0 +1,11 @@
+# The Coin · identity and assets
+
+Saturated crimson `#C41425` and near-black `#111111` are the dominant surfaces. The landing screen is a minimal crimson canvas with the large stacked bronze medallions as the navigation hub, without editorial copy, banners or a footer. White `#F5F2ED` and bronze `#A87952` are accents. Hovering or keyboard-focusing a tier lifts its lid and lights its label white. Photography remains on the destination pages.
+
+The original emblem has three vertically stacked reliefs: Matcha, Fragrance and About. Each tier is a real keyboard/touch link with a visible name. Its bronze lid lifts above a fixed dark base on hover or keyboard focus, and its label glows white. Reduced-motion users receive the selected state without animated transitions. No vapor, loading gate or introductory sequence is used.
+
+`public/assets/kairos-mark.svg` is the small static silhouette for favicon/social use. `public/assets/kairos-mark-monochrome.svg` is the one-ink version for embossing, packaging, cups, bags and stationery. Supply vector originals to the fabricator; determine minimum stroke/gap sizes and embossing depth with physical proofs. Do not simulate metallic gradients on one-color production files. The mark is an original design, not an assertion of trademark clearance; commission clearance before manufacturing.
+
+Typography uses self-hosted Cormorant Garamond (display, regular and italic) and Manrope (legible body text), both under the SIL Open Font License. Font assets were already present locally and are retained solely as openly licensed type resources, not as the earlier project’s visual direction. Upstream sources: [Cormorant](https://github.com/CatharsisFonts/Cormorant), [Manrope](https://github.com/sharanda/manrope). Include their license notices when distributing the font files; local copies are in `public/licenses/`.
+
+No new product photos have been generated. All new site product and editorial slots are intentional placeholders. Shopify product images populate from the Storefront API; local and Stripe images can be assigned in administration. Earlier project imagery remains unused in the workspace and must not be assumed cleared for this project. Replace placeholders only with imagery approved by the owner and update descriptive alt text where appropriate.
