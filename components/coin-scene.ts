@@ -33,9 +33,9 @@ export function createCoinScene(
     renderer.setClearColor(0x000000, 0);
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.35;
+    renderer.toneMappingExposure = 0.85;
     renderer.shadowMap.enabled = true;
-    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    renderer.shadowMap.type = THREE.PCFShadowMap;
     const scene = new THREE.Scene();
     const camera = new THREE.OrthographicCamera(
       -2.02,
@@ -56,9 +56,9 @@ export function createCoinScene(
     studio.dispose();
     pmrem.dispose();
     scene.environment = environment.texture;
-    scene.environmentIntensity = 0.85;
-    scene.add(new THREE.HemisphereLight(0xfff1db, 0x46332c, 1.6));
-    const key = new THREE.DirectionalLight(0xfff3dc, 4);
+    scene.environmentIntensity = 0.6;
+    scene.add(new THREE.HemisphereLight(0xfff1db, 0x46332c, 0.25));
+    const key = new THREE.DirectionalLight(0xfff3dc, 1.5);
     key.position.set(-3, 5, 7);
     key.castShadow = true;
     key.shadow.mapSize.set(1024, 1024);
@@ -74,14 +74,14 @@ export function createCoinScene(
     key.shadow.normalBias = 0.02;
     key.shadow.radius = 4;
     scene.add(key);
-    const rim = new THREE.DirectionalLight(0xffffff, 1.4);
+    const rim = new THREE.DirectionalLight(0xffffff, 0.35);
     rim.position.set(4, 1, 3);
     scene.add(rim);
     const shadow = new THREE.Mesh(
       keep(new THREE.PlaneGeometry(12, 12)),
-      keep(new THREE.ShadowMaterial({ opacity: 0.24 })),
+      keep(new THREE.ShadowMaterial({ opacity: 0.14 })),
     );
-    shadow.position.z = -0.24;
+    shadow.position.z = -0.16;
     shadow.receiveShadow = true;
     scene.add(shadow);
 
@@ -111,14 +111,22 @@ export function createCoinScene(
       bump.fillStyle = `rgba(40,40,40,${random() * 0.12})`;
       bump.fillRect(x, y, 4 + random() * 18, 0.5);
     }
-    for (const context of [ctx, bump]) {
-      context.scale(3, 3);
-      context.textAlign = "center";
-      context.textBaseline = "middle";
-      context.fillStyle = context === ctx ? "#493720" : "#242424";
-      context.strokeStyle = context === ctx ? "#7a613c" : "#626262";
-      context.lineWidth = 0.7;
-      for (const tier of coinTiers) {
+    // Each lid gets its own detail maps. A shared atlas leaked neighboring
+    // outlines onto overlapping faces and made the rims look doubled.
+    const lidMaterials = coinTiers.map((tier) => {
+      const colorCanvas = surface.cloneNode() as HTMLCanvasElement;
+      const depthCanvas = relief.cloneNode() as HTMLCanvasElement;
+      const colorContext = colorCanvas.getContext("2d")!;
+      const depthContext = depthCanvas.getContext("2d")!;
+      colorContext.drawImage(surface, 0, 0);
+      depthContext.drawImage(relief, 0, 0);
+      for (const context of [colorContext, depthContext]) {
+        context.scale(3, 3);
+        context.textAlign = "center";
+        context.textBaseline = "middle";
+        context.fillStyle = context === colorContext ? "#302315" : "#242424";
+        context.strokeStyle = context === colorContext ? "#725533" : "#626262";
+        context.lineWidth = 0.7;
         context.stroke(new Path2D(tier.inner));
         context.font = "500 8px Manrope, sans-serif";
         context.fillText(tier.n, 170, tier.y - 20);
@@ -131,25 +139,25 @@ export function createCoinScene(
         context.lineTo(190, tier.y + 24);
         context.stroke();
       }
-    }
-    const map = keep(new THREE.CanvasTexture(surface));
-    map.colorSpace = THREE.SRGBColorSpace;
-    const bumpMap = keep(new THREE.CanvasTexture(relief));
-    map.anisotropy = Math.min(4, renderer.capabilities.getMaxAnisotropy());
-    const brass = keep(
-      new THREE.MeshStandardMaterial({
-        map,
-        bumpMap,
-        bumpScale: 0.012,
-        metalness: 0.86,
-        roughness: 0.43,
-      }),
-    );
+      const map = keep(new THREE.CanvasTexture(colorCanvas));
+      map.colorSpace = THREE.SRGBColorSpace;
+      const bumpMap = keep(new THREE.CanvasTexture(depthCanvas));
+      map.anisotropy = Math.min(4, renderer.capabilities.getMaxAnisotropy());
+      return keep(
+        new THREE.MeshStandardMaterial({
+          map,
+          bumpMap,
+          bumpScale: 0.008,
+          metalness: 1,
+          roughness: 0.55,
+        }),
+      );
+    });
     const edge = keep(
       new THREE.MeshStandardMaterial({
         color: 0xbda16c,
         metalness: 0.9,
-        roughness: 0.32,
+        roughness: 0.45,
       }),
     );
     const dark = keep(
@@ -162,14 +170,14 @@ export function createCoinScene(
     const loader = new SVGLoader();
     const lids: THREE.Mesh[] = [];
     for (const [index, tier] of coinTiers.entries()) {
-      // Keep overlapping tiers on distinct depth planes to avoid z-fighting.
+      // Separate silhouettes vertically, including the bevel and hover travel.
       const tierGroup = new THREE.Group();
-      tierGroup.position.z = index * 0.14;
+      tierGroup.position.y = -tier.offsetY / 100;
       object.add(tierGroup);
       const parsed = loader.parse(
         `<svg xmlns="http://www.w3.org/2000/svg"><path d="${tier.d}"/></svg>`,
       );
-      const points = SVGLoader.createShapes(parsed.paths[0])[0].getPoints(48);
+      const points = parsed.paths[0].toShapes()[0].getPoints(48);
       const shape = new THREE.Shape(
         points.map(
           (p) => new THREE.Vector2((p.x - 170) / 100, (230 - p.y) / 100),
@@ -200,7 +208,7 @@ export function createCoinScene(
       base.castShadow = true;
       base.receiveShadow = true;
       tierGroup.add(base);
-      const lid = new THREE.Mesh(geometry, [brass, edge]);
+      const lid = new THREE.Mesh(geometry, [lidMaterials[index], edge]);
       lid.castShadow = true;
       lid.receiveShadow = true;
       tierGroup.add(lid);

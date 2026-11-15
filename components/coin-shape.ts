@@ -4,6 +4,7 @@ export const coinTiers = [
     href: "/matcha",
     name: "MATCHA",
     n: "01",
+    offsetY: -52,
     d: "M170 24C227 24 267 75 267 126C267 171 229 199 170 199S73 171 73 126C73 75 113 24 170 24Z",
     y: 123,
     inner:
@@ -13,6 +14,7 @@ export const coinTiers = [
     href: "/fragrance",
     name: "FRAGRANCE",
     n: "02",
+    offsetY: 0,
     d: "M67 174C98 160 126 173 170 173S242 160 273 174C301 188 313 220 307 248C301 288 244 304 170 304S39 288 33 248C27 220 39 188 67 174Z",
     y: 241,
     inner:
@@ -22,6 +24,7 @@ export const coinTiers = [
     href: "/about",
     name: "ABOUT",
     n: "03",
+    offsetY: 52,
     d: "M62 284C93 273 121 285 170 285S247 273 278 284C314 301 330 342 313 378C294 418 243 438 170 438S46 418 27 378C10 342 26 301 62 284Z",
     y: 360,
     inner:

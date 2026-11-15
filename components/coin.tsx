@@ -56,7 +56,7 @@ export function Coin() {
           </linearGradient>
         </defs>
         {coinTiers.map((tier) => (
-          <g key={tier.href}>
+          <g key={tier.href} transform={`translate(0 ${tier.offsetY})`}>
             <path
               d={tier.d}
               transform="translate(0 8)"
