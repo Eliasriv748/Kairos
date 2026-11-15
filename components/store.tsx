@@ -40,6 +40,17 @@ export function StoreShell({
   const [count, setCount] = useState(0);
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
+  const gallery = /^\/(fragrance|discovery|shop|products)(?:\/|$)/.test(
+    pathname,
+  );
+  const tea = /^\/(matcha|reservations)(?:\/|$)/.test(pathname);
+  const theme = hub
+    ? " is-hub"
+    : gallery
+      ? " theme-gallery"
+      : tea
+        ? " theme-tea"
+        : "";
   const refresh = useCallback(async () => {
     try {
       const cart: CartView = await api("cart");
@@ -61,7 +72,7 @@ export function StoreShell({
   }, []);
   return (
     <CartContext value={{ count, refresh }}>
-      <div className={`kairos${hub ? " is-hub" : ""}`}>
+      <div className={`kairos${theme}`}>
         {!hub && (
           <div className="announcement">
             {settings.announcement}{" "}
