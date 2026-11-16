@@ -4,7 +4,11 @@ import { dirname, resolve } from "node:path";
 import { randomUUID } from "node:crypto";
 import { env } from "./env";
 import { sampleBrands, sampleProducts, quizQuestions } from "./catalog";
-import { defaultSettings, defaultFaq } from "./content";
+import {
+  defaultSettings,
+  defaultFaq,
+  defaultFragranceFeatures,
+} from "./content";
 
 let connection: DatabaseSync | undefined;
 export function db() {
@@ -68,6 +72,7 @@ export function db() {
         approvedPolicies: false,
       },
       brands: sampleBrands,
+      fragranceFeatures: defaultFragranceFeatures,
       quiz: quizQuestions,
       sections: [
         {

@@ -54,6 +54,17 @@ const question = z.object({
     .max(6),
 });
 export const contentSchemas = {
+  fragranceFeatures: z
+    .array(
+      z.object({
+        kind: z.enum(["brand", "product"]),
+        target: slug,
+        image: z.union([image, z.literal("")]),
+        focus: z.enum(["top", "center", "bottom"]),
+        after: z.number().int().min(0).max(10000),
+      }),
+    )
+    .max(8),
   settings: z.object({
     announcement: text.max(200),
     opening: text.max(250),

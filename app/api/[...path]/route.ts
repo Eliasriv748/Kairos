@@ -12,9 +12,10 @@ import {
   requireAdmin,
   verifyPassword,
 } from "@/lib/security";
-import { audit, db, transaction, queueMail } from "@/lib/db";
+import { audit, content, db, transaction, queueMail } from "@/lib/db";
 import {
   cartView,
+  catalog,
   checkout,
   getCart,
   processStripeEvent,
@@ -29,7 +30,7 @@ import {
   reservationSchema,
   slotSchema,
 } from "@/lib/validation";
-import type { Item } from "@/lib/catalog";
+import type { Brand, Item } from "@/lib/catalog";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -69,6 +70,23 @@ export async function GET(_request: Request, context: Context) {
   try {
     if (path === "cart") return ok(await cartView(await getCart()));
     if (path === "reservations") return ok(availableSlots());
+    if (path === "admin/fragrance-feature-targets") {
+      if (!(await admin()))
+        return NextResponse.json(
+          { error: "Authentication required" },
+          { status: 401 },
+        );
+      const products = await catalog();
+      return ok({
+        brand: content<Brand[]>("brands").map(({ slug, name }) => ({
+          slug,
+          name,
+        })),
+        product: products
+          .filter((item) => item.category === "fragrance")
+          .map(({ slug, name }) => ({ slug, name })),
+      });
+    }
     if (path === "admin") {
       const user = await admin();
       if (!user) return ok({ authenticated: false });
@@ -236,6 +254,7 @@ export async function POST(request: Request, context: Context) {
               "about",
               "flags",
               "brands",
+              "fragranceFeatures",
               "menu",
               "quiz",
               "policies",

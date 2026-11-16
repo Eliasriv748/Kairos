@@ -67,6 +67,7 @@ try {
     "/matcha/menu",
     "/matcha/products",
     "/fragrance",
+    "/fragrance/a-z",
     "/fragrance/brands",
     "/fragrance/brands/study-01",
     "/fragrance/brands/study-02",
@@ -180,6 +181,17 @@ try {
       await entrance.focus();
       await page.keyboard.press("Enter");
       await page.waitForURL(base + "/" + category);
+      if (category === "fragrance") {
+        assert.notEqual(
+          await page
+            .locator("#bookcase")
+            .evaluate((room) => getComputedStyle(room).backgroundColor),
+          await page
+            .locator("#perfumes")
+            .evaluate((catalog) => getComputedStyle(catalog).backgroundColor),
+        );
+        continue;
+      }
       assert.equal(
         await page
           .locator(".storefront")
@@ -202,6 +214,35 @@ try {
         .click();
       await page.waitForURL(base + "/fragrance");
     }
+    await page.goto(base + "/fragrance");
+    await page.getByRole("button", { name: "Open navigation" }).click();
+    await page
+      .locator("#k-navigation")
+      .getByRole("link", { name: "Matcha" })
+      .waitFor();
+    await page.keyboard.press("Escape");
+    const fragranceSearch = page.getByRole("searchbox", {
+      name: "Search houses and perfumes",
+    });
+    await fragranceSearch.fill("Study No. 01");
+    await page
+      .getByRole("search")
+      .getByRole("link", { name: "Study No. 01", exact: true })
+      .waitFor();
+    await page
+      .getByRole("search")
+      .getByRole("link", { name: /The Green Hour/ })
+      .waitFor();
+    await fragranceSearch.press("Escape");
+    await page.getByRole("link", { name: /Shop all fragrances/ }).click();
+    await page.waitForURL(base + "/fragrance#perfumes");
+    await page.getByText("Filters", { exact: true }).click();
+    await page
+      .getByLabel("Scent family", { exact: true })
+      .selectOption("woody");
+    assert.equal(await page.locator("#perfumes .k-product").count(), 1);
+    await page.getByRole("button", { name: "Clear filters" }).click();
+    assert.equal(await page.locator("#perfumes .k-product").count(), 3);
     await page.goto(base + "/shop");
     await page.getByLabel("Search the collection").fill("green hour");
     await page.waitForFunction(
@@ -327,6 +368,8 @@ try {
     });
   let r = await request.get(base + "/api/admin");
   assert.deepEqual(await r.json(), { authenticated: false });
+  r = await request.get(base + "/api/admin/fragrance-feature-targets");
+  assert.equal(r.status(), 401);
   r = await post("admin/inventory", { variantId: "tea-01-30", stock: 999 });
   assert.equal(r.status(), 401);
   r = await request.post(base + "/api/cart", {
@@ -344,6 +387,32 @@ try {
   assert.equal(r.status(), 200);
   const admin = await (await request.get(base + "/api/admin")).json();
   assert(admin.authenticated);
+  const featurePage = await context.newPage();
+  await featurePage.goto(base + "/admin");
+  await featurePage
+    .getByText("Fragrance catalog features", { exact: true })
+    .click();
+  await featurePage.getByLabel("Feature type").selectOption("product");
+  await featurePage
+    .getByLabel("Perfume", { exact: true })
+    .selectOption("slow-embers");
+  await featurePage.getByLabel("Crop focus").selectOption("top");
+  await featurePage
+    .getByRole("button", { name: "Save fragrance features" })
+    .click();
+  await featurePage.getByText("Saved.", { exact: true }).waitFor();
+  await featurePage.goto(base + "/fragrance#perfumes");
+  const featuredPerfume = featurePage.locator(
+    '#perfumes a[href="/products/slow-embers"]',
+  );
+  assert.equal(await featuredPerfume.count(), 1);
+  assert.match(
+    await featuredPerfume
+      .locator("img")
+      .evaluate((img) => img.style.objectPosition),
+    /top$/,
+  );
+  await featurePage.close();
   const shareImage = await request.get(base + "/opengraph-image");
   assert.equal(shareImage.status(), 200);
   assert(shareImage.headers()["content-type"].includes("image/png"));

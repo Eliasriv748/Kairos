@@ -3,7 +3,12 @@ import {
   FragranceBookcase,
   FragranceIndex,
 } from "@/components/fragrance-bookcase";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
+import {
+  FragranceCatalog,
+  FragranceSearch,
+} from "@/components/fragrance-storefront";
+import fragranceStyles from "@/components/fragrance-storefront.module.css";
 import { Suspense } from "react";
 import type { Metadata } from "next";
 import { content, db } from "@/lib/db";
@@ -23,6 +28,7 @@ import type {
   FutureSection,
   SiteSettings,
   HomeContent,
+  FragranceFeature,
 } from "@/lib/content";
 import {
   ImageSlot,
@@ -111,101 +117,103 @@ export default async function Page({ params }: Props) {
   const segments = (await params).slug;
   const path = segments.join("/");
   const provider = env().COMMERCE_PROVIDER;
-  if (path === "matcha" || path === "fragrance") {
-    const tea = path === "matcha";
+  if (path === "fragrance/brands") redirect("/fragrance#bookcase");
+  if (path === "fragrance/products") redirect("/fragrance#perfumes");
+  if (path === "fragrance") {
+    const brands = content<Brand[]>("brands");
+    const products = (await catalog()).filter(
+      (product) => product.category === "fragrance",
+    );
     return (
       <main id="main">
-        <section className={`landing-hero ${tea ? "" : "scent-landing"}`}>
+        <section
+          id="bookcase"
+          className={fragranceStyles.room}
+          aria-labelledby="fragrance-title"
+        >
+          <h1 id="fragrance-title">Fragrance</h1>
+          <FragranceSearch
+            brands={brands.map(({ name, slug }) => ({ name, slug }))}
+            products={products.map(({ name, slug, brand, notes }) => ({
+              name,
+              slug,
+              brand,
+              notes,
+            }))}
+          />
+          <a className={fragranceStyles.jump} href="#perfumes">
+            Shop all fragrances <span aria-hidden="true">↓</span>
+          </a>
+          <FragranceBookcase brands={brands} />
+        </section>
+        <FragranceCatalog
+          brands={brands.map(({ name, slug, image }) => ({
+            name,
+            slug,
+            image,
+          }))}
+          products={products}
+          features={content<FragranceFeature[]>("fragranceFeatures")}
+        />
+      </main>
+    );
+  }
+  if (path === "matcha") {
+    return (
+      <main id="main">
+        <section className="landing-hero">
           <div>
-            <span className="k-label">
-              {tea
-                ? "01 / The taste of presence"
-                : "02 / The memory of a moment"}
-            </span>
+            <span className="k-label">01 / The taste of presence</span>
             <h1>
-              {tea ? (
-                <>
-                  The everyday,
-                  <br />
-                  <em>made ritual.</em>
-                </>
-              ) : (
-                <>
-                  A feeling,
-                  <br />
-                  <em>held in scent.</em>
-                </>
-              )}
+              The everyday,
+              <br />
+              <em>made ritual.</em>
             </h1>
             <p>
-              {tea
-                ? "A small gesture of attention. A bowl of matcha, thoughtfully prepared. Discover the tea side of Kairos."
-                : "Tea-inspired compositions and independent points of view. A collection to explore slowly, one story at a time."}
+              A small gesture of attention. A bowl of matcha, thoughtfully
+              prepared. Discover the tea side of Kairos.
             </p>
-            <Link className="k-button primary" href={`/${path}/products`}>
-              {tea ? "Explore the tea collection" : "Explore fragrance"} ↗
+            <Link className="k-button primary" href="/matcha/products">
+              Explore the tea collection ↗
             </Link>
-            <Link
-              className="k-link"
-              href={tea ? "/matcha/menu" : "/fragrance/brands"}
-            >
-              {tea ? "View the tea menu" : "Meet the houses"} ↗
+            <Link className="k-link" href="/matcha/menu">
+              View the tea menu ↗
             </Link>
           </div>
           <ImageSlot
-            src={content<HomeContent>("home")[tea ? "teaImage" : "scentImage"]}
-            alt={tea ? "Matcha and a bamboo whisk" : "Fragrance image slot"}
+            src={content<HomeContent>("home").teaImage}
+            alt="Matcha and a bamboo whisk"
             priority
           />
         </section>
         <section className="k-section">
           <div className="section-top">
             <div>
-              <span className="k-label">
-                {tea ? "The tea edit" : "The fragrance edit"}
-              </span>
+              <span className="k-label">The tea edit</span>
               <h2>
-                {tea ? (
-                  <>
-                    A slower kind of <em>discovery.</em>
-                  </>
-                ) : (
-                  <>
-                    Compositions with <em>character.</em>
-                  </>
-                )}
+                A slower kind of <em>discovery.</em>
               </h2>
             </div>
           </div>
           <CatalogGrid
             products={(await catalog()).filter(
-              (p) => p.category === (tea ? "matcha" : "fragrance"),
+              (product) => product.category === "matcha",
             )}
           />
         </section>
         <section className="quiet-note">
-          <span className="k-label">
-            {tea ? "In good company" : "Begin with yourself"}
-          </span>
-          <h2>
-            {tea
-              ? "From cup to composition."
-              : "There is no single right scent."}
-          </h2>
-          <p>
-            {tea
-              ? "Follow the notes of tea into our fragrance collection."
-              : "A few instincts can open a new direction. Let our discovery guide introduce you."}
-          </p>
-          <Link className="k-link" href={tea ? "/fragrance" : "/discovery"}>
-            {tea ? "Discover fragrance" : "Find your scent"} ↗
+          <span className="k-label">In good company</span>
+          <h2>From cup to composition.</h2>
+          <p>Follow the notes of tea into our fragrance collection.</p>
+          <Link className="k-link" href="/fragrance">
+            Discover fragrance ↗
           </Link>
         </section>
       </main>
     );
   }
   if (
-    ["shop", "matcha/products", "fragrance/products"].includes(path) ||
+    ["shop", "matcha/products"].includes(path) ||
     segments[0] === "collections"
   ) {
     const items =
@@ -238,13 +246,7 @@ export default async function Page({ params }: Props) {
         )}
         <CatalogGrid
           products={items}
-          category={
-            path.startsWith("matcha")
-              ? "matcha"
-              : path.startsWith("fragrance")
-                ? "fragrance"
-                : undefined
-          }
+          category={path.startsWith("matcha") ? "matcha" : undefined}
         />
       </main>
     );
@@ -276,25 +278,13 @@ export default async function Page({ params }: Props) {
         </Link>
       </main>
     );
-  if (path === "fragrance/brands" || path === "fragrance/a-z") {
-    const isIndex = path === "fragrance/a-z";
-    const brands = content<Brand[]>("brands");
-
+  if (path === "fragrance/a-z")
     return (
       <main id="main" className="k-page">
-        <Intro
-          eyebrow="Fragrance"
-          title={isIndex ? "Brands A–Z" : "The fragrance bookcase."}
-          copy={isIndex ? undefined : "Open a book to meet the house."}
-        />
-        {isIndex ? (
-          <FragranceIndex brands={brands} />
-        ) : (
-          <FragranceBookcase brands={brands} />
-        )}
+        <Intro eyebrow="Fragrance" title="Brands A–Z" />
+        <FragranceIndex brands={content<Brand[]>("brands")} />
       </main>
     );
-  }
   if (
     segments[0] === "fragrance" &&
     segments[1] === "brands" &&

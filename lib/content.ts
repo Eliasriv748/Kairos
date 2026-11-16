@@ -7,6 +7,22 @@ export const defaultSettings = {
   hours: "Hours to be announced.",
 };
 export type SiteSettings = typeof defaultSettings;
+export type FragranceFeature = {
+  kind: "brand" | "product";
+  target: string;
+  image: string;
+  focus: "top" | "center" | "bottom";
+  after: number;
+};
+export const defaultFragranceFeatures: FragranceFeature[] = [
+  {
+    kind: "brand",
+    target: "study-01",
+    image: "/assets/fragrance-editorial.webp",
+    focus: "center",
+    after: 0,
+  },
+];
 export const defaultFaq = [
   {
     question: "What is Kairos?",
