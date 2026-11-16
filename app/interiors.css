@@ -1,0 +1,189 @@
+/* Shared storefront palette. */
+.kairos {
+  --crimson: #781e29;
+  --bronze: #a38a5c;
+}
+.kairos.storefront {
+  --kairos-red: #892627;
+  --room-bg: var(--kairos-red);
+  --room-surface: #651b25;
+  --room-ink: #fff5e8;
+  --room-muted: #e8cfc5;
+  --room-accent: #e0c498;
+  --room-line: #b26f70;
+  --room-recess: #451820;
+  --room-selected: #4d1921;
+  --room-field: #571b25;
+  --room-hover: #f4dfbe;
+}
+.kairos.storefront.theme-fragrance,
+.kairos.storefront:has([data-product-category="fragrance"]),
+.storefront .home-room-fragrance {
+  --room-bg: #faf8f3;
+  --room-surface: #f0ece3;
+  --room-ink: #292724;
+  --room-muted: #686157;
+  --room-accent: #795f34;
+  --room-line: #d1c7b6;
+  --room-recess: #eee7dc;
+  --room-selected: #e8dfcf;
+  --room-field: #fffdf8;
+  --room-hover: var(--kairos-red);
+}
+.kairos.storefront.theme-about,
+.storefront .home-room-about {
+  --room-bg: #292724;
+  --room-surface: #36332f;
+  --room-ink: #fff5e8;
+  --room-muted: #ddd5cb;
+  --room-accent: #e0c498;
+  --room-line: #756d62;
+  --room-recess: #201e1c;
+  --room-selected: #403b35;
+  --room-field: #211f1d;
+  --room-hover: #f4dfbe;
+}
+.kairos.storefront {
+  background: var(--room-bg);
+  color: var(--room-ink);
+  --muted: var(--room-muted);
+  --surface: var(--room-surface);
+  --line: var(--room-line);
+}
+.storefront .k-header {
+  border-bottom: 1px solid var(--room-line);
+}
+.storefront .k-header nav a:is(:hover, [aria-current]) {
+  color: var(--room-hover);
+  border-color: var(--room-accent);
+}
+.storefront .k-bag > span {
+  border-color: var(--room-accent);
+}
+.storefront main :is(p, label, .breadcrumb, .result-count) {
+  color: var(--room-muted);
+}
+.storefront
+  main
+  :is(em, .k-label, .fine-print, .demo-note, .notes span, .price small) {
+  color: var(--room-accent) !important;
+}
+.storefront main :is(.scent-landing, .landing-hero) {
+  background: var(--room-bg);
+}
+.storefront main :is(.quiet-note, .brand-table, .empty-state) {
+  background: var(--room-surface);
+}
+.storefront main :is(.k-image, .image-placeholder) {
+  background: var(--room-recess);
+  border-color: var(--room-line);
+  color: var(--room-muted);
+}
+.storefront main .image-placeholder small {
+  color: var(--room-muted);
+}
+.storefront main :is(input, select, textarea) {
+  background: var(--room-field);
+  border-color: var(--room-line);
+  color: var(--room-ink);
+}
+.storefront select {
+  color-scheme: dark;
+}
+.storefront:is(.theme-fragrance, :has([data-product-category="fragrance"]))
+  select {
+  color-scheme: light;
+}
+.storefront:is(.theme-fragrance, :has([data-product-category="fragrance"]))
+  :focus-visible {
+  outline-color: var(--kairos-red);
+}
+.storefront
+  main
+  :is(.catalog-tools, details, .tea-menu article, .quiz-choice, .notes span) {
+  border-color: var(--room-line);
+}
+.storefront main :is(.k-button, .k-link, .text-button) {
+  color: var(--room-ink);
+  border-color: var(--room-accent);
+}
+.storefront main .k-button.primary {
+  background: #241f1c;
+  border-color: var(--room-accent);
+  color: #fff5e8;
+}
+.storefront main .k-button:hover:not(:disabled) {
+  background: #292724;
+  color: #fff5e8;
+  border-color: #292724;
+}
+.storefront main .k-button.light {
+  background: #faf8f3;
+  color: #781e29;
+}
+.storefront main .purchase .price {
+  color: var(--room-ink);
+}
+.storefront main .k-product:hover h3 {
+  color: var(--room-hover);
+}
+.storefront main .quiz-choice.selected {
+  background: var(--room-selected);
+  border-color: var(--room-accent);
+}
+.storefront main .quiz-choice small {
+  color: var(--room-muted);
+}
+.storefront main .notice {
+  background: var(--room-surface);
+  color: var(--room-ink) !important;
+}
+.storefront main .form-success {
+  background: var(--room-surface);
+}
+.storefront .k-footer p,
+.storefront .k-footer :is(.footer-intro > span, .footer-bottomline) {
+  color: var(--room-muted);
+}
+.storefront .k-footer .k-label {
+  color: var(--room-accent);
+}
+.storefront .k-footer a:hover {
+  color: var(--room-hover);
+}
+/* Recessed red display niches echo the upstairs wall cabinets. */
+.storefront .brand-plate {
+  border-radius: 0;
+  background: var(--kairos-red);
+  border: 1px solid #a38a5c;
+  box-shadow:
+    inset 0 0 0 12px #b69b7033,
+    inset 0 0 0 13px #c8ae7a55;
+}
+.storefront .brand-plate span {
+  color: #f5eee3;
+}
+.storefront .brand-place > .k-label {
+  color: var(--room-accent);
+}
+.storefront .product-frame {
+  border-bottom: 2px solid var(--room-accent);
+}
+
+.storefront :is(.announcement, .k-footer) {
+  background: var(--room-bg);
+  color: var(--room-ink);
+  border-color: var(--room-line);
+}
+.storefront .k-footer :is(.footer-intro, .footer-bottomline) {
+  border-color: var(--room-line);
+}
+.storefront .announcement {
+  border-bottom: 1px solid var(--room-line);
+}
+@media print {
+  .kairos.storefront {
+    background: white;
+    color: black;
+  }
+}

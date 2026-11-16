@@ -10,7 +10,7 @@ export async function generateMetadata() {
 export default function Page() {
   return (
     <StoreShell hub settings={content<SiteSettings>("settings")}>
-      <Home />
+      <Home content={content<HomeContent>("home")} />
     </StoreShell>
   );
 }
