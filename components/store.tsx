@@ -40,6 +40,9 @@ export function StoreShell({
   const [count, setCount] = useState(0);
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
+  const compactNav =
+    pathname === "/fragrance" || pathname.startsWith("/fragrance/");
+  const fragranceLanding = pathname === "/fragrance";
   const roomTheme = /^\/(fragrance|discovery)(?:\/|$)/.test(pathname)
     ? " theme-fragrance"
     : pathname === "/about"
@@ -66,8 +69,10 @@ export function StoreShell({
   }, []);
   return (
     <CartContext value={{ count, refresh }}>
-      <div className={`kairos storefront${hub ? " is-hub" : roomTheme}`}>
-        {!hub && (
+      <div
+        className={`kairos storefront${hub ? " is-hub" : roomTheme}${compactNav ? " has-fragrance-menu" : ""}${fragranceLanding ? " is-fragrance-landing" : ""}`}
+      >
+        {!hub && !fragranceLanding && (
           <div className="announcement">
             {settings.announcement}{" "}
             <span>
@@ -75,17 +80,49 @@ export function StoreShell({
             </span>
           </div>
         )}
-        <header className="k-header">
-          <Link className="k-wordmark" href="/" aria-label="Kairos home">
-            KAIROS<span>A MOMENT, CONSIDERED</span>
+        <header
+          className="k-header"
+          onKeyDown={(event) => {
+            if (compactNav && open && event.key === "Escape") {
+              setOpen(false);
+              event.currentTarget
+                .querySelector<HTMLButtonElement>(".k-menu")
+                ?.focus();
+            }
+          }}
+        >
+          <Link
+            className="k-wordmark"
+            href="/"
+            aria-label="Kairos home"
+            onClick={() => setOpen(false)}
+          >
+            KAIROS{!compactNav && <span>A MOMENT, CONSIDERED</span>}
           </Link>
           <button
             className="k-menu"
             aria-expanded={open}
             aria-controls="k-navigation"
+            aria-label={
+              compactNav
+                ? open
+                  ? "Close navigation"
+                  : "Open navigation"
+                : undefined
+            }
             onClick={() => setOpen(!open)}
           >
-            {open ? "Close −" : "Menu +"}
+            {compactNav ? (
+              <span className="k-menu-lines" aria-hidden="true">
+                <i />
+                <i />
+                <i />
+              </span>
+            ) : open ? (
+              "Close −"
+            ) : (
+              "Menu +"
+            )}
           </button>
           <nav
             id="k-navigation"
@@ -141,7 +178,6 @@ export function StoreShell({
                 <span className="k-label">Explore</span>
                 <Link href="/matcha">Matcha & tea</Link>
                 <Link href="/fragrance">Fragrance</Link>
-                <Link href="/fragrance/brands">The houses</Link>
                 <Link href="/discovery">Find your scent</Link>
               </div>
               <div>
@@ -179,11 +215,15 @@ export function ImageSlot({
   alt,
   priority = false,
   className = "",
+  focus = "center",
+  sizes = "(max-width:760px) 100vw, 50vw",
 }: {
   src: string;
   alt: string;
   priority?: boolean;
   className?: string;
+  focus?: "top" | "center" | "bottom";
+  sizes?: string;
 }) {
   return (
     <div className={`k-image ${className}`}>
@@ -200,29 +240,53 @@ export function ImageSlot({
           src={src}
           alt={alt}
           fill
-          sizes="(max-width:760px) 100vw, 50vw"
+          sizes={sizes}
+          style={focus === "center" ? undefined : { objectPosition: focus }}
           priority={priority}
         />
       )}
     </div>
   );
 }
-export function ProductCard({ product }: { product: Item }) {
+export function ProductCard({
+  product,
+  editorial = false,
+}: {
+  product: Item;
+  editorial?: boolean;
+}) {
   const v = product.variants[0];
   return (
     <Link className="k-product" href={`/products/${product.slug}`}>
       <div className="product-frame">
-        <ImageSlot src={product.image} alt={product.name} />
-        <span className="product-badge">
-          {product.demo
-            ? "Demo selection"
-            : product.variants.some((v) => v.available)
-              ? "Discover"
-              : "Unavailable"}
-        </span>
-        <span className="product-arrow" aria-hidden="true">
-          ↗
-        </span>
+        <ImageSlot
+          src={product.image}
+          alt={product.name}
+          sizes={
+            editorial
+              ? "(max-width: 760px) 48vw, (max-width: 1050px) 30vw, 23vw"
+              : undefined
+          }
+        />
+        {!editorial ? (
+          <>
+            <span className="product-badge">
+              {product.demo
+                ? "Demo selection"
+                : product.variants.some((v) => v.available)
+                  ? "Discover"
+                  : "Unavailable"}
+            </span>
+            <span className="product-arrow" aria-hidden="true">
+              ↗
+            </span>
+          </>
+        ) : (
+          !product.demo &&
+          !product.variants.some((variant) => variant.available) && (
+            <span className="product-badge">Unavailable</span>
+          )
+        )}
       </div>
       <div className="product-meta">
         <span className="k-label">{product.brand}</span>
@@ -232,7 +296,7 @@ export function ProductCard({ product }: { product: Item }) {
         </span>
       </div>
       <h3>{product.name}</h3>
-      <p>{product.notes.join(" · ")}</p>
+      {!editorial && <p>{product.notes.join(" · ")}</p>}
     </Link>
   );
 }

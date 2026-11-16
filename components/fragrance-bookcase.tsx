@@ -130,7 +130,7 @@ export function FragranceIndex({ brands }: { brands: Brand[] }) {
   return (
     <>
       <nav className={styles.indexLinks} aria-label="Fragrance navigation">
-        <Link className="k-link" href="/fragrance/brands">
+        <Link className="k-link" href="/fragrance#bookcase">
           Back to the bookcase
         </Link>
         <Link className="k-link" href="/">

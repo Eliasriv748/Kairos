@@ -2,6 +2,8 @@
 import { useEffect, useState } from "react";
 import { api } from "./store";
 import type { Item } from "@/lib/catalog";
+import { menuCategory, type MenuEntry } from "@/lib/content";
+import { FragranceFeatureEditor } from "./fragrance-feature-editor";
 type Value = string | number | boolean | Value[] | { [key: string]: Value };
 type Row = Record<string, string | number | null>;
 type State = {
@@ -380,18 +382,35 @@ export function Admin() {
               </p>
             )}
           </div>
-          {data.content.map((c) => (
-            <details key={`${c.key}-${c.version}`}>
-              <summary>{title(c.key)}</summary>
-              <Editor
-                label={c.key}
+          {data.content.map((c) =>
+            c.key === "fragranceFeatures" ? (
+              <FragranceFeatureEditor
+                key={`${c.key}-${c.version}`}
                 value={JSON.parse(c.value)}
                 save={(value) =>
                   save("content", { key: c.key, value, version: c.version })
                 }
               />
-            </details>
-          ))}
+            ) : (
+              <details key={`${c.key}-${c.version}`}>
+                <summary>{title(c.key)}</summary>
+                <Editor
+                  label={c.key}
+                  value={
+                    c.key === "menu"
+                      ? (JSON.parse(c.value) as MenuEntry[]).map((entry) => ({
+                          ...entry,
+                          category: menuCategory(entry),
+                        }))
+                      : JSON.parse(c.value)
+                  }
+                  save={(value) =>
+                    save("content", { key: c.key, value, version: c.version })
+                  }
+                />
+              </details>
+            ),
+          )}
         </>
       )}
       {tab === "products" &&

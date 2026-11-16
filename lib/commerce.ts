@@ -93,6 +93,11 @@ function normalize(p: ShopifyProduct): Item {
     tags: p.tags,
   };
 }
+const demoFragranceImages = new Map([
+  ["green-hour", "/assets/fragrance-green-hour.webp"],
+  ["slow-embers", "/assets/fragrance-slow-embers.webp"],
+  ["white-petal", "/assets/fragrance-white-petal.webp"],
+]);
 export async function catalog(): Promise<Item[]> {
   if (env().COMMERCE_PROVIDER === "shopify") {
     const items: Item[] = [];
@@ -122,6 +127,10 @@ export async function catalog(): Promise<Item[]> {
     const p = JSON.parse(row.data) as Item;
     return {
       ...p,
+      image:
+        p.demo && p.image === "/assets/placeholder.svg"
+          ? (demoFragranceImages.get(p.slug) ?? p.image)
+          : p.image,
       variants: p.variants.map((v) => {
         const stock = db()
           .prepare(

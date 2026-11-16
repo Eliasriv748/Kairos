@@ -1,0 +1,109 @@
+:global(.kairos.storefront):has(.page) {
+  background-image: url("/assets/matcha-paper-grain.png");
+}
+
+.page {
+  max-width: 1400px;
+  margin-inline: auto;
+  padding-top: clamp(38px, 6vw, 88px);
+}
+
+.heading {
+  margin-bottom: clamp(32px, 5.6vw, 82px);
+  text-align: center;
+}
+
+.heading h1 {
+  margin-top: 12px;
+  font-size: clamp(3.2rem, 7vw, 6.5rem);
+  line-height: 0.96;
+}
+
+.cards,
+.afterMenu {
+  max-width: 1010px;
+  margin-inline: auto;
+}
+
+.cards {
+  columns: 2;
+  column-gap: clamp(20px, 4.4vw, 58px);
+}
+
+.card {
+  break-inside: avoid;
+  margin-bottom: clamp(20px, 3vw, 36px);
+  border: 1px solid var(--room-line);
+  border-radius: 22px;
+  overflow: hidden;
+  background: var(--room-surface);
+}
+
+.card h2 {
+  padding: clamp(15px, 2.5vw, 26px) clamp(18px, 2.8vw, 32px);
+  border-bottom: 1px solid var(--room-line);
+  background: var(--room-recess);
+  font-size: clamp(2.1rem, 4vw, 3.4rem);
+  line-height: 1;
+}
+
+.card ul {
+  display: grid;
+  gap: 0;
+  margin: 0;
+  padding: 6px clamp(18px, 2.8vw, 32px);
+  list-style: none;
+}
+
+.card li {
+  padding-block: 18px;
+  overflow-wrap: anywhere;
+}
+
+.card li + li {
+  border-top: 1px solid var(--room-line);
+}
+
+.itemTitle {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 5px 12px;
+  flex-wrap: wrap;
+}
+
+.itemTitle h3 {
+  font-size: clamp(1.35rem, 2vw, 1.9rem);
+}
+.itemTitle span {
+  color: var(--room-accent);
+  font-size: 0.8rem;
+}
+.card li p {
+  margin-top: 5px;
+  font-size: 0.86rem;
+  line-height: 1.5;
+}
+
+.afterMenu {
+  margin-top: 10px;
+  text-align: center;
+}
+.afterMenu p {
+  font-size: 0.8rem;
+  line-height: 1.55;
+}
+.links {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px 28px;
+  margin-top: 22px;
+}
+
+@media (max-width: 680px) {
+  .cards {
+    columns: 1;
+  }
+}
