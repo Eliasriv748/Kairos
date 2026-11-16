@@ -4,6 +4,7 @@ import "./coin.css";
 import "./responsive.css";
 import "./palette.css";
 import "./interiors.css";
+import "./brass-home.css";
 import { env } from "@/lib/env";
 export const metadata: Metadata = {
   title: {
@@ -31,4 +32,3 @@ export default function RootLayout({
     </html>
   );
 }
-

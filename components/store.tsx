@@ -98,21 +98,33 @@ export function StoreShell({
             className={open ? "is-open" : ""}
             aria-label="Main navigation"
           >
-            {[
-              ["/matcha", "Matcha"],
-              ["/fragrance", "Fragrance"],
-              ["/about", "Our story"],
-              ["/discovery", "Find your scent"],
-            ].map(([href, name]) => (
-              <Link
-                key={href}
-                href={href}
-                aria-current={pathname.startsWith(href) ? "page" : undefined}
-                onClick={() => setOpen(false)}
-              >
-                {name}
-              </Link>
-            ))}
+            {hub
+              ? [
+                  ["#matcha", "Matcha"],
+                  ["#fragrance", "Fragrance"],
+                  ["#about", "About"],
+                ].map(([href, name]) => (
+                  <a key={href} href={href} onClick={() => setOpen(false)}>
+                    {name}
+                  </a>
+                ))
+              : [
+                  ["/matcha", "Matcha"],
+                  ["/fragrance", "Fragrance"],
+                  ["/about", "Our story"],
+                  ["/discovery", "Find your scent"],
+                ].map(([href, name]) => (
+                  <Link
+                    key={href}
+                    href={href}
+                    aria-current={
+                      pathname.startsWith(href) ? "page" : undefined
+                    }
+                    onClick={() => setOpen(false)}
+                  >
+                    {name}
+                  </Link>
+                ))}
           </nav>
           <Link className="k-bag" href="/cart" onClick={() => setOpen(false)}>
             Bag{" "}

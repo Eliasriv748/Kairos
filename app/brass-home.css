@@ -1,0 +1,327 @@
+/* Photo-based hero and scroll sections for the Kairos homepage. */
+.kairos.is-hub {
+  --red: #922828;
+  color: #fff1dc;
+  position: relative;
+}
+.is-hub .k-wordmark > span {
+  display: none;
+}
+.is-hub .k-bag {
+  margin-left: 0.5rem;
+}
+.is-hub .k-bag span {
+  border-color: #fff1dc90;
+}
+.is-hub .k-header {
+  position: absolute;
+  border: 0;
+  z-index: 3;
+  inset: 0 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: clamp(1.2rem, 3vw, 3.35rem) clamp(1.2rem, 3.7vw, 4.5rem);
+}
+.is-hub .k-header a {
+  text-decoration: none;
+}
+.is-hub .k-wordmark {
+  font: 400 clamp(2rem, 4vw, 4.1rem)/0.8 var(--serif);
+  letter-spacing: 0.14em;
+}
+.is-hub .k-header nav {
+  display: flex;
+  align-items: center;
+  margin-left: auto;
+  gap: clamp(0.9rem, 3vw, 3.9rem);
+}
+.is-hub .k-header nav a {
+  font-size: clamp(0.61rem, 0.95vw, 0.95rem);
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  padding-block: 0.7rem;
+}
+.brass-hero {
+  display: grid;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: 100svh;
+  background: var(--red);
+}
+.brass-art {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.brass-photo,
+.brass-lid {
+  position: absolute;
+  inset: 0;
+  background: url("/assets/brass-case.webp") 50% 50% / cover no-repeat;
+}
+.brass-entrances {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  z-index: 1;
+  padding-top: 6rem;
+}
+.brass-entry {
+  align-self: stretch;
+  display: grid;
+  align-items: center;
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+  padding-bottom: 6rem;
+}
+.brass-entry-matcha {
+  justify-items: start;
+  padding-left: 13.4vw;
+}
+.brass-entry-fragrance {
+  justify-items: end;
+  padding-right: 12.2vw;
+}
+.brass-entry span {
+  font: 500 clamp(1.5rem, 2.25vw, 2.6rem)/1 var(--serif);
+  transition:
+    text-shadow 0.28s ease,
+    color 0.28s ease;
+}
+.brass-entry:focus-visible {
+  outline: none;
+}
+.brass-entry:focus-visible span {
+  text-decoration: underline;
+  text-underline-offset: 0.26em;
+  text-decoration-thickness: 1px;
+}
+.brass-entry:is(:focus-visible, :active) span {
+  color: #fff8e8;
+  text-shadow:
+    0 0 8px #ffe0a895,
+    0 0 19px #ffba6250;
+}
+@media (hover: hover) {
+  .brass-entry:hover span {
+    color: #fff8e8;
+    text-shadow:
+      0 0 8px #ffe0a895,
+      0 0 19px #ffba6250;
+  }
+}
+.home-room {
+  min-height: 70svh;
+  display: grid;
+  grid-template-columns: 1fr;
+  align-items: center;
+  gap: clamp(2rem, 5vw, 6rem);
+  padding: 4.5rem clamp(1.5rem, 9vw, 10rem);
+}
+.home-room:has(.k-image) {
+  grid-template-columns: 1fr 1fr;
+}
+.home-room .k-image {
+  min-height: clamp(18rem, 32vw, 33rem);
+}
+.home-room-fragrance {
+  background: #f6f0e6;
+  color: #2c1d16;
+}
+.home-room-matcha {
+  background: #802425;
+}
+.home-room-about {
+  background: #29201a;
+}
+.home-room h2 {
+  font-size: clamp(3.3rem, 9vw, 8rem);
+  line-height: 0.9;
+}
+.home-room p {
+  color: inherit;
+  font-size: clamp(0.93rem, 1.5vw, 1.15rem);
+  margin: 1.6rem 0 2.5rem;
+}
+.home-room-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 2rem;
+}
+.home-room a {
+  min-height: 44px;
+  display: inline-flex;
+  gap: 0.65rem;
+  align-items: center;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.45rem;
+}
+@media (max-width: 680px) {
+  .is-hub .k-header {
+    align-items: start;
+  }
+  .is-hub .k-header nav {
+    flex-wrap: wrap;
+    gap: 0.18rem 0.72rem;
+    justify-content: end;
+  }
+  .is-hub .k-header nav a {
+    padding-block: 0.25rem;
+  }
+  .brass-entrances {
+    align-items: end;
+    padding-top: 0;
+  }
+  .brass-entry {
+    align-self: stretch;
+    align-items: end;
+    padding: 0 0 15svh;
+    justify-items: center;
+  }
+  .brass-entry span {
+    font-size: clamp(1.7rem, 6vw, 2.1rem);
+  }
+  .brass-art {
+    background: radial-gradient(ellipse at 50% 51%, #ad3735, #992b2b 72%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .brass-entry span,
+  .brass-lid,
+  .brass-seam {
+    transition: none !important;
+  }
+}
+.brass-art {
+  inset: 50% auto auto 50%;
+  width: max(100%, calc(100svh * 1.777));
+  aspect-ratio: 1672 / 941;
+  transform: translate(-50%, -50%);
+}
+.brass-photo,
+.brass-lid {
+  background-size: 100% 100%;
+}
+.brass-lid {
+  opacity: 0;
+  transition:
+    opacity 0.22s ease,
+    transform 0.48s cubic-bezier(0.2, 0.65, 0.3, 1);
+}
+.brass-lid-left {
+  clip-path: polygon(
+    35.6% 45.75%,
+    39.5% 29.5%,
+    42.25% 26.9%,
+    45.5% 26%,
+    48.6% 27%,
+    51.6% 30.95%,
+    49.16% 47.45%,
+    46.9% 44.7%,
+    43.5% 42.8%,
+    40.8% 42.4%,
+    38% 43.3%
+  );
+  transform-origin: 37.7% 34%;
+}
+.brass-lid-right {
+  clip-path: polygon(
+    49.12% 47.48%,
+    51.6% 30.95%,
+    54.6% 28.8%,
+    57.7% 28.65%,
+    60.8% 30.4%,
+    63.9% 36.3%,
+    62.9% 49.4%,
+    59.5% 47.35%,
+    55.8% 46.3%,
+    52.3% 46.25%
+  );
+  transform-origin: 62.4% 37%;
+}
+.brass-seams {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  inset: 0;
+}
+.brass-seam {
+  stroke: #f8ca76;
+  stroke-width: 2;
+  opacity: 0;
+  transition: opacity 0.32s ease;
+  filter: drop-shadow(0 0 3px #d88b36);
+}
+.brass-hero:has(.brass-entry-matcha:is(:focus-visible, :active))
+  :is(.brass-lid-left, .brass-seam-left),
+.brass-hero:has(.brass-entry-fragrance:is(:focus-visible, :active))
+  :is(.brass-lid-right, .brass-seam-right) {
+  opacity: 1;
+}
+.brass-hero:has(.brass-entry-matcha:is(:focus-visible, :active))
+  .brass-lid-left {
+  transform: translateY(-0.38%) rotate(-0.5deg);
+}
+.brass-hero:has(.brass-entry-fragrance:is(:focus-visible, :active))
+  .brass-lid-right {
+  transform: translateY(-0.38%) rotate(0.5deg);
+}
+@media (hover: hover) {
+  .brass-hero:has(.brass-entry-matcha:hover)
+    :is(.brass-lid-left, .brass-seam-left),
+  .brass-hero:has(.brass-entry-fragrance:hover)
+    :is(.brass-lid-right, .brass-seam-right) {
+    opacity: 1;
+  }
+  .brass-hero:has(.brass-entry-matcha:hover) .brass-lid-left {
+    transform: translateY(-0.38%) rotate(-0.5deg);
+  }
+  .brass-hero:has(.brass-entry-fragrance:hover) .brass-lid-right {
+    transform: translateY(-0.38%) rotate(0.5deg);
+  }
+}
+@media (max-width: 680px) {
+  .brass-art {
+    top: 43%;
+    width: min(250vw, calc(72svh * 1.777));
+    mask-image: linear-gradient(transparent, black 19%, black 83%, transparent);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .brass-hero .brass-art .brass-lid {
+    transform: none !important;
+  }
+}
+
+@media (max-width: 760px) {
+  .is-hub .k-header nav:not(.is-open) {
+    display: none;
+  }
+  .is-hub .k-header nav.is-open {
+    padding: 0.45rem 0.9rem;
+    background: #721d24;
+  }
+  .home-room:has(.k-image) {
+    grid-template-columns: 1fr;
+  }
+}
+@media print {
+  .is-hub .k-header {
+    display: none;
+  }
+  .brass-hero {
+    min-height: 0;
+  }
+  .brass-art {
+    display: none;
+  }
+  .brass-entrances {
+    padding: 0;
+  }
+  .brass-entry {
+    padding: 1rem;
+  }
+}
