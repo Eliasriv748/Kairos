@@ -1,3 +1,7 @@
+:global(.kairos.storefront):has(.page) {
+  background-image: url("/assets/matcha-paper-grain.png");
+}
+
 .page {
   max-width: 1400px;
   margin-inline: auto;
