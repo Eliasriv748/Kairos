@@ -158,20 +158,36 @@ try {
         ].includes(route)
       )
         await page.screenshot({
-          path: `qa/coin-${route === "/" ? "home" : route.replaceAll("/", "-").slice(1)}-${device}.png`,
+          path: `qa/kairos-${route === "/" ? "home" : route.replaceAll("/", "-").slice(1)}-${device}.png`,
           fullPage: true,
         });
       results.push({ device, route, status: 200, overflow: false });
     }
     await page.goto(base);
-    const coin = page.locator(".coin-tier").first();
-    await coin.focus();
-    assert.equal(
-      await coin.evaluate((e) => document.activeElement === e),
-      true,
-    );
-    await page.keyboard.press("Enter");
-    await page.waitForURL(base + "/matcha");
+    for (const category of ["fragrance", "matcha", "about"]) {
+      await page.goto(base);
+      const homeColor = await page
+        .locator(`#${category}`)
+        .evaluate((section) => getComputedStyle(section).backgroundColor);
+      const entrance = page.locator(
+        category === "about"
+          ? '.k-header a[href="/about"]'
+          : `.brass-entry-${category}`,
+      );
+      if (category === "about" && device === "mobile") {
+        await page.getByRole("button", { name: "Menu +" }).click();
+      }
+      await entrance.focus();
+      await page.keyboard.press("Enter");
+      await page.waitForURL(base + "/" + category);
+      assert.equal(
+        await page
+          .locator(".storefront")
+          .evaluate((store) => getComputedStyle(store).backgroundColor),
+        homeColor,
+      );
+    }
+    await page.goto(base);
     if (device === "mobile") {
       await page.getByRole("button", { name: "Menu +" }).click();
       assert.equal(
@@ -265,61 +281,41 @@ try {
   });
   const motionPage = await motionContext.newPage();
   motionPage.on("pageerror", (error) =>
-    failures.push(`coin interaction: ${error.message}`),
+    failures.push(`brass case interaction: ${error.message}`),
   );
-  await motionPage.goto(base, { waitUntil: "networkidle" });
-  assert.equal(
+  await motionPage.goto(base);
+  assert.deepEqual(
     await motionPage
-      .locator("main p, main img, .announcement, .k-footer")
-      .count(),
-    0,
-    "The landing page should contain only the medallion hub",
+      .locator(".home-room")
+      .evaluateAll((rooms) => rooms.map((room) => room.id)),
+    ["fragrance", "matcha", "about"],
   );
-  assert.equal(await motionPage.locator(".coin-tier").count(), 3);
-  await motionPage.locator(".coin-tier").first().hover();
-  await motionPage.waitForFunction(
-    () =>
-      getComputedStyle(document.querySelector(".coin-tier .coin-label"))
-        .fill === "rgb(255, 255, 255)",
-  );
-  assert.equal(await motionPage.locator("canvas, .coin-vapor").count(), 0);
-  await motionPage.waitForFunction(
-    () =>
-      new DOMMatrix(
-        getComputedStyle(document.querySelector(".coin-tier .coin-lid"))
-          .transform,
-      ).m42 < -20,
-  );
-  assert.equal(
-    await motionPage
-      .locator(".coin-chamber")
-      .first()
-      .evaluate((chamber) => getComputedStyle(chamber).transform),
-    "none",
-  );
-  await motionPage.screenshot({ path: "qa/coin-hover-desktop.png" });
+  await motionPage
+    .locator(".brass-entry-matcha")
+    .hover({ position: { x: 24, y: 250 } });
+  await motionPage.waitForFunction(() => {
+    const label = document.querySelector(".brass-entry-matcha span");
+    const lid = document.querySelector(".brass-lid-left");
+    return (
+      getComputedStyle(label).textShadow !== "none" &&
+      new DOMMatrix(getComputedStyle(lid).transform).m42 < -1
+    );
+  });
+  await motionPage.screenshot({ path: "qa/kairos-hover-desktop.png" });
   await motionPage.mouse.move(1, 1);
-  await motionPage.locator(".coin-tier").first().focus();
+  await motionPage.locator(".brass-entry-matcha").focus();
   await motionPage.keyboard.press("Tab");
-  await motionPage.waitForFunction(
-    () =>
-      getComputedStyle(
-        document.querySelectorAll(".coin-tier")[1].querySelector(".coin-label"),
-      ).fill === "rgb(255, 255, 255)",
-  );
   assert(
     await motionPage
-      .locator(".coin-tier")
-      .nth(1)
-      .evaluate((tier) => tier.matches(":focus-visible")),
+      .locator(".brass-entry-fragrance")
+      .evaluate((e) => e.matches(":focus-visible")),
   );
   await motionPage.emulateMedia({ reducedMotion: "reduce" });
   assert.equal(
     await motionPage
-      .locator(".coin-lid")
-      .nth(1)
-      .evaluate((lid) => getComputedStyle(lid).transitionDuration),
-    "0s",
+      .locator(".brass-lid-right")
+      .evaluate((lid) => getComputedStyle(lid).transform),
+    "none",
   );
   await motionContext.close();
   const context = await browser.newContext();
@@ -489,7 +485,7 @@ try {
         pages: results.length,
         results,
         interactions: [
-          "keyboard coin",
+          "keyboard homepage navigation",
           "white label glow, lifting lids and reduced-motion support",
           "touch navigation",
           "search and filters",

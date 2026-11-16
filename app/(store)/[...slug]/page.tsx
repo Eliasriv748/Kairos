@@ -1,4 +1,8 @@
 import Link from "next/link";
+import {
+  FragranceBookcase,
+  FragranceIndex,
+} from "@/components/fragrance-bookcase";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import type { Metadata } from "next";
@@ -38,7 +42,8 @@ const titles: Record<string, string> = {
   "matcha/menu": "A cup, considered",
   "matcha/products": "The tea collection",
   fragrance: "The fragrance ritual",
-  "fragrance/brands": "The houses",
+  "fragrance/brands": "The fragrance bookcase",
+  "fragrance/a-z": "Brands A–Z",
   "fragrance/products": "The fragrance collection",
   shop: "The considered collection",
   about: "Our story",
@@ -271,35 +276,25 @@ export default async function Page({ params }: Props) {
         </Link>
       </main>
     );
-  if (path === "fragrance/brands")
+  if (path === "fragrance/brands" || path === "fragrance/a-z") {
+    const isIndex = path === "fragrance/a-z";
+    const brands = content<Brand[]>("brands");
+
     return (
       <main id="main" className="k-page">
         <Intro
-          eyebrow="Distinct voices. A shared table."
-          title="The houses."
-          copy="An editorial place for each maker. Sample houses below are fictional studies, not announced partnerships."
+          eyebrow="Fragrance"
+          title={isIndex ? "Brands A–Z" : "The fragrance bookcase."}
+          copy={isIndex ? undefined : "Open a book to meet the house."}
         />
-        <div className="brand-table">
-          {content<Brand[]>("brands").map((b, i) => (
-            <Link
-              className="brand-place"
-              key={b.slug}
-              href={`/fragrance/brands/${b.slug}`}
-            >
-              <span className="k-label">
-                {String(i + 1).padStart(2, "0")} /{" "}
-                {b.demo ? "Fictional house" : "Independent perspective"}
-              </span>
-              <div className="brand-plate">
-                <span>{b.name}</span>
-              </div>
-              <h2>{b.subtitle}</h2>
-              <span className="k-link">Meet {b.name} ↗</span>
-            </Link>
-          ))}
-        </div>
+        {isIndex ? (
+          <FragranceIndex brands={brands} />
+        ) : (
+          <FragranceBookcase brands={brands} />
+        )}
       </main>
     );
+  }
   if (
     segments[0] === "fragrance" &&
     segments[1] === "brands" &&
@@ -339,7 +334,11 @@ export default async function Page({ params }: Props) {
     const product = (await catalog()).find((p) => p.slug === segments[1]);
     if (!product) notFound();
     return (
-      <main id="main" className="k-page">
+      <main
+        id="main"
+        className="k-page"
+        data-product-category={product.category}
+      >
         <nav aria-label="Breadcrumb" className="breadcrumb">
           <Link href="/shop">Collection</Link>
           <span>/</span>
