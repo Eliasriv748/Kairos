@@ -36,25 +36,34 @@
   height: 100%;
   pointer-events: none;
 }
+.medallion-render {
+  opacity: 0;
+}
 .medallion-render canvas {
   display: block;
   width: 100%;
   height: 100%;
 }
 .medallion-fallback {
-  filter: drop-shadow(8px 16px 12px #26070c55);
+  filter: drop-shadow(5px 11px 9px #26070c40);
+  mix-blend-mode: plus-lighter;
 }
 .medallion.is-rendered .medallion-fallback {
-  visibility: hidden;
+  opacity: 0;
+  transition: opacity 240ms ease;
+}
+.medallion.is-rendered .medallion-render {
+  opacity: 1;
+  transition: opacity 240ms ease;
 }
 .medallion-name {
   font: 500 13px var(--sans);
   letter-spacing: 2px;
-  fill: #493720;
+  fill: #3d2e1e;
 }
 .medallion-serial {
   font: 500 8px var(--sans);
-  fill: #493720;
+  fill: #3d2e1e;
 }
 .medallion-link {
   position: absolute;
@@ -63,18 +72,18 @@
   border-radius: 42%;
 }
 .medallion-link-0 {
-  top: 5%;
-  height: 29%;
+  top: 2.5%;
+  height: 32%;
   left: 27%;
   width: 46%;
 }
 .medallion-link-1 {
-  top: 40%;
-  height: 23%;
+  top: 38%;
+  height: 26%;
 }
 .medallion-link-2 {
-  top: 68%;
-  height: 27%;
+  top: 67%;
+  height: 32%;
   left: 12%;
   width: 76%;
 }
@@ -282,7 +291,7 @@
     display: none;
   }
   .medallion.is-rendered .medallion-fallback {
-    visibility: visible;
+    opacity: 1;
   }
   .kairos.is-hub,
   .kairos.theme-gallery,

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { coinTiers } from "./coin-shape";
+import { brassStops, coinTiers, engraving, tierFinishes } from "./coin-shape";
 import type { CoinScene } from "./coin-scene";
 
 export function Coin() {
@@ -47,47 +47,96 @@ export function Coin() {
         viewBox="-32 -42 404 546"
         aria-hidden="true"
       >
-        <defs>
-          <linearGradient id="satin-brass" x1="0" y1="0" x2="1" y2=".6">
-            <stop stopColor="#d4b887" />
-            <stop offset=".42" stopColor="#ae8c57" />
-            <stop offset=".72" stopColor="#c3a675" />
-            <stop offset="1" stopColor="#80613d" />
-          </linearGradient>
-        </defs>
-        {coinTiers.map((tier) => (
-          <g key={tier.href} transform={`translate(0 ${tier.offsetY})`}>
-            <path
-              d={tier.d}
-              transform="translate(0 8)"
-              fill="#36271c"
-              stroke="#a18352"
-            />
-            <path d={tier.d} fill="url(#satin-brass)" stroke="#e3cba1" />
-            <path
-              d={tier.inner}
-              fill="none"
-              stroke="#79613e"
-              strokeWidth=".7"
-            />
-            <text
-              x="170"
-              y={tier.y - 20}
-              textAnchor="middle"
-              className="medallion-serial"
-            >
-              {tier.n}
-            </text>
-            <text
-              x="170"
-              y={tier.y + 7}
-              textAnchor="middle"
-              className="medallion-name"
-            >
-              {tier.name}
-            </text>
-          </g>
-        ))}
+        {coinTiers.map((tier, index) => {
+          const {
+            gradient: [x1, y1, x2, y2],
+            dings,
+            scratches,
+          } = tierFinishes[index];
+          const gradientId = `satin-brass-${tier.n}`;
+          const clipId = `brass-rim-${tier.n}`;
+          return (
+            <g key={tier.href} transform={`translate(0 ${tier.offsetY})`}>
+              <defs>
+                <linearGradient
+                  id={gradientId}
+                  gradientUnits="userSpaceOnUse"
+                  x1={x1}
+                  y1={y1}
+                  x2={x2}
+                  y2={y2}
+                >
+                  {brassStops.map(([offset, color]) => (
+                    <stop key={offset} offset={offset} stopColor={color} />
+                  ))}
+                </linearGradient>
+                <clipPath id={clipId}>
+                  <path d={tier.d} />
+                </clipPath>
+              </defs>
+              <path
+                d={tier.d}
+                transform="translate(0 8)"
+                fill="#36271c"
+                stroke="#a18352"
+              />
+              <path d={tier.d} fill={`url(#${gradientId})`} stroke="#d2b581" />
+              <g clipPath={`url(#${clipId})`}>
+                {dings.map(([x, y]) => (
+                  <ellipse
+                    key={x}
+                    cx={x}
+                    cy={y}
+                    rx="3.6"
+                    ry="1.7"
+                    fill="#574027"
+                    opacity=".28"
+                    transform={`rotate(-32 ${x} ${y})`}
+                  />
+                ))}
+                {scratches.map(([x, y, dx, dy]) => (
+                  <path
+                    key={x}
+                    d={`M${x} ${y}l${dx} ${dy}`}
+                    stroke="#614726"
+                    strokeWidth=".65"
+                    opacity=".36"
+                    strokeLinecap="round"
+                  />
+                ))}
+              </g>
+              <path
+                d={tier.inner}
+                fill="none"
+                stroke={engraving.line}
+                strokeWidth=".7"
+              />
+              <text
+                x="170"
+                y={tier.y - 20}
+                dominantBaseline="middle"
+                textAnchor="middle"
+                className="medallion-serial"
+              >
+                {tier.n}
+              </text>
+              <text
+                x="170"
+                y={tier.y + 5}
+                dominantBaseline="middle"
+                textAnchor="middle"
+                className="medallion-name"
+              >
+                {tier.name}
+              </text>
+              <path
+                d={`M150 ${tier.y + 24}h40`}
+                stroke={engraving.line}
+                strokeWidth=".7"
+              />
+            </g>
+          );
+        })}
       </svg>
       {coinTiers.map((tier, i) => (
         <a
