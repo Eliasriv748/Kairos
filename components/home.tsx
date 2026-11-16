@@ -14,6 +14,14 @@ export function Home({ content }: { content: HomeContent }) {
           <div className="brass-lid brass-lid-left" />
           <div className="brass-lid brass-lid-right" />
           <svg className="brass-seams" viewBox="0 0 1672 941" fill="none">
+            <defs>
+              <clipPath id="brass-silhouette" clipPathUnits="objectBoundingBox">
+                <path
+                  transform="scale(0.000598086 0.001062699)"
+                  d="M515 628 C516 619 520 605 523 595 L621 313 C626 294 638 289 653 295 C677 261 718 247 753 247 C795 247 833 262 862 290 C896 270 937 265 977 276 C1020 286 1055 313 1065 352 C1083 342 1098 358 1095 373 L1034 672 C1031 696 1020 707 997 705 C978 729 942 741 899 741 C804 746 659 723 596 698 C567 686 550 668 545 648 C528 657 512 646 515 628 Z"
+                />
+              </clipPath>
+            </defs>
             <path
               className="brass-seam brass-seam-left"
               d="M598 430C651 390 735 382 822 446"
@@ -25,12 +33,12 @@ export function Home({ content }: { content: HomeContent }) {
           </svg>
         </div>
         <div className="brass-entrances">
-          <a className="brass-entry brass-entry-matcha" href="#matcha">
+          <Link className="brass-entry brass-entry-matcha" href="/matcha">
             <span>Matcha</span>
-          </a>
-          <a className="brass-entry brass-entry-fragrance" href="#fragrance">
+          </Link>
+          <Link className="brass-entry brass-entry-fragrance" href="/fragrance">
             <span>Fragrance</span>
-          </a>
+          </Link>
         </div>
       </section>
 

@@ -339,11 +339,7 @@ export default async function Page({ params }: Props) {
     const product = (await catalog()).find((p) => p.slug === segments[1]);
     if (!product) notFound();
     return (
-      <main
-        id="main"
-        className="k-page"
-        data-product-category={product.category}
-      >
+      <main id="main" className="k-page">
         <nav aria-label="Breadcrumb" className="breadcrumb">
           <Link href="/shop">Collection</Link>
           <span>/</span>

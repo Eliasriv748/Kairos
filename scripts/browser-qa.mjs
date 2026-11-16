@@ -164,15 +164,23 @@ try {
       results.push({ device, route, status: 200, overflow: false });
     }
     await page.goto(base);
-    const entrance = page.locator(".brass-entry-fragrance");
-    await entrance.focus();
-    await page.keyboard.press("Enter");
-    await page.waitForURL(base + "/#fragrance");
-    await page
-      .locator("#fragrance")
-      .getByRole("link", { name: "Explore fragrance" })
-      .click();
-    await page.waitForURL(base + "/fragrance");
+    for (const category of ["fragrance", "matcha"]) {
+      await page.goto(base);
+      const homeColor = await page
+        .locator(".brass-hero")
+        .evaluate((hero) => getComputedStyle(hero).backgroundColor);
+      const entrance = page.locator(`.brass-entry-${category}`);
+      await entrance.focus();
+      await page.keyboard.press("Enter");
+      await page.waitForURL(base + "/" + category);
+      assert.equal(
+        await page
+          .locator(".landing-hero")
+          .evaluate((hero) => getComputedStyle(hero).backgroundColor),
+        homeColor,
+      );
+    }
+    await page.goto(base);
     if (device === "mobile") {
       await page.getByRole("button", { name: "Menu +" }).click();
       assert.equal(

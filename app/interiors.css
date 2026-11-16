@@ -1,23 +1,11 @@
-/* Shared materials, two rooms. Inspired by the Kairos interior studies. */
+/* Shared storefront palette. */
 .kairos {
   --crimson: #781e29;
   --bronze: #a38a5c;
 }
-.theme-gallery {
-  --room-bg: #faf8f3;
-  --room-surface: #f0ece3;
-  --room-ink: #292724;
-  --room-muted: #686157;
-  --room-accent: #795f34;
-  --room-line: #d1c7b6;
-  --room-recess: #eee7dc;
-  --room-selected: #e8dfcf;
-  --room-field: #fffdf8;
-  --room-hover: #781e29;
-}
-.theme-tea,
-.theme-gallery:has([data-product-category="matcha"]) {
-  --room-bg: #781e29;
+.kairos.storefront {
+  --kairos-red: #892627;
+  --room-bg: var(--kairos-red);
   --room-surface: #651b25;
   --room-ink: #fff5e8;
   --room-muted: #e8cfc5;
@@ -28,138 +16,131 @@
   --room-field: #571b25;
   --room-hover: #f4dfbe;
 }
-:is(.theme-gallery, .theme-tea) {
+.kairos.storefront {
   background: var(--room-bg);
   color: var(--room-ink);
   --muted: var(--room-muted);
   --surface: var(--room-surface);
   --line: var(--room-line);
 }
-:is(.theme-gallery, .theme-tea) .k-header {
+.storefront .k-header {
   border-bottom: 1px solid var(--room-line);
 }
-:is(.theme-gallery, .theme-tea) .k-header nav a:is(:hover, [aria-current]) {
+.storefront .k-header nav a:is(:hover, [aria-current]) {
   color: var(--room-hover);
   border-color: var(--room-accent);
 }
-:is(.theme-gallery, .theme-tea) .k-bag > span {
+.storefront .k-bag > span {
   border-color: var(--room-accent);
 }
-:is(.theme-gallery, .theme-tea) main :is(p, label, .breadcrumb, .result-count) {
+.storefront main :is(p, label, .breadcrumb, .result-count) {
   color: var(--room-muted);
 }
-:is(.theme-gallery, .theme-tea)
+.storefront
   main
   :is(em, .k-label, .fine-print, .demo-note, .notes span, .price small) {
   color: var(--room-accent) !important;
 }
-:is(.theme-gallery, .theme-tea) main :is(.scent-landing, .landing-hero) {
+.storefront main :is(.scent-landing, .landing-hero) {
   background: var(--room-bg);
 }
-:is(.theme-gallery, .theme-tea)
-  main
-  :is(.quiet-note, .brand-table, .empty-state) {
+.storefront main :is(.quiet-note, .brand-table, .empty-state) {
   background: var(--room-surface);
 }
-:is(.theme-gallery, .theme-tea) main :is(.k-image, .image-placeholder) {
+.storefront main :is(.k-image, .image-placeholder) {
   background: var(--room-recess);
   border-color: var(--room-line);
   color: var(--room-muted);
 }
-:is(.theme-gallery, .theme-tea) main .image-placeholder small {
+.storefront main .image-placeholder small {
   color: var(--room-muted);
 }
-:is(.theme-gallery, .theme-tea) main :is(input, select, textarea) {
+.storefront main :is(input, select, textarea) {
   background: var(--room-field);
   border-color: var(--room-line);
   color: var(--room-ink);
 }
-.theme-gallery select {
-  color-scheme: light;
-}
-.theme-tea select,
-.theme-gallery:has([data-product-category="matcha"]) select {
+.storefront select {
   color-scheme: dark;
 }
-:is(.theme-gallery, .theme-tea)
+.storefront
   main
   :is(.catalog-tools, details, .tea-menu article, .quiz-choice, .notes span) {
   border-color: var(--room-line);
 }
-:is(.theme-gallery, .theme-tea) main :is(.k-button, .k-link, .text-button) {
+.storefront main :is(.k-button, .k-link, .text-button) {
   color: var(--room-ink);
   border-color: var(--room-accent);
 }
-:is(.theme-gallery, .theme-tea) main .k-button.primary {
-  background: #781e29;
-  color: #fff5e8;
-  border-color: #781e29;
-}
-.theme-tea main .k-button.primary,
-.theme-gallery:has([data-product-category="matcha"]) main .k-button.primary {
+.storefront main .k-button.primary {
   background: #241f1c;
-  border-color: #b69b70;
+  border-color: var(--room-accent);
+  color: var(--room-ink);
 }
-:is(.theme-gallery, .theme-tea) main .k-button:hover:not(:disabled) {
+.storefront main .k-button:hover:not(:disabled) {
   background: #292724;
   color: #fff5e8;
   border-color: #292724;
 }
-:is(.theme-gallery, .theme-tea) main .k-button.light {
+.storefront main .k-button.light {
   background: #faf8f3;
   color: #781e29;
 }
-:is(.theme-gallery, .theme-tea) main .purchase .price {
+.storefront main .purchase .price {
   color: var(--room-ink);
 }
-:is(.theme-gallery, .theme-tea) main .k-product:hover h3 {
+.storefront main .k-product:hover h3 {
   color: var(--room-hover);
 }
-:is(.theme-gallery, .theme-tea) main .quiz-choice.selected {
+.storefront main .quiz-choice.selected {
   background: var(--room-selected);
   border-color: var(--room-accent);
 }
-:is(.theme-gallery, .theme-tea) main .quiz-choice small {
+.storefront main .quiz-choice small {
   color: var(--room-muted);
 }
-:is(.theme-gallery, .theme-tea) main .notice {
+.storefront main .notice {
   background: var(--room-surface);
   color: var(--room-ink) !important;
 }
-:is(.theme-gallery, .theme-tea) main .form-success {
+.storefront main .form-success {
   background: var(--room-surface);
 }
-:is(.theme-gallery, .theme-tea) .k-footer {
+.storefront .k-footer {
   color: #f5eee3;
   --muted: #c5baba;
 }
-:is(.theme-gallery, .theme-tea) .k-footer a:hover {
+.storefront .k-footer a:hover {
   color: #ddc29a;
 }
 /* Recessed red display niches echo the upstairs wall cabinets. */
-.theme-gallery .brand-plate {
+.storefront .brand-plate {
   border-radius: 0;
-  background: #781e29;
+  background: var(--kairos-red);
   border: 1px solid #a38a5c;
   box-shadow:
     inset 0 0 0 12px #b69b7033,
     inset 0 0 0 13px #c8ae7a55;
 }
-.theme-gallery .brand-plate span {
+.storefront .brand-plate span {
   color: #f5eee3;
 }
-.theme-gallery .brand-place > .k-label {
+.storefront .brand-place > .k-label {
   color: var(--room-accent);
 }
-:is(.theme-gallery, .theme-tea) .product-frame {
+.storefront .product-frame {
   border-bottom: 2px solid var(--room-accent);
 }
-.theme-tea .quiet-note {
-  border-block: 1px solid #b26f70;
+
+.storefront :is(.announcement, .k-footer),
+.storefront main :is(.quiet-note, .brand-table) {
+  background: var(--kairos-red);
+}
+.storefront .announcement {
+  border-bottom: 1px solid #fff1dc33;
 }
 @media print {
-  .kairos.theme-gallery,
-  .kairos.theme-tea {
+  .kairos.storefront {
     background: white;
     color: black;
   }

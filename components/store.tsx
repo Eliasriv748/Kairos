@@ -40,17 +40,6 @@ export function StoreShell({
   const [count, setCount] = useState(0);
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
-  const gallery = /^\/(fragrance|discovery|shop|products)(?:\/|$)/.test(
-    pathname,
-  );
-  const tea = /^\/(matcha|reservations)(?:\/|$)/.test(pathname);
-  const theme = hub
-    ? " is-hub"
-    : gallery
-      ? " theme-gallery"
-      : tea
-        ? " theme-tea"
-        : "";
   const refresh = useCallback(async () => {
     try {
       const cart: CartView = await api("cart");
@@ -72,7 +61,7 @@ export function StoreShell({
   }, []);
   return (
     <CartContext value={{ count, refresh }}>
-      <div className={`kairos${theme}`}>
+      <div className={`kairos storefront${hub ? " is-hub" : ""}`}>
         {!hub && (
           <div className="announcement">
             {settings.announcement}{" "}
@@ -98,33 +87,25 @@ export function StoreShell({
             className={open ? "is-open" : ""}
             aria-label="Main navigation"
           >
-            {hub
-              ? [
-                  ["#matcha", "Matcha"],
-                  ["#fragrance", "Fragrance"],
-                  ["#about", "About"],
-                ].map(([href, name]) => (
-                  <a key={href} href={href} onClick={() => setOpen(false)}>
-                    {name}
-                  </a>
-                ))
-              : [
-                  ["/matcha", "Matcha"],
-                  ["/fragrance", "Fragrance"],
-                  ["/about", "Our story"],
-                  ["/discovery", "Find your scent"],
-                ].map(([href, name]) => (
-                  <Link
-                    key={href}
-                    href={href}
-                    aria-current={
-                      pathname.startsWith(href) ? "page" : undefined
-                    }
-                    onClick={() => setOpen(false)}
-                  >
-                    {name}
-                  </Link>
-                ))}
+            {[
+              ["/matcha", "Matcha"],
+              ["/fragrance", "Fragrance"],
+              ["/about", hub ? "About" : "Our story"],
+              ...(!hub ? [["/discovery", "Find your scent"]] : []),
+            ].map(([href, name]) => (
+              <Link
+                key={href}
+                href={href}
+                aria-current={
+                  pathname === href || pathname.startsWith(href + "/")
+                    ? "page"
+                    : undefined
+                }
+                onClick={() => setOpen(false)}
+              >
+                {name}
+              </Link>
+            ))}
           </nav>
           <Link className="k-bag" href="/cart" onClick={() => setOpen(false)}>
             Bag{" "}

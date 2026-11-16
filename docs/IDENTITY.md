@@ -1,8 +1,8 @@
 # Kairos identity and assets
 
-The homepage centers a photographed brass case on lacquer red. The Matcha and Fragrance links scroll to the homepage sections, with Fragrance first, Matcha & Tea second, and About third. Each section links to the relevant storefront pages. The fragrance section uses warm white, and the tea section uses architectural red.
+The homepage centers a brass case on lacquer red. The hero and header links go directly to the Matcha and Fragrance landing pages. Visitors can still scroll down to the Fragrance, Matcha & Tea, and About sections. The storefront shares one lacquer red (`#892627`) across the homepage and category pages.
 
-The hero uses a single WebP image in `public/assets/brass-case.webp`, with shared image crops and CSS for the lid effect. Hovering either half lights its label and lifts the corresponding lid. Keyboard focus triggers the same cue, and reduced-motion users keep the glow and a stationary lid. No WebGL or loading handoff is needed.
+The hero uses a single WebP image in `public/assets/brass-case.webp`, with a clipped silhouette and shared image crops for the lid effect. Hovering either half lights its label and lifts the corresponding lid. Keyboard focus triggers the same cue, and reduced-motion users keep the glow and a stationary lid. No WebGL or loading handoff is needed.
 
 `public/assets/kairos-mark.svg` is the small static silhouette for favicon/social use. `public/assets/kairos-mark-monochrome.svg` is the one-ink version for embossing, packaging, cups, bags and stationery. Supply vector originals to the fabricator; determine minimum stroke/gap sizes and embossing depth with physical proofs. Do not simulate metallic gradients on one-color production files. The mark is an original design, not an assertion of trademark clearance; commission clearance before manufacturing.
 

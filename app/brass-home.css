@@ -1,7 +1,5 @@
 /* Photo-based hero and scroll sections for the Kairos homepage. */
 .kairos.is-hub {
-  --red: #922828;
-  color: #fff1dc;
   position: relative;
 }
 .is-hub .k-wordmark > span {
@@ -49,12 +47,12 @@
   isolation: isolate;
   overflow: hidden;
   min-height: 100svh;
-  background: var(--red);
+  background: var(--kairos-red);
 }
 .brass-art {
   position: absolute;
-  inset: 0;
   pointer-events: none;
+  filter: drop-shadow(8px 16px 18px #30090dcc);
 }
 .brass-photo,
 .brass-lid {
@@ -126,15 +124,8 @@
 .home-room .k-image {
   min-height: clamp(18rem, 32vw, 33rem);
 }
-.home-room-fragrance {
-  background: #f6f0e6;
-  color: #2c1d16;
-}
-.home-room-matcha {
-  background: #802425;
-}
-.home-room-about {
-  background: #29201a;
+.home-room {
+  border-top: 1px solid #fff1dc33;
 }
 .home-room h2 {
   font-size: clamp(3.3rem, 9vw, 8rem);
@@ -184,9 +175,6 @@
   .brass-entry span {
     font-size: clamp(1.7rem, 6vw, 2.1rem);
   }
-  .brass-art {
-    background: radial-gradient(ellipse at 50% 51%, #ad3735, #992b2b 72%);
-  }
 }
 @media (prefers-reduced-motion: reduce) {
   .brass-entry span,
@@ -204,6 +192,9 @@
 .brass-photo,
 .brass-lid {
   background-size: 100% 100%;
+}
+.brass-photo {
+  clip-path: url(#brass-silhouette);
 }
 .brass-lid {
   opacity: 0;
@@ -287,7 +278,6 @@
   .brass-art {
     top: 43%;
     width: min(250vw, calc(72svh * 1.777));
-    mask-image: linear-gradient(transparent, black 19%, black 83%, transparent);
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -302,7 +292,7 @@
   }
   .is-hub .k-header nav.is-open {
     padding: 0.45rem 0.9rem;
-    background: #721d24;
+    background: var(--kairos-red);
   }
   .home-room:has(.k-image) {
     grid-template-columns: 1fr;
@@ -313,6 +303,8 @@
     display: none;
   }
   .brass-hero {
+    background: white;
+    color: black;
     min-height: 0;
   }
   .brass-art {
