@@ -1,6 +1,6 @@
 # Kairos identity and assets
 
-The homepage centers a brass case on lacquer red. The hero and header links go directly to the Matcha and Fragrance landing pages. Visitors can still scroll down to the Fragrance, Matcha & Tea, and About sections. The storefront shares one lacquer red (`#892627`) across the homepage and category pages.
+The homepage centers a brass case on lacquer red. The hero and header links go directly to the Matcha and Fragrance landing pages. Visitors can still scroll down to the Fragrance, Matcha & Tea, and About sections. The hero and Matcha & Tea use lacquer red (`#892627`). Fragrance uses warm white (`#FAF8F3`), and About uses charcoal grey (`#292724`). Each homepage section carries its color through to its landing page.
 
 The hero uses a single WebP image in `public/assets/brass-case.webp`, with a clipped silhouette and shared image crops for the lid effect. Hovering either half lights its label and lifts the corresponding lid. Keyboard focus triggers the same cue, and reduced-motion users keep the glow and a stationary lid. No WebGL or loading handoff is needed.
 

@@ -112,6 +112,9 @@
 }
 .home-room {
   min-height: 70svh;
+  background: var(--room-bg);
+  color: var(--room-ink);
+  border-top: 1px solid var(--room-line);
   display: grid;
   grid-template-columns: 1fr;
   align-items: center;
@@ -123,9 +126,6 @@
 }
 .home-room .k-image {
   min-height: clamp(18rem, 32vw, 33rem);
-}
-.home-room {
-  border-top: 1px solid #fff1dc33;
 }
 .home-room h2 {
   font-size: clamp(3.3rem, 9vw, 8rem);

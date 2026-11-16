@@ -16,6 +16,33 @@
   --room-field: #571b25;
   --room-hover: #f4dfbe;
 }
+.kairos.storefront.theme-fragrance,
+.kairos.storefront:has([data-product-category="fragrance"]),
+.storefront .home-room-fragrance {
+  --room-bg: #faf8f3;
+  --room-surface: #f0ece3;
+  --room-ink: #292724;
+  --room-muted: #686157;
+  --room-accent: #795f34;
+  --room-line: #d1c7b6;
+  --room-recess: #eee7dc;
+  --room-selected: #e8dfcf;
+  --room-field: #fffdf8;
+  --room-hover: var(--kairos-red);
+}
+.kairos.storefront.theme-about,
+.storefront .home-room-about {
+  --room-bg: #292724;
+  --room-surface: #36332f;
+  --room-ink: #fff5e8;
+  --room-muted: #ddd5cb;
+  --room-accent: #e0c498;
+  --room-line: #756d62;
+  --room-recess: #201e1c;
+  --room-selected: #403b35;
+  --room-field: #211f1d;
+  --room-hover: #f4dfbe;
+}
 .kairos.storefront {
   background: var(--room-bg);
   color: var(--room-ink);
@@ -63,6 +90,14 @@
 .storefront select {
   color-scheme: dark;
 }
+.storefront:is(.theme-fragrance, :has([data-product-category="fragrance"]))
+  select {
+  color-scheme: light;
+}
+.storefront:is(.theme-fragrance, :has([data-product-category="fragrance"]))
+  :focus-visible {
+  outline-color: var(--kairos-red);
+}
 .storefront
   main
   :is(.catalog-tools, details, .tea-menu article, .quiz-choice, .notes span) {
@@ -75,7 +110,7 @@
 .storefront main .k-button.primary {
   background: #241f1c;
   border-color: var(--room-accent);
-  color: var(--room-ink);
+  color: #fff5e8;
 }
 .storefront main .k-button:hover:not(:disabled) {
   background: #292724;
@@ -106,12 +141,15 @@
 .storefront main .form-success {
   background: var(--room-surface);
 }
-.storefront .k-footer {
-  color: #f5eee3;
-  --muted: #c5baba;
+.storefront .k-footer p,
+.storefront .k-footer :is(.footer-intro > span, .footer-bottomline) {
+  color: var(--room-muted);
+}
+.storefront .k-footer .k-label {
+  color: var(--room-accent);
 }
 .storefront .k-footer a:hover {
-  color: #ddc29a;
+  color: var(--room-hover);
 }
 /* Recessed red display niches echo the upstairs wall cabinets. */
 .storefront .brand-plate {
@@ -132,12 +170,16 @@
   border-bottom: 2px solid var(--room-accent);
 }
 
-.storefront :is(.announcement, .k-footer),
-.storefront main :is(.quiet-note, .brand-table) {
-  background: var(--kairos-red);
+.storefront :is(.announcement, .k-footer) {
+  background: var(--room-bg);
+  color: var(--room-ink);
+  border-color: var(--room-line);
+}
+.storefront .k-footer :is(.footer-intro, .footer-bottomline) {
+  border-color: var(--room-line);
 }
 .storefront .announcement {
-  border-bottom: 1px solid #fff1dc33;
+  border-bottom: 1px solid var(--room-line);
 }
 @media print {
   .kairos.storefront {

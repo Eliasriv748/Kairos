@@ -40,6 +40,11 @@ export function StoreShell({
   const [count, setCount] = useState(0);
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
+  const roomTheme = /^\/(fragrance|discovery)(?:\/|$)/.test(pathname)
+    ? " theme-fragrance"
+    : pathname === "/about"
+      ? " theme-about"
+      : "";
   const refresh = useCallback(async () => {
     try {
       const cart: CartView = await api("cart");
@@ -61,7 +66,7 @@ export function StoreShell({
   }, []);
   return (
     <CartContext value={{ count, refresh }}>
-      <div className={`kairos storefront${hub ? " is-hub" : ""}`}>
+      <div className={`kairos storefront${hub ? " is-hub" : roomTheme}`}>
         {!hub && (
           <div className="announcement">
             {settings.announcement}{" "}

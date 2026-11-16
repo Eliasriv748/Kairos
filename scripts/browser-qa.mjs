@@ -164,19 +164,26 @@ try {
       results.push({ device, route, status: 200, overflow: false });
     }
     await page.goto(base);
-    for (const category of ["fragrance", "matcha"]) {
+    for (const category of ["fragrance", "matcha", "about"]) {
       await page.goto(base);
       const homeColor = await page
-        .locator(".brass-hero")
-        .evaluate((hero) => getComputedStyle(hero).backgroundColor);
-      const entrance = page.locator(`.brass-entry-${category}`);
+        .locator(`#${category}`)
+        .evaluate((section) => getComputedStyle(section).backgroundColor);
+      const entrance = page.locator(
+        category === "about"
+          ? '.k-header a[href="/about"]'
+          : `.brass-entry-${category}`,
+      );
+      if (category === "about" && device === "mobile") {
+        await page.getByRole("button", { name: "Menu +" }).click();
+      }
       await entrance.focus();
       await page.keyboard.press("Enter");
       await page.waitForURL(base + "/" + category);
       assert.equal(
         await page
-          .locator(".landing-hero")
-          .evaluate((hero) => getComputedStyle(hero).backgroundColor),
+          .locator(".storefront")
+          .evaluate((store) => getComputedStyle(store).backgroundColor),
         homeColor,
       );
     }
