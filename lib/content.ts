@@ -72,7 +72,19 @@ export type Flags = {
   expandedCollections: boolean;
   approvedPolicies: boolean;
 };
-export type MenuEntry = { name: string; detail: string; price: string };
+export type MenuEntry = {
+  name: string;
+  detail: string;
+  price: string;
+  category?: string;
+};
+export function menuCategory(entry: MenuEntry): string {
+  if (entry.category?.trim()) return entry.category.trim();
+  if (entry.name === "Whisked matcha" || entry.name === "Matcha latte")
+    return "Matcha";
+  if (entry.name === "Roasted tea") return "Tea";
+  return "Tea counter";
+}
 export type HomeEditorial = {
   meetingTitle: string;
   meetingItalic: string;

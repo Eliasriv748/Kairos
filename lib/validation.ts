@@ -127,6 +127,7 @@ export const contentSchemas = {
         name: text.max(100),
         detail: text.max(500),
         price: text.max(50),
+        category: text.max(80).optional(),
       }),
     )
     .max(100),

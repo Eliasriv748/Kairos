@@ -87,16 +87,19 @@ export function db() {
       menu: [
         {
           name: "Whisked matcha",
+          category: "Matcha",
           detail: "Prepared with water · sample menu",
           price: "$7 demo",
         },
         {
           name: "Matcha latte",
+          category: "Matcha",
           detail: "Milk selection to be confirmed · sample menu",
           price: "$8 demo",
         },
         {
           name: "Roasted tea",
+          category: "Tea",
           detail: "An unhurried cup · sample menu",
           price: "$6 demo",
         },

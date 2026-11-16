@@ -1,3 +1,4 @@
+import { MatchaMenu } from "@/components/matcha-menu";
 import Link from "next/link";
 import {
   FragranceBookcase,
@@ -27,7 +28,6 @@ import type {
   MenuEntry,
   FutureSection,
   SiteSettings,
-  HomeContent,
   FragranceFeature,
 } from "@/lib/content";
 import {
@@ -44,8 +44,7 @@ import {
 } from "@/components/experiences";
 type Props = { params: Promise<{ slug: string[] }> };
 const titles: Record<string, string> = {
-  matcha: "The tea ritual",
-  "matcha/menu": "A cup, considered",
+  matcha: "Matcha & tea",
   "matcha/products": "The tea collection",
   fragrance: "The fragrance ritual",
   "fragrance/brands": "The fragrance bookcase",
@@ -155,60 +154,9 @@ export default async function Page({ params }: Props) {
       </main>
     );
   }
-  if (path === "matcha") {
-    return (
-      <main id="main">
-        <section className="landing-hero">
-          <div>
-            <span className="k-label">01 / The taste of presence</span>
-            <h1>
-              The everyday,
-              <br />
-              <em>made ritual.</em>
-            </h1>
-            <p>
-              A small gesture of attention. A bowl of matcha, thoughtfully
-              prepared. Discover the tea side of Kairos.
-            </p>
-            <Link className="k-button primary" href="/matcha/products">
-              Explore the tea collection ↗
-            </Link>
-            <Link className="k-link" href="/matcha/menu">
-              View the tea menu ↗
-            </Link>
-          </div>
-          <ImageSlot
-            src={content<HomeContent>("home").teaImage}
-            alt="Matcha and a bamboo whisk"
-            priority
-          />
-        </section>
-        <section className="k-section">
-          <div className="section-top">
-            <div>
-              <span className="k-label">The tea edit</span>
-              <h2>
-                A slower kind of <em>discovery.</em>
-              </h2>
-            </div>
-          </div>
-          <CatalogGrid
-            products={(await catalog()).filter(
-              (product) => product.category === "matcha",
-            )}
-          />
-        </section>
-        <section className="quiet-note">
-          <span className="k-label">In good company</span>
-          <h2>From cup to composition.</h2>
-          <p>Follow the notes of tea into our fragrance collection.</p>
-          <Link className="k-link" href="/fragrance">
-            Discover fragrance ↗
-          </Link>
-        </section>
-      </main>
-    );
-  }
+  if (path === "matcha/menu") redirect("/matcha");
+  if (path === "matcha")
+    return <MatchaMenu entries={content<MenuEntry[]>("menu")} />;
   if (
     ["shop", "matcha/products"].includes(path) ||
     segments[0] === "collections"
@@ -248,33 +196,6 @@ export default async function Page({ params }: Props) {
       </main>
     );
   }
-  if (path === "matcha/menu")
-    return (
-      <main id="main" className="k-page">
-        <Intro
-          eyebrow="At the tea counter"
-          title="A cup, considered."
-          copy="Sample menu. Final offerings, ingredients, allergens, and prices will be confirmed before opening."
-        />
-        <div className="tea-menu">
-          {content<MenuEntry[]>("menu").map((entry, i) => (
-            <article key={i}>
-              <div>
-                <h2>{entry.name}</h2>
-                <p>{entry.detail}</p>
-              </div>
-              <span>{entry.price}</span>
-            </article>
-          ))}
-        </div>
-        <p className="notice">
-          Please ask our team about ingredients and allergens before ordering.
-        </p>
-        <Link className="k-link" href="/matcha/products">
-          Explore tea to take home ↗
-        </Link>
-      </main>
-    );
   if (path === "fragrance/a-z")
     return (
       <main id="main" className="k-page">

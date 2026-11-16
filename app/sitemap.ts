@@ -8,7 +8,6 @@ export default async function sitemap() {
   const paths = [
     "",
     "matcha",
-    "matcha/menu",
     "matcha/products",
     "fragrance",
     "fragrance/a-z",

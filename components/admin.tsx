@@ -2,6 +2,7 @@
 import { useEffect, useState } from "react";
 import { api } from "./store";
 import type { Item } from "@/lib/catalog";
+import { menuCategory, type MenuEntry } from "@/lib/content";
 import { FragranceFeatureEditor } from "./fragrance-feature-editor";
 type Value = string | number | boolean | Value[] | { [key: string]: Value };
 type Row = Record<string, string | number | null>;
@@ -395,7 +396,14 @@ export function Admin() {
                 <summary>{title(c.key)}</summary>
                 <Editor
                   label={c.key}
-                  value={JSON.parse(c.value)}
+                  value={
+                    c.key === "menu"
+                      ? (JSON.parse(c.value) as MenuEntry[]).map((entry) => ({
+                          ...entry,
+                          category: menuCategory(entry),
+                        }))
+                      : JSON.parse(c.value)
+                  }
                   save={(value) =>
                     save("content", { key: c.key, value, version: c.version })
                   }
