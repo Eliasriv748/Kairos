@@ -141,9 +141,6 @@ export default async function Page({ params }: Props) {
               notes,
             }))}
           />
-          <a className={fragranceStyles.jump} href="#perfumes">
-            Shop all fragrances <span aria-hidden="true">↓</span>
-          </a>
           <FragranceBookcase brands={brands} />
         </section>
         <FragranceCatalog

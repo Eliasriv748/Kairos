@@ -234,8 +234,11 @@ try {
       .getByRole("link", { name: /The Green Hour/ })
       .waitFor();
     await fragranceSearch.press("Escape");
-    await page.getByRole("link", { name: /Shop all fragrances/ }).click();
-    await page.waitForURL(base + "/fragrance#perfumes");
+    assert.equal(
+      await page.getByRole("link", { name: /Shop all fragrances/ }).count(),
+      0,
+    );
+    await page.locator("#perfumes").scrollIntoViewIfNeeded();
     await page.getByText("Filters", { exact: true }).click();
     await page
       .getByLabel("Scent family", { exact: true })

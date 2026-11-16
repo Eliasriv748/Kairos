@@ -3,7 +3,7 @@
   --room-ink: #fff9f1;
   background: var(--kairos-red);
   color: var(--room-ink);
-  padding: clamp(26px, 4vw, 52px) 5% clamp(32px, 5vw, 68px);
+  padding: clamp(12px, 2vw, 26px) 5% clamp(32px, 5vw, 68px);
   text-align: center;
 }
 
@@ -14,18 +14,8 @@
   margin: 0;
 }
 .room > nav {
-  width: min(100%, 735px, max(335px, 84svh));
-  margin: 0 auto;
-}
-.room .jump {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.65rem;
-  min-height: 44px;
-  font-size: 0.82rem;
-  margin: 0.55rem auto 0.4rem;
-  text-decoration: underline;
-  text-underline-offset: 0.35em;
+  width: min(100%, 835px, max(335px, 95svh));
+  margin: clamp(16px, 2.5vw, 28px) auto 0;
 }
 .room :is(a, input):focus-visible {
   outline-color: #fff2ce;
