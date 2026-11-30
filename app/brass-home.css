@@ -93,7 +93,7 @@
   inset: 50% auto auto 50%;
   width: min(max(100%, calc(100svh * 1.777)), 135vw);
   aspect-ratio: 1672 / 941;
-  transform: translate(-50%, -50%);
+  transform: translate(-48%, -52%);
 }
 .brass-photo,
 .brass-lid {
@@ -183,7 +183,7 @@
 @media (max-width: 760px) {
   .brass-art {
     top: 43%;
-    width: min(250vw, calc(72svh * 1.777));
+    width: min(210vw, calc(72svh * 1.777));
   }
 }
 @media (prefers-reduced-motion: reduce) {

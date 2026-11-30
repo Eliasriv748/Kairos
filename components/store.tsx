@@ -74,7 +74,9 @@ export function StoreShell({
   }, []);
   return (
     <CartContext value={{ count, refresh }}>
-      <div className={`kairos storefront${roomTheme}`}>
+      <div
+        className={`kairos storefront${roomTheme}${pathname === "/" ? " storefront-home" : ""}`}
+      >
         <div className="storefront-top">
           <div className="announcement">
             {settings.announcement}{" "}

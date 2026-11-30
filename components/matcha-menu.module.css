@@ -55,7 +55,7 @@
   background: var(--room-surface);
 }
 .page .menuSection h3 {
-  font-family: var(--sans);
+  font-family: var(--content-font, var(--sans));
   font-size: 1rem;
   font-weight: 750;
   letter-spacing: 0;

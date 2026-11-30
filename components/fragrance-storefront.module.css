@@ -56,7 +56,7 @@
   color: #2b2220 !important;
 }
 .searchResults h2 {
-  font: 600 0.75rem/1.3 var(--sans);
+  font: 600 0.75rem/1.3 var(--content-font, var(--sans));
 }
 .searchResults ul {
   list-style: none;

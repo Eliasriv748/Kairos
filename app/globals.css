@@ -42,6 +42,7 @@ summary {
   color: #f0ebe3;
 }
 .skip-link {
+  font-family: var(--serif);
   position: fixed;
   z-index: 200;
   top: 10px;

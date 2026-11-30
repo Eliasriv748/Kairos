@@ -6,7 +6,7 @@
   --muted: #b7ada2;
   color: var(--ivory);
   background: var(--black);
-  font-family: var(--sans);
+  font-family: var(--content-font, var(--sans));
   font-size: 14px;
   line-height: 1.8;
   min-height: 100vh;
@@ -97,7 +97,7 @@
 }
 .k-label {
   display: block;
-  font: 500 10px/1.8 var(--sans);
+  font: 500 10px/1.8 var(--content-font, var(--sans));
   letter-spacing: 0.16em;
   text-transform: uppercase;
 }
@@ -126,7 +126,7 @@
 }
 .k-wordmark span {
   display: block;
-  font: 500 7px/1 var(--sans);
+  font: 500 7px/1 var(--content-font, var(--sans));
   letter-spacing: 0.18em;
   margin-top: 10px;
 }
@@ -256,7 +256,7 @@
   align-items: center;
 }
 .discipline-caption > span > span {
-  font-family: var(--sans);
+  font-family: var(--content-font, var(--sans));
   font-size: 22px;
 }
 .hero-coin {
@@ -293,12 +293,12 @@
   stroke-width: 3;
 }
 .coin-number {
-  font: 9px var(--sans);
+  font: 9px var(--content-font, var(--sans));
   letter-spacing: 2px;
   fill: #24190f;
 }
 .coin-label {
-  font: 600 14px var(--sans);
+  font: 600 14px var(--content-font, var(--sans));
   letter-spacing: 3px;
   fill: #21170f;
   paint-order: stroke;
@@ -937,7 +937,7 @@
 }
 .price small {
   display: block;
-  font: 10px var(--sans);
+  font: 10px var(--content-font, var(--sans));
   color: #bfa58b;
   margin-top: 10px;
 }
