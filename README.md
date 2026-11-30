@@ -1,6 +1,6 @@
-# KAIROS · The Coin
+# Kairos
 
-A new Next.js App Router application for the Kairos tea and fragrance boutique. Original bronze coin navigation, responsive editorial layouts, safe demo commerce, Shopify Storefront integration, Stripe Checkout integration, SQLite-backed operations, and private content administration.
+The Kairos storefront and café menu. Built with Next.js, SQLite, and demo, Shopify, or Stripe commerce.
 
 The unrelated earlier design project is archived in `references/previous-project/` and excluded from the app. Its product photos are not used. Temporary image slots remain for the owner’s photography. Cormorant Garamond and Manrope are self-hosted open-source fonts; see `docs/IDENTITY.md`.
 
@@ -29,27 +29,55 @@ Remove-Item Env:KAIROS_ADMIN_PASSWORD
 
 Visit `/admin`. This command can also reset an administrator’s password and revokes their existing sessions. Passwords are salted with scrypt; only hashed session tokens are stored. All administration mutations check session authorization and same-origin requests. Login attempts are rate limited. The public site has no admin navigation or registration.
 
+## Where to edit
+
+| What you want to change                                               | Where to edit                                                                                                                                      |
+| --------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Brass case, homepage destinations, or featured product layout         | [Homepage component](components/home/home.tsx) and [brass case styles](app/styles/brass-home.css)                                                  |
+| Header, navigation, footer, bag, or reusable product cards            | [Shared storefront component](components/shared/store.tsx) and [storefront styles](app/styles/shopping.css)                                        |
+| Store address, hours, announcement, or opening message                | **Admin → Content → Settings** on a running site. See [initial settings](lib/content.ts) for new databases.                                        |
+| Café menu layout, spacing, or banner                                  | [Café component](components/cafe/matcha-menu.tsx) and its [stylesheet](components/cafe/matcha-menu.module.css)                                     |
+| Café drink names, prices, or descriptions                             | **Admin → Content → Menu**. The [starter menu](lib/content.ts) uses Matcha 116’s published delivery prices as placeholders.                        |
+| Fragrance grid, filters, bookcase, or house directory                 | [Fragrance components and styles](components/fragrance/)                                                                                           |
+| Houses or fragrance editorial images                                  | **Admin → Content → Houses** or **Fragrance catalog features**                                                                                     |
+| Shop All, packaged tea, product detail, Our Story, or Contact layouts | [Storefront page routes](<app/(store)/%5B...slug%5D/page.tsx>). Search for the URL or section comment.                                             |
+| Story, FAQ, or policy copy                                            | **Admin → Content**. New database defaults are in [content.ts](lib/content.ts) and [db.ts](lib/db.ts).                                             |
+| Product names, photos, prices, variants, or stock                     | **Admin → Products / Inventory** in local modes. In Shopify mode, edit them in Shopify.                                                            |
+| Paper texture, colors, typefaces, or breakpoints                      | [Global styles](app/styles/). Start with `interiors.css` for palettes, `globals.css` for typeface tokens, and `responsive.css` for mobile spacing. |
+| Scent quiz and booking or contact forms                               | [Experience components](components/experiences/). Quiz defaults are in [catalog.ts](lib/catalog.ts).                                               |
+
+Edits to seeded copy and products in `lib/` apply to new databases. For an existing database, use the matching Admin editor so saved content takes effect on the site.
+
+### Folder layout
+
+- `app/` holds the public URLs, private admin route, API routes, and global styles in `app/styles/`.
+- `components/` groups interface code by feature. Page-specific styles sit beside the components they style.
+- `lib/` holds content defaults, validation, database access, and commerce logic.
+- `public/assets/` holds fonts, site artwork, and sample images. Paths such as `/assets/brass-case.webp` come from this folder and can also be saved in Admin.
+- `db/`, `scripts/`, and `tests/` hold schema, setup and QA commands, and automated tests.
+- `docs/` holds operating guides. `references/previous-project/` is the archived design.
+
 ## Routes
 
-| Area           | Routes and behavior                                                                                                                                               |
-| -------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Home           | `/` — crimson medallion hub, three accessible coin destinations, lifting lids and white hover glow, discreet conventional navigation                              |
-| Tea            | `/matcha`, `/matcha/menu`, `/matcha/products`                                                                                                                     |
-| Fragrance      | `/fragrance`, `/fragrance/brands`, `/fragrance/brands/[slug]`, `/fragrance/products`                                                                              |
-| Catalog        | `/shop`, `/collections/[handle]` (Shopify), `/products/[slug]`; search, family, availability and price sorting; variants, prices and availability                 |
-| Shopping       | `/cart`, `/checkout`, `/order/success`, `/order/cancelled`; persistent server carts; hosted checkout handoff                                                      |
-| Discovery      | `/discovery`; six questions, weighted recommendations, product links, no quiz-answer storage                                                                      |
-| Reservations   | `/reservations`, `/reservations/cancel`; approved slots only, transactional capacity checking and private cancellation links                                      |
-| Information    | `/about`, `/contact`, `/faq`, `/shipping`, `/returns`, `/privacy`, `/terms`                                                                                       |
-| Administration | `/admin`; homepage, imagery, editorial, menu, houses, quiz, flags, policies, local products, stock, orders, reservations, inquiries, delivery queue and audit log |
-| Operations     | `/api/stripe/webhook`, `/api/jobs`, `/robots.txt`, `/sitemap.xml`                                                                                                 |
+| Area           | Routes and behavior                                                                                                                                                        |
+| -------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Home           | `/` — red brass case landing with Cafe and Fragrance entrances and a featured product row                                                                                  |
+| Tea            | `/matcha`, `/matcha/menu`, `/matcha/products`                                                                                                                              |
+| Fragrance      | `/fragrance`, `/fragrance/brands`, `/fragrance/brands/[slug]`, `/fragrance/products`                                                                                       |
+| Catalog        | `/shop`, `/collections/[handle]` (Shopify), `/products/[slug]`; search, family, availability and price sorting; variants, prices and availability                          |
+| Shopping       | `/cart`, `/checkout`, `/order/success`, `/order/cancelled`; persistent server carts; hosted checkout handoff                                                               |
+| Discovery      | `/discovery`; six questions, weighted recommendations, product links, no quiz-answer storage                                                                               |
+| Reservations   | `/reservations`, `/reservations/cancel`; approved slots only, transactional capacity checking and private cancellation links                                               |
+| Information    | `/about`, `/contact`, `/faq`, `/shipping`, `/returns`, `/privacy`, `/terms`                                                                                                |
+| Administration | `/admin`; homepage metadata, imagery, editorial, menu, houses, quiz, flags, policies, local products, stock, orders, reservations, inquiries, delivery queue and audit log |
+| Operations     | `/api/stripe/webhook`, `/api/jobs`, `/robots.txt`, `/sitemap.xml`                                                                                                          |
 
 Unknown routes return a designed 404. Server errors offer recovery. Catalog requests, carts and transactional availability are not cached, preventing stale server-rendered inventory. Images use `next/image`; only local paths and Shopify CDN images are accepted. Placeholder slots do not request remote images.
 
 ## Architecture
 
-- App Router and TypeScript, Tailwind CSS 4 plus explicit design tokens in `app/coin.css`.
-- `components/store.tsx`: shared visual commerce components; provider-specific operations stay server-side.
+- App Router and TypeScript, Tailwind CSS 4 plus explicit design tokens in `app/styles/coin.css`.
+- `components/shared/store.tsx`: shared visual commerce components; provider-specific operations stay server-side.
 - `lib/commerce.ts`: catalog normalization, carts, provider handoff, inventory reservation, idempotent order transitions.
 - `lib/db.ts`, `db/migrations/001_initial.sql`: repeatable database initialization, content defaults and transactional helpers. WAL, foreign keys and write-lock waiting are enabled.
 - `lib/security.ts`: scrypt, hashed session tokens, strict origin checks, database-backed rate limiting.

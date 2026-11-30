@@ -4,12 +4,13 @@ import Link from "next/link";
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { type Brand, type Item, productPrice } from "@/lib/catalog";
 import type { FragranceFeature } from "@/lib/content";
-import { ImageSlot, ProductCard } from "./store";
+import { ImageSlot, ProductCard } from "@/components/shared/store";
 import styles from "./fragrance-storefront.module.css";
 
 const searchable = (text: string) =>
   text.normalize("NFKD").replace(/\p{M}/gu, "").toLocaleLowerCase();
 
+// Search suggestions link to perfume or house pages.
 function FragranceSearch({
   brands,
   products,
@@ -107,6 +108,7 @@ function FragranceSearch({
   );
 }
 
+// Editorial image tile. Manage its image and destination under Admin → Content.
 function FeatureTile({
   feature,
   name,
@@ -136,6 +138,7 @@ function FeatureTile({
   );
 }
 
+// Default filter values used on load and reset.
 const emptyFilters = {
   brand: "",
   family: "",
@@ -146,6 +149,7 @@ const emptyFilters = {
 const options = (list: string[]) =>
   [...new Set(list)].sort((a, b) => a.localeCompare(b));
 
+// Fragrance product grid, filters, and editorial tile placement.
 export function FragranceCatalog({
   brands,
   products,
@@ -209,6 +213,7 @@ export function FragranceCatalog({
       aria-labelledby="fragrance-catalog-title"
     >
       <div className={styles.catalogInner}>
+        {/* Fragrance heading and shopping controls. */}
         <div className={styles.catalogHeading}>
           <h1 id="fragrance-catalog-title">Fragrance</h1>
           <div className={styles.tools}>
@@ -342,6 +347,7 @@ export function FragranceCatalog({
                 : "There are no perfumes in the catalog yet."}
           </p>
         )}
+        {/* Perfume cards and editorial tiles in catalog order. */}
         <div className={styles.grid}>
           {results.flatMap((product, index) => [
             ...(featuresByPosition.get(index) ?? []),

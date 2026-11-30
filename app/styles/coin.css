@@ -1,3 +1,4 @@
+/* Base typography, colors, and control styles. Page palettes override these in interiors.css and shopping.css. */
 .kairos {
   --ivory: #f0ebe3;
   --bronze: #a87952;
@@ -101,6 +102,7 @@
   letter-spacing: 0.16em;
   text-transform: uppercase;
 }
+/* Shared announcement, wordmark, navigation, and bag. */
 .announcement {
   display: flex;
   justify-content: space-between;
@@ -168,6 +170,7 @@
 .k-section {
   padding: 100px 6%;
 }
+/* Standard page gutters and minimum height. */
 .k-page {
   padding: 65px 6% 110px;
   min-height: 65vh;
@@ -216,6 +219,7 @@
   height: 400px;
   overflow: hidden;
 }
+/* Shared image frame and placeholder sizing. */
 .k-image {
   position: relative;
   min-height: 200px;
@@ -476,6 +480,7 @@
   color: #c4a17e;
   margin-bottom: 18px;
 }
+/* Reusable product tile and catalog grid styles. */
 .k-product-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -628,6 +633,7 @@
   color: #bcaa98 !important;
   line-height: 1.8;
 }
+/* Footer spacing, link columns, and bottom row. */
 .k-footer {
   padding: 65px 6% 30px;
   border-top: 1px solid #493a2e;
@@ -761,6 +767,7 @@
 .quiet-note .k-link {
   margin: 20px auto 0;
 }
+/* Catalog search, filters, and sorting controls. */
 .catalog-tools {
   display: flex;
   align-items: end;
@@ -886,6 +893,7 @@
   color: #bfa891;
   flex-wrap: wrap;
 }
+/* Product page image, description, and buying controls. */
 .product-detail {
   display: grid;
   grid-template-columns: 1.15fr 1fr;
@@ -944,6 +952,7 @@
 .purchase > p[role] {
   min-height: 24px;
 }
+/* Bag line items and order summary. */
 .bag-layout {
   display: grid;
   grid-template-columns: 1.7fr 1fr;
@@ -1027,6 +1036,7 @@
   align-items: start;
   gap: 25px;
 }
+/* Scent quiz choices, progress, and results. */
 .quiz {
   max-width: 1000px;
 }
@@ -1162,6 +1172,7 @@
   flex-wrap: wrap;
   margin-bottom: 25px;
 }
+/* Private admin layout and editors. */
 .admin-page {
   max-width: 1300px;
   margin: auto;

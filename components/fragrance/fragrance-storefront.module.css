@@ -1,3 +1,4 @@
+/* Bookcase section and house links. */
 .room {
   --room-muted: #f6e6d7;
   --room-ink: #fff9f1;
@@ -19,6 +20,7 @@
 .room :is(a, input):focus-visible {
   outline-color: #fff2ce;
 }
+/* Search field and suggestion dropdown. */
 .search {
   position: relative;
   z-index: 3;
@@ -85,6 +87,7 @@
   white-space: nowrap;
 }
 
+/* Catalog heading, product count, and paper background. */
 .catalog {
   --catalog-gutter: clamp(0.9rem, 2.25vw, 2.5rem);
   background: #faf8f3 url("/assets/matcha-paper-grain.png");
@@ -152,6 +155,7 @@
 .demo {
   margin-top: 1.75rem;
 }
+/* Filter panel placement and field sizing. */
 .filterPanel {
   position: absolute;
   top: 100%;
@@ -200,6 +204,7 @@
   min-height: 36px;
   text-decoration: underline;
 }
+/* Product and editorial tile columns. */
 .grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));

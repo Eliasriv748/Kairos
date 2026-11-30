@@ -17,6 +17,7 @@
   --room-field: #fffdf8;
   --room-hover: var(--kairos-red);
 }
+/* Paper texture behind page content and footer. */
 .kairos.storefront:is(.theme-shop, .theme-about) {
   background-image: var(--paper-grain);
 }
@@ -27,11 +28,13 @@
 .storefront.theme-about main .quiet-note {
   background-image: var(--paper-grain);
 }
+/* Shared announcement and header surface. */
 .storefront .storefront-top {
   color: var(--room-ink);
   background: var(--room-bg) var(--paper-grain);
   font-family: var(--serif);
 }
+/* Red homepage palette, including the header and footer. */
 .kairos.storefront.storefront-home,
 .storefront-home .storefront-top {
   --room-bg: var(--kairos-red);
@@ -64,6 +67,7 @@
 .storefront .k-header {
   padding-block: 18px;
 }
+/* Desktop navigation uses equal side columns to stay centered. */
 @media (min-width: 761px) {
   .storefront .k-header {
     display: grid;
@@ -97,6 +101,7 @@
 .storefront .k-header nav a[aria-current] {
   font-weight: 700;
 }
+/* Homepage featured row and product card spacing. */
 .home-products {
   padding: clamp(1.65rem, 3.6vw, 3.3rem) max(4%, calc((100% - 1360px) / 2));
 }
@@ -141,6 +146,7 @@
   position: absolute;
   inset: 0;
 }
+/* Shop category links and the current category indicator. */
 .shop-category-nav {
   display: flex;
   flex-wrap: wrap;
@@ -174,6 +180,7 @@
   font-size: 0.875rem;
   line-height: 1.45;
 }
+/* Product page and Add to bag controls. */
 .storefront .purchase .k-button.primary {
   min-height: 52px;
   background: var(--kairos-red);
@@ -200,6 +207,7 @@
 .storefront .product-detail .notes span {
   font-size: 0.8rem;
 }
+/* Mobile logo and menu alignment, plus smaller product layouts. */
 @media (max-width: 760px) {
   .storefront .k-header {
     display: grid;
@@ -272,6 +280,7 @@
   text-decoration: underline;
   text-underline-offset: 0.2em;
 }
+/* Shop All and packaged tea page title spacing. */
 .storefront .shop-listing .page-intro {
   margin-bottom: 1.25rem;
 }

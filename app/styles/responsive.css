@@ -19,6 +19,7 @@
   background: transparent;
   padding: 0;
 }
+/* Extra-wide layouts. */
 @media (min-width: 1600px) {
   .hero-discipline {
     height: 490px;
@@ -33,6 +34,7 @@
     padding-top: 60px;
   }
 }
+/* Tablet spacing and column adjustments. */
 @media (max-width: 1000px) {
   .k-header nav {
     gap: 22px;
@@ -90,6 +92,7 @@
     gap: 30px;
   }
 }
+/* Mobile stacking. See shopping.css for the storefront header overrides. */
 @media (max-width: 760px) {
   .announcement {
     justify-content: center;
@@ -491,6 +494,7 @@
     gap: 20px;
   }
 }
+/* Reduce animation when requested by the visitor. */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

@@ -4,10 +4,12 @@ import styles from "./fragrance-bookcase.module.css";
 
 type Book = { title: string; href: string; binding: number };
 
+// Links on the first shelf. The other books come from the house list.
 const navigationBooks: Book[] = [
   { title: "Home", href: "/", binding: 1 },
   { title: "Brands A–Z", href: "/fragrance/a-z", binding: 0 },
 ];
+// Shelf capacity and spine arrangements.
 const booksPerCabinet = 24;
 const arrangements = [
   "leanLeft",
@@ -37,6 +39,7 @@ function Spine({ book }: { book: Book }) {
   );
 }
 
+// The cabinet links each book to its fragrance house.
 export function FragranceBookcase({ brands }: { brands: Brand[] }) {
   const volumes = [
     ...navigationBooks,
@@ -116,6 +119,7 @@ export function FragranceBookcase({ brands }: { brands: Brand[] }) {
   );
 }
 
+// Alphabetical house directory at /fragrance/a-z.
 export function FragranceIndex({ brands }: { brands: Brand[] }) {
   const groups = new Map<string, Brand[]>();
   const sorted = [...brands].sort((a, b) => alphabet.compare(a.name, b.name));

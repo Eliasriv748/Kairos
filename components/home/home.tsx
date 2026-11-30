@@ -1,8 +1,9 @@
 import Link from "next/link";
 import type { Item } from "@/lib/catalog";
-import { ProductCard } from "./store";
+import { ProductCard } from "@/components/shared/store";
 
 export function Home({ products }: { products: Item[] }) {
+  // Featured products use in-stock catalog items, with fragrance first and one tea slot.
   const available = products.filter((product) =>
     product.variants.some((variant) => variant.available),
   );
@@ -24,6 +25,7 @@ export function Home({ products }: { products: Item[] }) {
 
   return (
     <main id="main">
+      {/* Landing artwork. The lid outlines align with the original brass-case image. */}
       <section className="brass-hero" aria-labelledby="home-title">
         <h1 id="home-title" className="sr-only">
           Kairos, Tea &amp; Fragrance
@@ -51,6 +53,7 @@ export function Home({ products }: { products: Item[] }) {
             />
           </svg>
         </div>
+        {/* Homepage destinations. Edit the labels or links here. */}
         <div className="brass-entrances">
           <Link className="brass-entry brass-entry-matcha" href="/matcha">
             <span>Cafe</span>
@@ -61,6 +64,7 @@ export function Home({ products }: { products: Item[] }) {
         </div>
       </section>
 
+      {/* Featured shopping row. Product names, prices, and images come from the catalog. */}
       <section className="home-products" aria-labelledby="featured-title">
         <div className="shop-section-heading">
           <h2 id="featured-title">Featured products</h2>

@@ -2,11 +2,12 @@
 
 import { useState } from "react";
 import type { FragranceFeature } from "@/lib/content";
-import { api } from "./store";
+import { api } from "@/components/shared/store";
 
 type Target = { name: string; slug: string };
 type Targets = Record<FragranceFeature["kind"], Target[]>;
 
+// Admin editor for fragrance catalog images, destinations, crop, and order.
 export function FragranceFeatureEditor({
   value,
   save,

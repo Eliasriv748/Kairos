@@ -19,6 +19,7 @@
   inset: 0;
   background: url("/assets/brass-case.webp") 50% 50% / cover no-repeat;
 }
+/* Adjust the label spacing on the two sides of the brass case. */
 .brass-entrances {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -89,6 +90,7 @@
     transition: none !important;
   }
 }
+/* Position the case using the artwork’s proportions and visual center. */
 .brass-art {
   inset: 50% auto auto 50%;
   width: min(max(100%, calc(100svh * 1.777)), 135vw);
@@ -108,6 +110,7 @@
     opacity 0.22s ease,
     transform 0.48s cubic-bezier(0.2, 0.65, 0.3, 1);
 }
+/* Lid masks are aligned to the current image. Recheck these if the artwork changes. */
 .brass-lid-left {
   clip-path: polygon(
     35.6% 45.75%,
@@ -139,6 +142,7 @@
   );
   transform-origin: 62.4% 37%;
 }
+/* Light the seam and lift the corresponding lid on hover or focus. */
 .brass-seams {
   position: absolute;
   width: 100%;

@@ -2,9 +2,10 @@
 import Link from "next/link";
 import { useRef, useState } from "react";
 import { useSearchParams } from "next/navigation";
-import { api, ProductCard } from "./store";
+import { api, ProductCard } from "@/components/shared/store";
 import { recommend, type Item, quizQuestions } from "@/lib/catalog";
 import type { Slot } from "@/lib/reservations";
+// Scent quiz flow. Edit questions and recommendation tags in lib/catalog.ts or in Admin.
 export function Quiz({
   products,
   questions,
@@ -131,6 +132,7 @@ export function Quiz({
     </div>
   );
 }
+// Contact form fields and submission feedback.
 export function ContactForm() {
   const [status, setStatus] = useState("");
   const [busy, setBusy] = useState(false);
@@ -202,6 +204,7 @@ export function ContactForm() {
     </form>
   );
 }
+// Guest details and selectable reservation slots.
 export function ReservationForm({ slots }: { slots: Slot[] }) {
   const [status, setStatus] = useState("");
   const [busy, setBusy] = useState(false);
@@ -295,6 +298,7 @@ export function ReservationForm({ slots }: { slots: Slot[] }) {
     </form>
   );
 }
+// Reservation lookup and cancellation using the guest’s private link.
 export function CancelReservation() {
   const params = useSearchParams();
   const [message, setMessage] = useState("");

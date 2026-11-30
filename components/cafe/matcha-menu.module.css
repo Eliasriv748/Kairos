@@ -1,9 +1,11 @@
+/* Center the menu and control its maximum width. */
 .page {
   width: min(92%, 48rem);
   min-height: 65vh;
   padding-block: clamp(1rem, 3vw, 2.5rem) clamp(2rem, 6vw, 5rem);
   margin-inline: auto;
 }
+/* Title banner color, texture, and spacing. */
 .heading {
   padding: clamp(1.6rem, 5vw, 3.5rem) 1rem;
   background: var(--kairos-red) var(--paper-grain);
@@ -25,6 +27,7 @@
   color: var(--kairos-red);
   margin-top: 1rem;
 }
+/* Drink groups and price alignment. */
 .menuSection {
   margin-top: clamp(1.35rem, 4vw, 2.25rem);
   scroll-margin-top: 1rem;

@@ -44,6 +44,7 @@ export function db() {
     connection.exec(
       readFileSync(resolve("db/migrations/001_initial.sql"), "utf8"),
     );
+    // First-run copy and feature settings. Existing content records are edited in Admin.
     const defaults: Record<string, unknown> = {
       settings: defaultSettings,
       faq: defaultFaq,
@@ -152,6 +153,7 @@ export function db() {
           })),
         ),
       );
+    // Seed demo products and inventory without overwriting existing records.
     for (const product of sampleProducts) {
       connection
         .prepare("INSERT OR IGNORE INTO products(id,slug,data) VALUES(?,?,?)")
@@ -166,6 +168,7 @@ export function db() {
   }
   return connection;
 }
+// Keep related database writes atomic.
 export function transaction<T>(work: () => T): T {
   const sql = db();
   sql.exec("BEGIN IMMEDIATE");
@@ -178,6 +181,7 @@ export function transaction<T>(work: () => T): T {
     throw error;
   }
 }
+// Read the current saved content rather than the seed defaults.
 export function content<T>(key: string): T {
   const row = db().prepare("SELECT value FROM content WHERE key=?").get(key) as
     { value: string } | undefined;

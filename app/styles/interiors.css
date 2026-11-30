@@ -3,6 +3,7 @@
   --crimson: #781e29;
   --bronze: #a38a5c;
 }
+/* Default red palette and the shared paper-grain asset. */
 .kairos.storefront {
   --kairos-red: #892627;
   --paper-grain: url("/assets/matcha-paper-grain.png");
@@ -17,6 +18,7 @@
   --room-field: #571b25;
   --room-hover: #f4dfbe;
 }
+/* Fragrance and perfume product palette. */
 .kairos.storefront.theme-fragrance,
 .kairos.storefront:has([data-product-category="fragrance"]),
 .storefront .home-room-fragrance {
@@ -31,6 +33,7 @@
   --room-field: #fffdf8;
   --room-hover: var(--kairos-red);
 }
+/* Charcoal palette for Our Story. */
 .kairos.storefront.theme-about,
 .storefront .home-room-about {
   --room-bg: #292724;
@@ -61,6 +64,7 @@
 .storefront .k-bag > span {
   border-color: var(--room-accent);
 }
+/* Apply each page’s palette to copy, fields, cards, and feedback. */
 .storefront main :is(p, label, .breadcrumb, .result-count) {
   color: var(--room-muted);
 }
@@ -142,6 +146,7 @@
 .storefront main .form-success {
   background: var(--room-surface);
 }
+/* Footer colors follow the current page palette. */
 .storefront .k-footer p,
 .storefront .k-footer :is(.footer-intro > span, .footer-bottomline) {
   color: var(--room-muted);

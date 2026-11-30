@@ -38,12 +38,14 @@ export function StoreShell({
   const [count, setCount] = useState(0);
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
+  // Site-wide navigation. Edit labels and paths here.
   const navigation = [
     ["/shop", "Shop all"],
     ["/fragrance", "Fragrance"],
     ["/matcha", "Cafe"],
     ["/about", "Our story"],
   ];
+  // Page palettes live in app/styles/interiors.css and app/styles/shopping.css.
   const roomTheme = /^\/(fragrance|discovery)(?:\/|$)/.test(pathname)
     ? " theme-fragrance"
     : pathname === "/about"
@@ -77,6 +79,7 @@ export function StoreShell({
       <div
         className={`kairos storefront${roomTheme}${pathname === "/" ? " storefront-home" : ""}`}
       >
+        {/* Announcement and navigation shared by the public pages. */}
         <div className="storefront-top">
           <div className="announcement">
             {settings.announcement}{" "}
@@ -141,6 +144,7 @@ export function StoreShell({
           </header>
         </div>
         {children}
+        {/* Site-wide footer. Store address and opening details come from Settings. */}
         <footer className="k-footer">
           <div className="footer-intro">
             <Link href="/" className="footer-logo">
@@ -158,6 +162,7 @@ export function StoreShell({
               {settings.opening}
             </span>
           </div>
+          {/* Footer navigation groups. Edit these links independently of the header. */}
           <div className="footer-links">
             <div>
               <span className="k-label">Explore</span>
@@ -185,6 +190,7 @@ export function StoreShell({
               </a>
             </div>
           </div>
+          {/* Copyright and back-to-top link. */}
           <div className="footer-bottomline">
             <span>© {new Date().getFullYear()} Kairos</span>
             <span>A meaningful moment, in your own time.</span>
@@ -195,6 +201,7 @@ export function StoreShell({
     </CartContext>
   );
 }
+// Shared image and placeholder treatment. Product and editorial photos are set in the catalog or admin.
 export function ImageSlot({
   src,
   alt,
@@ -233,6 +240,7 @@ export function ImageSlot({
     </div>
   );
 }
+// Product tiles show the brand, starting price, name, and notes.
 export function ProductCard({
   product,
   editorial = false,
@@ -283,6 +291,7 @@ export function ProductCard({
     </Link>
   );
 }
+// Shop All and take-home tea filters, sorting, and results.
 export function CatalogGrid({
   products,
   category,
@@ -386,6 +395,7 @@ export function CatalogGrid({
     </>
   );
 }
+// Product-page size, quantity, and Add to bag controls.
 export function ProductPurchase({ product }: { product: Item }) {
   const [variantId, setVariantId] = useState(
     product.variants.find((variant) => variant.available)?.id ??
@@ -470,6 +480,7 @@ export function ProductPurchase({ product }: { product: Item }) {
     </div>
   );
 }
+// Shopping bag display, quantity updates, and checkout handoff.
 export function Bag() {
   const [cart, setCart] = useState<CartView | null>(null);
   const [error, setError] = useState("");

@@ -1,4 +1,5 @@
 import type { Brand } from "./catalog";
+// Starting values for the announcement, location, and hours. Edit a running site in Admin → Content → Settings.
 export const defaultSettings = {
   announcement: "A new meeting of tea & fragrance",
   opening: "Opening details to come",
@@ -14,6 +15,7 @@ export type FragranceFeature = {
   focus: "top" | "center" | "bottom";
   after: number;
 };
+// Starting editorial tiles for the fragrance page.
 export const defaultFragranceFeatures: FragranceFeature[] = [
   {
     kind: "brand",
@@ -23,6 +25,7 @@ export const defaultFragranceFeatures: FragranceFeature[] = [
     after: 0,
   },
 ];
+// Starting FAQ copy. Existing databases use the saved Admin content.
 export const defaultFaq = [
   {
     question: "What is Kairos?",
@@ -54,6 +57,7 @@ export const defaultFaq = [
       "The shipping and returns pages show the current policy status. Kairos must approve those details before live checkout opens.",
   },
 ];
+// Homepage metadata and historical content fields stored in SQLite.
 export type HomeContent = {
   eyebrow: string;
   title: string;
@@ -65,6 +69,7 @@ export type HomeContent = {
   seoDescription: string;
 };
 export type AboutContent = { title: string; body: string; image: string };
+// Feature switches for reservations, services, and checkout readiness.
 export type Flags = {
   reservations: boolean;
   ceremonies: boolean;
@@ -72,6 +77,7 @@ export type Flags = {
   expandedCollections: boolean;
   approvedPolicies: boolean;
 };
+// Drink fields used by both the café page and the admin editor.
 export type MenuEntry = {
   name: string;
   detail: string;

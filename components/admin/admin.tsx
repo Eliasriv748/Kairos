@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
-import { api } from "./store";
+import { api } from "@/components/shared/store";
 import type { Item } from "@/lib/catalog";
 import { menuCategory, type MenuEntry } from "@/lib/content";
 import { FragranceFeatureEditor } from "./fragrance-feature-editor";
@@ -26,6 +26,7 @@ function title(key: string) {
     .replace(/_/g, " ")
     .replace(/^./, (c) => c.toUpperCase());
 }
+// Shared form controls for editable content.
 function Fields({
   value,
   onChange,
@@ -125,6 +126,7 @@ function Fields({
     </div>
   );
 }
+// Content form and save feedback.
 function Editor({
   label,
   value,
@@ -159,6 +161,7 @@ function Editor({
     </form>
   );
 }
+// Read-only tables for administrative records.
 function Table({ rows }: { rows: Row[] }) {
   return rows.length ? (
     <div className="admin-table-wrap">
@@ -208,6 +211,7 @@ const newProduct: Item = {
     },
   ],
 };
+// Private admin view with sign-in and content management tabs.
 export function Admin() {
   const [data, setData] = useState<State | null>(null);
   const [tab, setTab] = useState("content");
@@ -343,6 +347,7 @@ export function Admin() {
           </button>
         ))}
       </div>
+      {/* Site copy, café menu, house features, and image upload. */}
       {tab === "content" && (
         <>
           <p>
@@ -413,6 +418,7 @@ export function Admin() {
           )}
         </>
       )}
+      {/* Product details, prices, variants, and images. */}
       {tab === "products" &&
         (data.provider === "shopify" ? (
           <p className="notice">
@@ -456,6 +462,7 @@ export function Admin() {
             </details>
           </>
         ))}
+      {/* Stock controls for the local catalog. */}
       {tab === "inventory" &&
         (data.provider === "shopify" ? (
           <p>Manage inventory in Shopify.</p>
@@ -491,6 +498,7 @@ export function Admin() {
             ))}
           </>
         ))}
+      {/* Read-only order records. */}
       {tab === "orders" && (
         <>
           <p>
@@ -500,6 +508,7 @@ export function Admin() {
           <Table rows={data.orders} />
         </>
       )}
+      {/* Manage bookings and schedule slots. */}
       {tab === "reservations" && (
         <>
           <p>
@@ -597,7 +606,9 @@ export function Admin() {
           ))}
         </>
       )}
+      {/* Contact messages. */}
       {tab === "inquiries" && <Table rows={data.inquiries} />}{" "}
+      {/* Email delivery queue. */}
       {tab === "outbox" && (
         <>
           <p>
@@ -608,6 +619,7 @@ export function Admin() {
           <Table rows={data.outbox} />
         </>
       )}{" "}
+      {/* History of administrative changes. */}
       {tab === "audit" && <Table rows={data.audit} />}
       {message && (
         <div className="admin-status" role="status">

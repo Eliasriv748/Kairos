@@ -1,12 +1,12 @@
-import { MatchaMenu } from "@/components/matcha-menu";
+import { MatchaMenu } from "@/components/cafe/matcha-menu";
 import Link from "next/link";
 import {
   FragranceBookcase,
   FragranceIndex,
-} from "@/components/fragrance-bookcase";
+} from "@/components/fragrance/fragrance-bookcase";
 import { notFound, redirect } from "next/navigation";
-import { FragranceCatalog } from "@/components/fragrance-storefront";
-import fragranceStyles from "@/components/fragrance-storefront.module.css";
+import { FragranceCatalog } from "@/components/fragrance/fragrance-storefront";
+import fragranceStyles from "@/components/fragrance/fragrance-storefront.module.css";
 import { Suspense } from "react";
 import type { Metadata } from "next";
 import { content, db } from "@/lib/db";
@@ -32,14 +32,15 @@ import {
   CatalogGrid,
   ProductPurchase,
   Bag,
-} from "@/components/store";
+} from "@/components/shared/store";
 import {
   Quiz,
   ContactForm,
   ReservationForm,
   CancelReservation,
-} from "@/components/experiences";
+} from "@/components/experiences/experiences";
 type Props = { params: Promise<{ slug: string[] }> };
+// Default browser tab titles by public route.
 const titles: Record<string, string> = {
   matcha: "Cafe",
   "matcha/products": "Tea to take home",
@@ -63,6 +64,7 @@ const titles: Record<string, string> = {
   "order/success": "Your order",
   "order/cancelled": "A moment on hold",
 };
+// Search metadata for pages, products, and houses.
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const path = (await params).slug.join("/");
   const product = path.startsWith("products/")
@@ -92,6 +94,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       : {}),
   };
 }
+// Shared page heading. Change individual page copy in the route sections below.
 function Intro({
   eyebrow,
   title,
@@ -113,6 +116,7 @@ export default async function Page({ params }: Props) {
   const segments = (await params).slug;
   const path = segments.join("/");
   const provider = env().COMMERCE_PROVIDER;
+  // Fragrance landing and legacy links to the catalog and bookcase.
   if (path === "fragrance/brands") redirect("/fragrance#bookcase");
   if (path === "fragrance/products") redirect("/fragrance#perfumes");
   if (path === "fragrance") {
@@ -148,9 +152,11 @@ export default async function Page({ params }: Props) {
       </main>
     );
   }
+  // Cafe drinks menu and its legacy route alias.
   if (path === "matcha/menu") redirect("/matcha");
   if (path === "matcha")
     return <MatchaMenu entries={content<MenuEntry[]>("menu")} />;
+  // Shop All, take-home tea, and Shopify collections.
   if (
     ["shop", "matcha/products"].includes(path) ||
     segments[0] === "collections"
@@ -205,6 +211,7 @@ export default async function Page({ params }: Props) {
       </main>
     );
   }
+  // Alphabetical fragrance house directory.
   if (path === "fragrance/a-z")
     return (
       <main id="main" className="k-page">
@@ -212,6 +219,7 @@ export default async function Page({ params }: Props) {
         <FragranceIndex brands={content<Brand[]>("brands")} />
       </main>
     );
+  // House detail page and its products.
   if (
     segments[0] === "fragrance" &&
     segments[1] === "brands" &&
@@ -247,6 +255,7 @@ export default async function Page({ params }: Props) {
       </main>
     );
   }
+  // Product detail page, purchase controls, and search-engine product data.
   if (segments[0] === "products" && segments.length === 2) {
     const product = (await catalog()).find((p) => p.slug === segments[1]);
     if (!product) notFound();
@@ -326,6 +335,7 @@ export default async function Page({ params }: Props) {
       </main>
     );
   }
+  // Our Story. The heading, story paragraphs, and image are saved in Admin.
   if (path === "about") {
     const about = content<AboutContent>("about");
     return (
@@ -357,6 +367,7 @@ export default async function Page({ params }: Props) {
       </main>
     );
   }
+  // Fragrance discovery quiz.
   if (path === "discovery")
     return (
       <main id="main" className="k-page discovery-page">
@@ -371,6 +382,7 @@ export default async function Page({ params }: Props) {
         />
       </main>
     );
+  // Shopping bag and checkout entry point.
   if (path === "cart")
     return (
       <main id="main" className="k-page">
@@ -378,6 +390,7 @@ export default async function Page({ params }: Props) {
         <Bag />
       </main>
     );
+  // Checkout handoff status and return links.
   if (path === "checkout")
     return (
       <main id="main" className="k-page">
@@ -413,6 +426,7 @@ export default async function Page({ params }: Props) {
         </div>
       </main>
     );
+  // Order status based on the confirmed commerce record.
   if (path === "order/success") {
     const cart = await getCart();
     const order = cart
@@ -457,6 +471,7 @@ export default async function Page({ params }: Props) {
       </main>
     );
   }
+  // Return path after checkout is cancelled.
   if (path === "order/cancelled")
     return (
       <main id="main" className="k-page">
@@ -470,6 +485,7 @@ export default async function Page({ params }: Props) {
         </Link>
       </main>
     );
+  // Reservations landing page and availability state.
   if (path === "reservations") {
     const flags = content<Flags>("flags");
     const slots = availableSlots();
@@ -499,6 +515,7 @@ export default async function Page({ params }: Props) {
       </main>
     );
   }
+  // Guest reservation cancellation page.
   if (path === "reservations/cancel")
     return (
       <main id="main" className="k-page">
@@ -508,6 +525,7 @@ export default async function Page({ params }: Props) {
         </Suspense>
       </main>
     );
+  // Contact form and current store details from Settings.
   if (path === "contact")
     return (
       <main id="main" className="k-page">
@@ -539,6 +557,7 @@ export default async function Page({ params }: Props) {
         </div>
       </main>
     );
+  // FAQ questions and answers from Admin.
   if (path === "faq")
     return (
       <main id="main" className="k-page prose-page">
@@ -556,6 +575,7 @@ export default async function Page({ params }: Props) {
         </Link>
       </main>
     );
+  // Public policy pages. Edit their copy and approval status in Admin.
   if (["shipping", "returns", "privacy", "terms"].includes(path)) {
     const policies = content<Record<string, string>>("policies");
     return (
@@ -576,6 +596,7 @@ export default async function Page({ params }: Props) {
       </main>
     );
   }
+  // Optional experiences enabled through Admin content.
   const future = content<FutureSection[]>("sections").find(
     (s) => s.enabled && s.slug === path,
   );

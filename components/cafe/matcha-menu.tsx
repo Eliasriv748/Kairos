@@ -3,6 +3,7 @@ import { matcha116Menu, menuCategory, type MenuEntry } from "@/lib/content";
 import styles from "./matcha-menu.module.css";
 
 export function MatchaMenu({ entries }: { entries: MenuEntry[] }) {
+  // Group drinks by the category entered in Admin → Content → Menu.
   const categories = new Map<string, MenuEntry[]>();
   for (const entry of entries) {
     const category = menuCategory(entry);
@@ -11,6 +12,7 @@ export function MatchaMenu({ entries }: { entries: MenuEntry[] }) {
     categories.set(category, items);
   }
 
+  // Show the delivery-price note while the Matcha 116 sample menu is in use.
   const isMatcha116Preview =
     entries.length === matcha116Menu.length &&
     entries.every((entry) =>
@@ -24,6 +26,7 @@ export function MatchaMenu({ entries }: { entries: MenuEntry[] }) {
 
   return (
     <main id="main" className={styles.page}>
+      {/* Red title banner. */}
       <header className={styles.heading}>
         <h1>Matcha &amp; Tea</h1>
       </header>
@@ -34,6 +37,7 @@ export function MatchaMenu({ entries }: { entries: MenuEntry[] }) {
         </p>
       )}
 
+      {/* Centered drinks menu, with names and descriptions on the left and prices on the right. */}
       {categories.size ? (
         [...categories].map(([name, drinks], index) => {
           const id = `drinks-${index + 1}`;
@@ -63,6 +67,7 @@ export function MatchaMenu({ entries }: { entries: MenuEntry[] }) {
         <p>The tea menu is coming soon.</p>
       )}
 
+      {/* Link to packaged tea in the shop. */}
       <div className={styles.shopLink}>
         <Link className="shop-text-link" href="/matcha/products">
           Shop tea to take home

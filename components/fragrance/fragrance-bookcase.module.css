@@ -1,4 +1,5 @@
 /* The photo supplies the frame and ledges. Shelves are positioned in its coordinate space. */
+/* Bookcase dimensions, shelf positions, and interactive book spines. */
 .gallery {
   display: grid;
   justify-items: center;
