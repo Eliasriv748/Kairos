@@ -1,0 +1,1 @@
+const menu=document.querySelector(".k-menu");const nav=document.getElementById("k-navigation");menu?.addEventListener("click",()=>{const open=nav.classList.toggle("is-open");menu.setAttribute("aria-expanded",String(open));menu.textContent=open?"Close −":"Menu +";});
