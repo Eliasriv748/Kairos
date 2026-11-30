@@ -166,7 +166,7 @@ try {
     }
     await page.goto(base);
     await page
-      .getByRole("heading", { name: /Independent fragrance/ })
+      .getByRole("heading", { name: "Kairos, Tea & Fragrance" })
       .waitFor();
     assert.equal(
       await page.locator(".home-product-grid .k-product").count(),
@@ -184,31 +184,33 @@ try {
         .getByRole("link", { name: "Shop all products", exact: true })
         .isVisible(),
     );
-    await page
-      .getByRole("link", { name: "Shop matcha & tea", exact: true })
-      .focus();
+    await page.locator(".brass-entry-matcha").focus();
     await page.keyboard.press("Enter");
+    await page.waitForURL(base + "/matcha");
+    await page
+      .getByRole("heading", { name: "Matcha & Tea", level: 1 })
+      .waitFor();
+    assert.equal(
+      await page.locator("#k-navigation a[href^='/matcha']").count(),
+      1,
+    );
+    await page
+      .getByRole("link", { name: "Shop tea to take home", exact: true })
+      .click();
     await page.waitForURL(base + "/matcha/products");
     assert.equal(await page.locator(".k-product").count(), 2);
-    await page
-      .locator(".shop-category-nav")
-      .getByRole("link", { name: "Café menu" })
-      .click();
-    await page.waitForURL(base + "/matcha");
-    await page.getByRole("heading", { name: "Café menu" }).waitFor();
+    await page.goto(base + "/matcha");
     await page
       .getByRole("heading", { name: "Orange Miso Matcha", level: 3 })
       .waitFor();
     await page.getByRole("heading", { name: "Hojicha", exact: true }).waitFor();
-    await page
-      .getByRole("navigation", { name: "Drink categories" })
-      .getByRole("link", { name: "Hojicha" })
-      .click();
-    await page.waitForURL(base + "/matcha#drinks-2");
+    assert.equal(
+      await page.getByRole("navigation", { name: "Drink categories" }).count(),
+      0,
+    );
+    assert.equal(await page.locator("main header").innerText(), "Matcha & Tea");
     await page.goto(base);
-    await page
-      .getByRole("link", { name: "Shop fragrance", exact: true })
-      .click();
+    await page.locator(".brass-entry-fragrance").click();
     await page.waitForURL(base + "/fragrance");
     assert.deepEqual(
       await page
@@ -237,12 +239,26 @@ try {
       await page.waitForURL(base + "/fragrance");
     }
     await page.goto(base + "/fragrance");
-    await page.getByRole("button", { name: "Open navigation" }).click();
-    await page
-      .locator("#k-navigation")
-      .getByRole("link", { name: "Matcha & tea" })
-      .waitFor();
-    await page.keyboard.press("Escape");
+    if (device === "mobile") {
+      await page.getByRole("button", { name: "Menu +" }).click();
+    }
+    const navigation = page.locator("#k-navigation");
+    assert.deepEqual(await navigation.getByRole("link").allTextContents(), [
+      "Shop all",
+      "Fragrance",
+      "Cafe",
+      "Our story",
+    ]);
+    await navigation.getByRole("link", { name: "Cafe", exact: true }).waitFor();
+    if (device === "mobile") {
+      await page.keyboard.press("Escape");
+      assert.equal(
+        await page
+          .getByRole("button", { name: "Menu +" })
+          .getAttribute("aria-expanded"),
+        "false",
+      );
+    }
     await page.getByRole("button", { name: "Search", exact: true }).click();
     const fragranceSearch = page.getByRole("searchbox", {
       name: "Search houses and perfumes",

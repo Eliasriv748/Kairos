@@ -12,7 +12,7 @@ export default async function Page() {
   const products = await catalog();
   return (
     <StoreShell settings={content<SiteSettings>("settings")}>
-      <Home content={content<HomeContent>("home")} products={products} />
+      <Home products={products} />
     </StoreShell>
   );
 }

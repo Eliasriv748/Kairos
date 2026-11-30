@@ -41,8 +41,8 @@ import {
 } from "@/components/experiences";
 type Props = { params: Promise<{ slug: string[] }> };
 const titles: Record<string, string> = {
-  matcha: "Café menu",
-  "matcha/products": "Matcha & tea",
+  matcha: "Cafe",
+  "matcha/products": "Tea to take home",
   fragrance: "Shop fragrance",
   "fragrance/brands": "The fragrance bookcase",
   "fragrance/a-z": "Brands A–Z",
@@ -182,9 +182,8 @@ export default async function Page({ params }: Props) {
             href="/matcha/products"
             aria-current={path === "matcha/products" ? "page" : undefined}
           >
-            Matcha &amp; tea
+            Tea to take home
           </Link>
-          {path === "matcha/products" && <Link href="/matcha">Café menu</Link>}
         </nav>
         {path === "shop" && provider === "shopify" && (
           <nav className="collection-nav" aria-label="Shopify collections">
@@ -265,7 +264,7 @@ export default async function Page({ params }: Props) {
               product.category === "matcha" ? "/matcha/products" : "/fragrance"
             }
           >
-            {product.category === "matcha" ? "Matcha & tea" : "Fragrance"}
+            {product.category === "matcha" ? "Tea to take home" : "Fragrance"}
           </Link>
           <span>/</span>
           <span>{product.name}</span>

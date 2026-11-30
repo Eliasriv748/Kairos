@@ -297,9 +297,9 @@
     padding: 45px 6% 25px;
   }
   .footer-intro {
-    flex-wrap: wrap;
-    align-items: start;
-    padding-bottom: 30px;
+    grid-template-columns: 1fr;
+    gap: 12px;
+    padding-bottom: 24px;
   }
   .footer-logo {
     font-size: 52px;
@@ -309,26 +309,21 @@
   }
   .footer-intro > span {
     font-size: 10px;
-    flex-basis: 100%;
   }
   .footer-links {
-    grid-template-columns: 1fr 1fr;
     padding: 30px 0;
-    gap: 30px 20px;
+    gap: 0.5rem;
   }
   .footer-links a {
     min-height: 32px;
   }
   .footer-bottomline {
-    flex-wrap: wrap;
+    grid-template-columns: 1fr 1fr;
     font-size: 8px;
     gap: 15px;
   }
   .footer-bottomline > span:nth-child(2) {
     display: none;
-  }
-  .footer-bottomline > a {
-    margin-left: auto;
   }
   .k-page {
     padding: 40px 6% 65px;

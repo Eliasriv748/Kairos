@@ -5,6 +5,7 @@
 }
 .kairos.storefront {
   --kairos-red: #892627;
+  --paper-grain: url("/assets/matcha-paper-grain.png");
   --room-bg: var(--kairos-red);
   --room-surface: #651b25;
   --room-ink: #fff5e8;
@@ -186,65 +187,4 @@
     background: white;
     color: black;
   }
-}
-
-/* The fragrance room uses the same compact navigation on desktop and mobile. */
-.storefront.has-fragrance-menu .k-header {
-  display: grid;
-  position: relative;
-  grid-template-columns: auto auto 1fr;
-  gap: clamp(8px, 2vw, 24px);
-  padding-block: 14px;
-}
-.storefront.has-fragrance-menu .k-header .k-menu {
-  display: grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  padding: 0;
-  margin: 0;
-  color: inherit;
-}
-.k-menu-lines {
-  display: grid;
-  gap: 4px;
-}
-.k-menu-lines i {
-  width: 20px;
-  height: 1px;
-  background: currentColor;
-}
-.storefront.has-fragrance-menu .k-header .k-bag {
-  justify-self: end;
-}
-.storefront.has-fragrance-menu .k-header nav {
-  display: none;
-  position: absolute;
-  z-index: 5;
-  top: 100%;
-  left: 5.2%;
-  width: min(260px, 88vw);
-  padding: 0.6rem 1rem;
-  flex-direction: column;
-  gap: 0;
-  background: var(--room-bg);
-  border: 1px solid var(--room-line);
-  box-shadow: 0 10px 24px #2a161329;
-}
-.storefront.has-fragrance-menu .k-header nav.is-open {
-  display: flex;
-}
-.storefront.has-fragrance-menu .k-header nav a {
-  min-height: 44px;
-}
-.storefront.is-fragrance-landing .k-header {
-  --room-bg: var(--kairos-red);
-  --room-hover: #fff5e8;
-  --room-accent: #e0c498;
-  --room-line: #b26f70;
-  background: var(--kairos-red);
-  color: #fff5e8;
-}
-.storefront.is-fragrance-landing .k-header :focus-visible {
-  outline-color: #fff2ce;
 }

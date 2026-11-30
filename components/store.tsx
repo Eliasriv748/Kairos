@@ -38,9 +38,12 @@ export function StoreShell({
   const [count, setCount] = useState(0);
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
-  const compactNav =
-    pathname === "/fragrance" || pathname.startsWith("/fragrance/");
-  const fragranceLanding = pathname === "/fragrance";
+  const navigation = [
+    ["/shop", "Shop all"],
+    ["/fragrance", "Fragrance"],
+    ["/matcha", "Cafe"],
+    ["/about", "Our story"],
+  ];
   const roomTheme = /^\/(fragrance|discovery)(?:\/|$)/.test(pathname)
     ? " theme-fragrance"
     : pathname === "/about"
@@ -71,95 +74,70 @@ export function StoreShell({
   }, []);
   return (
     <CartContext value={{ count, refresh }}>
-      <div
-        className={`kairos storefront${roomTheme}${compactNav ? " has-fragrance-menu" : ""}${fragranceLanding ? " is-fragrance-landing" : ""}`}
-      >
-        {!fragranceLanding && (
+      <div className={`kairos storefront${roomTheme}`}>
+        <div className="storefront-top">
           <div className="announcement">
             {settings.announcement}{" "}
             <span>
               {settings.city} · {settings.opening}
             </span>
           </div>
-        )}
-        <header
-          className="k-header"
-          onKeyDown={(event) => {
-            if (open && event.key === "Escape") {
-              setOpen(false);
-              event.currentTarget
-                .querySelector<HTMLButtonElement>(".k-menu")
-                ?.focus();
-            }
-          }}
-        >
-          <Link
-            className="k-wordmark"
-            href="/"
-            aria-label="Kairos home"
-            onClick={() => setOpen(false)}
+          <header
+            className="k-header"
+            onKeyDown={(event) => {
+              if (open && event.key === "Escape") {
+                setOpen(false);
+                event.currentTarget
+                  .querySelector<HTMLButtonElement>(".k-menu")
+                  ?.focus();
+              }
+            }}
           >
-            KAIROS
-          </Link>
-          <button
-            className="k-menu"
-            aria-expanded={open}
-            aria-controls="k-navigation"
-            aria-label={
-              compactNav
-                ? open
-                  ? "Close navigation"
-                  : "Open navigation"
-                : undefined
-            }
-            onClick={() => setOpen(!open)}
-          >
-            {compactNav ? (
-              <span className="k-menu-lines" aria-hidden="true">
-                <i />
-                <i />
-                <i />
+            <Link
+              className="k-wordmark"
+              href="/"
+              aria-label="Kairos home"
+              onClick={() => setOpen(false)}
+            >
+              KAIROS
+            </Link>
+            <button
+              className="k-menu"
+              aria-expanded={open}
+              aria-controls="k-navigation"
+              onClick={() => setOpen(!open)}
+            >
+              {open ? "Close −" : "Menu +"}
+            </button>
+            <nav
+              id="k-navigation"
+              className={open ? "is-open" : ""}
+              aria-label="Main navigation"
+            >
+              {navigation.map(([href, name]) => (
+                <Link
+                  key={href}
+                  href={href}
+                  aria-current={
+                    pathname === href ||
+                    (href !== "/shop" && pathname.startsWith(href + "/"))
+                      ? "page"
+                      : undefined
+                  }
+                  onClick={() => setOpen(false)}
+                >
+                  {name}
+                </Link>
+              ))}
+            </nav>
+            <Link className="k-bag" href="/cart" onClick={() => setOpen(false)}>
+              Bag{" "}
+              <span aria-label={`${count} items`}>
+                {count.toString().padStart(2, "0")}
               </span>
-            ) : open ? (
-              "Close −"
-            ) : (
-              "Menu +"
-            )}
-          </button>
-          <nav
-            id="k-navigation"
-            className={open ? "is-open" : ""}
-            aria-label="Main navigation"
-          >
-            {[
-              ["/shop", "Shop all"],
-              ["/fragrance", "Fragrance"],
-              ["/matcha/products", "Matcha & tea"],
-              ["/matcha", "Café menu"],
-              ["/about", "Our story"],
-            ].map(([href, name]) => (
-              <Link
-                key={href}
-                href={href}
-                aria-current={
-                  pathname === href ||
-                  (href === "/fragrance" && pathname.startsWith("/fragrance/"))
-                    ? "page"
-                    : undefined
-                }
-                onClick={() => setOpen(false)}
-              >
-                {name}
-              </Link>
-            ))}
-          </nav>
-          <Link className="k-bag" href="/cart" onClick={() => setOpen(false)}>
-            Bag{" "}
-            <span aria-label={`${count} items`}>
-              {count.toString().padStart(2, "0")}
-            </span>
-          </Link>
-        </header>
+            </Link>
+          </header>
+        </div>
         {children}
         <footer className="k-footer">
           <div className="footer-intro">
@@ -180,9 +158,8 @@ export function StoreShell({
             <div>
               <span className="k-label">Explore</span>
               <Link href="/shop">Shop all</Link>
-              <Link href="/matcha/products">Matcha & tea</Link>
               <Link href="/fragrance">Fragrance</Link>
-              <Link href="/matcha">Café menu</Link>
+              <Link href="/matcha">Cafe</Link>
               <Link href="/discovery">Find your scent</Link>
             </div>
             <div>

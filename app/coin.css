@@ -634,9 +634,11 @@
   background: #171411;
 }
 .footer-intro {
-  display: flex;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   align-items: center;
-  justify-content: space-between;
+  justify-items: center;
+  text-align: center;
   gap: 30px;
   padding-bottom: 50px;
   border-bottom: 1px solid #43372c;
@@ -662,12 +664,13 @@
   padding: 40px 0 60px;
   gap: 30px;
   max-width: 850px;
-  margin-left: auto;
+  margin-inline: auto;
+  text-align: center;
 }
 .footer-links > div {
   display: flex;
   flex-direction: column;
-  align-items: start;
+  align-items: center;
   gap: 8px;
 }
 .footer-links .k-label {
@@ -682,8 +685,10 @@
   color: #d1aa87;
 }
 .footer-bottomline {
-  display: flex;
-  justify-content: space-between;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: center;
+  text-align: center;
   font-size: 9px;
   color: #b7a390;
   border-top: 1px solid #43372c;
