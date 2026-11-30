@@ -3,7 +3,7 @@ export const defaultSettings = {
   announcement: "A new meeting of tea & fragrance",
   opening: "Opening details to come",
   city: "New York City",
-  address: "Address to be announced.",
+  address: "172 Canal St",
   hours: "Hours to be announced.",
 };
 export type SiteSettings = typeof defaultSettings;
@@ -31,7 +31,7 @@ export const defaultFaq = [
   },
   {
     question: "Is the boutique open?",
-    answer: "An opening date, address, and hours have not yet been announced.",
+    answer: "An opening date and hours have not yet been announced.",
   },
   {
     question: "Can I buy the demo products?",

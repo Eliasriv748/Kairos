@@ -151,6 +151,8 @@ export function StoreShell({
               <br />A little more presence.
             </p>
             <span>
+              {settings.address}
+              <br />
               {settings.city}
               <br />
               {settings.opening}

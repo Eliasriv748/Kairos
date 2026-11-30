@@ -122,6 +122,20 @@ export function db() {
       connection
         .prepare("INSERT OR IGNORE INTO content(key,value) VALUES(?,?)")
         .run(key, JSON.stringify(value));
+    // Fill the announced address only where the original placeholder is still in use.
+    connection
+      .prepare(
+        "UPDATE content SET value=json_set(value,'$.address',?),version=version+1 WHERE key='settings' AND json_extract(value,'$.address')=?",
+      )
+      .run(defaultSettings.address, "Address to be announced.");
+    const previousOpeningAnswer =
+      "An opening date, address, and hours have not yet been announced.";
+    connection
+      .prepare(
+        "UPDATE content SET value=replace(value,?,'An opening date and hours have not yet been announced.'),version=version+1 WHERE key='faq' AND instr(value,?)>0",
+      )
+      .run(previousOpeningAnswer, previousOpeningAnswer);
+
     // Refresh the old starter menu in existing databases while preserving admin edits.
     connection
       .prepare(
