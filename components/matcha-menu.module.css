@@ -107,3 +107,10 @@
     columns: 1;
   }
 }
+
+.previewNote {
+  max-width: 58ch;
+  margin: 0.8rem auto 0.25rem;
+  font-size: 0.9rem;
+  line-height: 1.55;
+}

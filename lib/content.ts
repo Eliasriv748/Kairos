@@ -78,6 +78,69 @@ export type MenuEntry = {
   price: string;
   category?: string;
 };
+// Matcha 116's published delivery menu is the reference for the Kairos café preview.
+export const matcha116Menu: MenuEntry[] = [
+  {
+    category: "Matcha",
+    name: "Uji Matcha Tea (No Milk)",
+    detail: "Uji matcha whisked with water.",
+    price: "$6.87",
+  },
+  {
+    category: "Matcha",
+    name: "Uji Matcha Latte",
+    detail: "Uji matcha whisked with milk.",
+    price: "$7.64",
+  },
+  {
+    category: "Matcha",
+    name: "Orange Miso Matcha",
+    detail: "Ceremonial matcha with orange and savory miso.",
+    price: "$9.62",
+  },
+  {
+    category: "Matcha",
+    name: "Rose Matcha Latte",
+    detail: "Matcha with a light floral rose flavor.",
+    price: "$8.63",
+  },
+  {
+    category: "Matcha",
+    name: "Vanilla Matcha Latte",
+    detail: "Matcha with a soft vanilla finish.",
+    price: "$8.63",
+  },
+  {
+    category: "Matcha",
+    name: "Banana Matcha Latte",
+    detail: "Matcha and milk with banana.",
+    price: "$8.63",
+  },
+  {
+    category: "Hojicha",
+    name: "Roasted Hojicha Latte",
+    detail: "Roasted green tea with milk.",
+    price: "$7.64",
+  },
+  {
+    category: "Hojicha",
+    name: "Vanilla Hojicha Latte",
+    detail: "Roasted green tea with milk and vanilla.",
+    price: "$8.63",
+  },
+  {
+    category: "Hojicha",
+    name: "Rose Hojicha Latte",
+    detail: "Roasted green tea with milk and a floral rose finish.",
+    price: "$8.63",
+  },
+  {
+    category: "Hojicha",
+    name: "Banana Hojicha Latte",
+    detail: "Roasted green tea with milk and banana.",
+    price: "$8.63",
+  },
+];
 export function menuCategory(entry: MenuEntry): string {
   if (entry.category?.trim()) return entry.category.trim();
   if (entry.name === "Whisked matcha" || entry.name === "Matcha latte")

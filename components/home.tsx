@@ -1,110 +1,139 @@
 import Link from "next/link";
+import type { Item } from "@/lib/catalog";
 import type { HomeContent } from "@/lib/content";
-import { ImageSlot } from "./store";
+import { ImageSlot, ProductCard } from "./store";
 
-export function Home({ content }: { content: HomeContent }) {
+export function Home({
+  content,
+  products,
+}: {
+  content: HomeContent;
+  products: Item[];
+}) {
+  const available = products.filter((product) =>
+    product.variants.some((variant) => variant.available),
+  );
+  const featuredTea = available.find(
+    (product) => product.category === "matcha",
+  );
+  const featured = [
+    ...available
+      .filter((product) => product.category === "fragrance")
+      .slice(0, 3),
+    ...(featuredTea ? [featuredTea] : []),
+  ];
+  for (const product of available) {
+    if (featured.length === 4) break;
+    if (!featured.includes(product)) featured.push(product);
+  }
+
+  const preview = products.some((product) => product.demo);
+  const heroImage = content.scentImage.includes("placeholder")
+    ? preview
+      ? "/assets/fragrance-editorial.webp"
+      : (featured.find((product) => !product.image.includes("placeholder"))
+          ?.image ?? "/assets/brass-case.webp")
+    : content.scentImage;
+
   return (
-    <main id="main">
-      <section className="brass-hero" aria-labelledby="home-title">
-        <h1 id="home-title" className="sr-only">
-          Kairos, Tea &amp; Fragrance
-        </h1>
-        <div className="brass-art" aria-hidden="true">
-          <div className="brass-photo" />
-          <div className="brass-lid brass-lid-left" />
-          <div className="brass-lid brass-lid-right" />
-          <svg className="brass-seams" viewBox="0 0 1672 941" fill="none">
-            <defs>
-              <clipPath id="brass-silhouette" clipPathUnits="objectBoundingBox">
-                <path
-                  transform="scale(0.000598086 0.001062699)"
-                  d="M515 628 C516 619 520 605 523 595 L621 313 C626 294 638 289 653 295 C677 261 718 247 753 247 C795 247 833 262 862 290 C896 270 937 265 977 276 C1020 286 1055 313 1065 352 C1083 342 1098 358 1095 373 L1034 672 C1031 696 1020 707 997 705 C978 729 942 741 899 741 C804 746 659 723 596 698 C567 686 550 668 545 648 C528 657 512 646 515 628 Z"
-                />
-              </clipPath>
-            </defs>
-            <path
-              className="brass-seam brass-seam-left"
-              d="M598 430C651 390 735 382 822 446"
-            />
-            <path
-              className="brass-seam brass-seam-right"
-              d="M823 446C888 416 983 434 1053 464"
-            />
-          </svg>
+    <main id="main" className="shop-home">
+      <section
+        className="shop-hero shop-container"
+        aria-labelledby="home-title"
+      >
+        <div className="shop-hero-copy">
+          <h1 id="home-title">
+            Independent fragrance
+            <br />
+            &amp; Japanese tea
+          </h1>
+          <p>
+            Explore perfumes from independent houses, matcha, and tea to enjoy
+            at home.
+          </p>
+          <div className="shop-hero-actions">
+            <Link href="/fragrance">Shop fragrance</Link>
+            <Link href="/matcha/products">Shop matcha &amp; tea</Link>
+          </div>
         </div>
-        <div className="brass-entrances">
-          <Link className="brass-entry brass-entry-matcha" href="/matcha">
-            <span>Matcha</span>
-          </Link>
-          <Link className="brass-entry brass-entry-fragrance" href="/fragrance">
-            <span>Fragrance</span>
-          </Link>
-        </div>
+        <ImageSlot
+          src={heroImage}
+          alt=""
+          priority
+          sizes="(max-width: 760px) 92vw, (max-width: 1480px) 52vw, 770px"
+        />
       </section>
 
       <section
-        className="home-room home-room-fragrance"
-        id="fragrance"
-        tabIndex={-1}
-        aria-labelledby="fragrance-title"
+        className="shop-container home-products"
+        aria-labelledby="featured-title"
       >
-        <div>
-          <h2 id="fragrance-title">Fragrance</h2>
-          <p>Independent perfumes, discovered at your own pace.</p>
-          <div className="home-room-links">
-            <Link href="/fragrance">
-              Explore fragrance <span aria-hidden="true">↗</span>
-            </Link>
-            <Link href="/fragrance/brands">
-              Meet the houses <span aria-hidden="true">↗</span>
-            </Link>
-          </div>
+        <div className="shop-section-heading">
+          <h2 id="featured-title">Featured products</h2>
+          <Link className="shop-text-link" href="/shop">
+            Shop all products
+          </Link>
         </div>
-        {!content.scentImage.includes("placeholder") && (
-          <ImageSlot src={content.scentImage} alt="Fragrance at Kairos" />
+        {preview && (
+          <p className="shop-demo">
+            Preview catalog. Products, imagery, and prices are illustrative.
+          </p>
+        )}
+        {featured.length ? (
+          <div className="home-product-grid">
+            {featured.map((product) => (
+              <ProductCard key={product.id} product={product} editorial />
+            ))}
+          </div>
+        ) : (
+          <p>Products will appear here as they become available.</p>
         )}
       </section>
 
-      <section
-        className="home-room home-room-matcha"
-        id="matcha"
-        tabIndex={-1}
-        aria-labelledby="matcha-title"
-      >
-        <div>
-          <h2 id="matcha-title">Matcha &amp; Tea</h2>
-          <p>Ceremonial matcha, tea, and the café at Kairos.</p>
-          <div className="home-room-links">
-            <Link href="/matcha">
-              Explore matcha &amp; tea <span aria-hidden="true">↗</span>
+      <div className="shop-container shop-discover" aria-label="Explore Kairos">
+        <section>
+          <h2>Discover the houses</h2>
+          <p>Browse the fragrance bookcase or take the scent quiz.</p>
+          <div>
+            <Link className="shop-text-link" href="/fragrance#bookcase">
+              Browse the bookcase
             </Link>
-            <Link href="/matcha/menu">
-              View the tea menu <span aria-hidden="true">↗</span>
+            <Link className="shop-text-link" href="/discovery">
+              Find your scent
             </Link>
           </div>
-        </div>
-        {!content.teaImage.includes("placeholder") && (
-          <ImageSlot src={content.teaImage} alt="Tea at Kairos" />
-        )}
-      </section>
+        </section>
+        <section>
+          <h2>Visit the tea counter</h2>
+          <p>Explore the café’s matcha and tea menu.</p>
+          <Link className="shop-text-link" href="/matcha">
+            View café menu
+          </Link>
+        </section>
+      </div>
 
       <section
-        className="home-room home-room-about"
-        id="about"
-        tabIndex={-1}
-        aria-labelledby="about-title"
+        className="shop-container shop-story"
+        aria-labelledby="story-title"
       >
+        <ImageSlot
+          src={
+            content.teaImage.includes("placeholder")
+              ? "/assets/brass-case.webp"
+              : content.teaImage
+          }
+          alt=""
+          sizes="(max-width: 760px) 92vw, 46vw"
+        />
         <div>
-          <h2 id="about-title">About Kairos</h2>
-          <p>A New York house for tea and fragrance.</p>
-          <div className="home-room-links">
-            <Link href="/about">
-              Our story <span aria-hidden="true">↗</span>
-            </Link>
-            <a href="#main">
-              Back to top <span aria-hidden="true">↑</span>
-            </a>
-          </div>
+          <h2 id="story-title">About Kairos</h2>
+          <p>
+            A New York boutique bringing together Japanese tea and independent
+            perfumery.
+          </p>
+          <Link className="shop-text-link" href="/about">
+            Our story
+          </Link>
         </div>
       </section>
     </main>

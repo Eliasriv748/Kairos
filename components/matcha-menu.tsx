@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { menuCategory, type MenuEntry } from "@/lib/content";
+import { matcha116Menu, menuCategory, type MenuEntry } from "@/lib/content";
 import styles from "./matcha-menu.module.css";
 
 export function MatchaMenu({ entries }: { entries: MenuEntry[] }) {
@@ -11,11 +11,30 @@ export function MatchaMenu({ entries }: { entries: MenuEntry[] }) {
     categories.set(category, items);
   }
 
+  const isMatcha116Preview =
+    entries.length === matcha116Menu.length &&
+    entries.every((entry) =>
+      matcha116Menu.some(
+        (sample) =>
+          entry.name === sample.name &&
+          entry.price === sample.price &&
+          entry.category === sample.category,
+      ),
+    );
+
   return (
     <main id="main" className={`k-page ${styles.page}`}>
       <div className={styles.heading}>
-        <span className="k-label">At the tea counter</span>
-        <h1>Matcha &amp; tea</h1>
+        <h1>Café menu</h1>
+        {isMatcha116Preview && (
+          <p className={styles.previewNote}>
+            Preview using Matcha 116’s delivery menu and prices. Kairos will
+            confirm its menu and prices before opening.
+          </p>
+        )}
+        <Link className="shop-text-link" href="/matcha/products">
+          Shop matcha &amp; tea to take home
+        </Link>
       </div>
       <div className={styles.cards}>
         {[...categories].map(([category, items]) => (
@@ -36,21 +55,13 @@ export function MatchaMenu({ entries }: { entries: MenuEntry[] }) {
         ))}
       </div>
       <div className={styles.afterMenu}>
-        {entries.length ? (
-          <p>
-            Sample menu. Final offerings and prices will be confirmed before
-            opening. Ask our team about ingredients and allergens before
-            ordering.
-          </p>
-        ) : (
-          <p>The tea menu is coming soon.</p>
-        )}
+        {!entries.length && <p>The tea menu is coming soon.</p>}
         <div className={styles.links}>
           <Link className="k-button primary" href="/matcha/products">
-            Shop tea to take home ↗
+            Shop matcha &amp; tea
           </Link>
           <Link className="k-link" href="/fragrance">
-            Discover fragrance ↗
+            Shop fragrance
           </Link>
         </div>
       </div>

@@ -61,8 +61,9 @@ export function FragranceFeatureEditor({
         }}
       >
         <p>
-          Choose what appears in the large slots. Use 0 to lead the catalog.
-          Leave the image blank to use the house or perfume’s existing image.
+          Large images start after the first four product cards, or at the end
+          of a shorter catalog. Leave the image blank to use the house or
+          perfume’s existing image.
         </p>
         {loading && <p role="status">Loading houses and perfumes…</p>}
         {error && (

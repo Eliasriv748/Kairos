@@ -8,7 +8,29 @@ import {
   defaultSettings,
   defaultFaq,
   defaultFragranceFeatures,
+  matcha116Menu,
 } from "./content";
+
+const previousSampleMenu = [
+  {
+    name: "Whisked matcha",
+    category: "Matcha",
+    detail: "Prepared with water · sample menu",
+    price: "$7 demo",
+  },
+  {
+    name: "Matcha latte",
+    category: "Matcha",
+    detail: "Milk selection to be confirmed · sample menu",
+    price: "$8 demo",
+  },
+  {
+    name: "Roasted tea",
+    category: "Tea",
+    detail: "An unhurried cup · sample menu",
+    price: "$6 demo",
+  },
+];
 
 let connection: DatabaseSync | undefined;
 export function db() {
@@ -84,26 +106,7 @@ export function db() {
           seoDescription: "Future gatherings at Kairos.",
         },
       ],
-      menu: [
-        {
-          name: "Whisked matcha",
-          category: "Matcha",
-          detail: "Prepared with water · sample menu",
-          price: "$7 demo",
-        },
-        {
-          name: "Matcha latte",
-          category: "Matcha",
-          detail: "Milk selection to be confirmed · sample menu",
-          price: "$8 demo",
-        },
-        {
-          name: "Roasted tea",
-          category: "Tea",
-          detail: "An unhurried cup · sample menu",
-          price: "$6 demo",
-        },
-      ],
+      menu: matcha116Menu,
       policies: {
         shipping:
           "Shipping destinations, rates, dispatch times, and fragrance transport restrictions are awaiting business approval. No live orders are accepted in demo mode.",
@@ -119,6 +122,22 @@ export function db() {
       connection
         .prepare("INSERT OR IGNORE INTO content(key,value) VALUES(?,?)")
         .run(key, JSON.stringify(value));
+    // Refresh the old starter menu in existing databases while preserving admin edits.
+    connection
+      .prepare(
+        "UPDATE content SET value=? WHERE key='menu' AND value IN (?, ?)",
+      )
+      .run(
+        JSON.stringify(matcha116Menu),
+        JSON.stringify(previousSampleMenu),
+        JSON.stringify(
+          previousSampleMenu.map(({ name, detail, price }) => ({
+            name,
+            detail,
+            price,
+          })),
+        ),
+      );
     for (const product of sampleProducts) {
       connection
         .prepare("INSERT OR IGNORE INTO products(id,slug,data) VALUES(?,?,?)")

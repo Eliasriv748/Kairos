@@ -44,13 +44,13 @@ import {
 } from "@/components/experiences";
 type Props = { params: Promise<{ slug: string[] }> };
 const titles: Record<string, string> = {
-  matcha: "Matcha & tea",
-  "matcha/products": "The tea collection",
-  fragrance: "The fragrance ritual",
+  matcha: "Café menu",
+  "matcha/products": "Matcha & tea",
+  fragrance: "Shop fragrance",
   "fragrance/brands": "The fragrance bookcase",
   "fragrance/a-z": "Brands A–Z",
   "fragrance/products": "The fragrance collection",
-  shop: "The considered collection",
+  shop: "Shop all",
   about: "Our story",
   cart: "Your bag",
   checkout: "Your next moment",
@@ -106,7 +106,7 @@ function Intro({
 }) {
   return (
     <div className="page-intro">
-      <span className="k-label">{eyebrow}</span>
+      {eyebrow && <span className="k-label">{eyebrow}</span>}
       <h1>{title}</h1>
       {copy && <p>{copy}</p>}
     </div>
@@ -125,23 +125,25 @@ export default async function Page({ params }: Props) {
     );
     return (
       <main id="main">
-        <section
-          id="bookcase"
-          className={fragranceStyles.room}
-          aria-labelledby="fragrance-title"
-        >
-          <h1 id="fragrance-title">Fragrance</h1>
-          <FragranceSearch
-            brands={brands.map(({ name, slug }) => ({ name, slug }))}
-            products={products.map(({ name, slug, brand, notes }) => ({
-              name,
-              slug,
-              brand,
-              notes,
-            }))}
-          />
-          <FragranceBookcase brands={brands} />
-        </section>
+        <div className={fragranceStyles.shopHeading}>
+          <div className="shop-container">
+            <h1>Shop fragrance</h1>
+            <FragranceSearch
+              brands={brands.map(({ name, slug }) => ({ name, slug }))}
+              products={products.map(({ name, slug, brand, notes }) => ({
+                name,
+                slug,
+                brand,
+                notes,
+              }))}
+            />
+            <div className={fragranceStyles.shopLinks}>
+              <Link href="/fragrance/a-z">Brands A–Z</Link>
+              <a href="#bookcase">Fragrance bookcase</a>
+              <Link href="/discovery">Find your scent</Link>
+            </div>
+          </div>
+        </div>
         <FragranceCatalog
           brands={brands.map(({ name, slug, image }) => ({
             name,
@@ -151,6 +153,14 @@ export default async function Page({ params }: Props) {
           products={products}
           features={content<FragranceFeature[]>("fragranceFeatures")}
         />
+        <section
+          id="bookcase"
+          className={fragranceStyles.room}
+          aria-labelledby="bookcase-title"
+        >
+          <h2 id="bookcase-title">The fragrance bookcase</h2>
+          <FragranceBookcase brands={brands} />
+        </section>
       </main>
     );
   }
@@ -166,16 +176,32 @@ export default async function Page({ params }: Props) {
         ? await collectionProducts(segments[1])
         : await catalog();
     return (
-      <main id="main" className="k-page">
+      <main id="main" className="k-page shop-listing">
         <Intro
-          eyebrow="The Kairos edit"
+          eyebrow=""
           title={titles[path] ?? "A curated collection"}
           copy={
             items.some((p) => p.demo)
-              ? "Explore a sample catalog. These products and prices are demo data; no real payment can be made."
-              : "Thoughtfully chosen. Ready to discover at your own pace."
+              ? "Preview catalog. Products, imagery, and prices are illustrative."
+              : undefined
           }
         />
+        <nav className="shop-category-nav" aria-label="Shop categories">
+          <Link
+            href="/shop"
+            aria-current={path === "shop" ? "page" : undefined}
+          >
+            All products
+          </Link>
+          <Link href="/fragrance">Fragrance</Link>
+          <Link
+            href="/matcha/products"
+            aria-current={path === "matcha/products" ? "page" : undefined}
+          >
+            Matcha &amp; tea
+          </Link>
+          {path === "matcha/products" && <Link href="/matcha">Café menu</Link>}
+        </nav>
         {path === "shop" && provider === "shopify" && (
           <nav className="collection-nav" aria-label="Shopify collections">
             {(await collections()).map((c) => (
@@ -248,9 +274,15 @@ export default async function Page({ params }: Props) {
         data-product-category={product.category}
       >
         <nav aria-label="Breadcrumb" className="breadcrumb">
-          <Link href="/shop">Collection</Link>
+          <Link href="/shop">Shop all</Link>
           <span>/</span>
-          <Link href={`/${product.category}/products`}>{product.category}</Link>
+          <Link
+            href={
+              product.category === "matcha" ? "/matcha/products" : "/fragrance"
+            }
+          >
+            {product.category === "matcha" ? "Matcha & tea" : "Fragrance"}
+          </Link>
           <span>/</span>
           <span>{product.name}</span>
         </nav>
@@ -262,15 +294,15 @@ export default async function Page({ params }: Props) {
               {product.demo && " · fictional demo selection"}
             </span>
             <h1>{product.name}</h1>
+            <ProductPurchase key={product.id} product={product} />
             <p>{product.description}</p>
             <div className="notes">
               {product.notes.map((n) => (
                 <span key={n}>{n}</span>
               ))}
             </div>
-            <ProductPurchase product={product} />
             <details>
-              <summary>The considered details</summary>
+              <summary>Product details</summary>
               <p>
                 {product.category === "matcha"
                   ? "Store tea sealed, cool, and dry. Final provenance, preparation, ingredients, and allergens will be supplied with the approved catalog."

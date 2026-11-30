@@ -10,7 +10,7 @@ import {
 } from "react";
 import { usePathname } from "next/navigation";
 import type { CartView } from "@/lib/commerce";
-import { money, type Item } from "@/lib/catalog";
+import { money, productPrice, type Item } from "@/lib/catalog";
 import { defaultSettings, type SiteSettings } from "@/lib/content";
 export async function api(path: string, body?: unknown) {
   const response = await fetch(
@@ -31,11 +31,9 @@ const CartContext = createContext({ count: 0, refresh: async () => {} });
 export function StoreShell({
   children,
   settings = defaultSettings,
-  hub = false,
 }: {
   children: React.ReactNode;
   settings?: SiteSettings;
-  hub?: boolean;
 }) {
   const [count, setCount] = useState(0);
   const [open, setOpen] = useState(false);
@@ -47,7 +45,11 @@ export function StoreShell({
     ? " theme-fragrance"
     : pathname === "/about"
       ? " theme-about"
-      : "";
+      : /^(?:\/$|\/(?:shop|collections|matcha|products|cart|checkout|order)(?:\/|$))/.test(
+            pathname,
+          )
+        ? " theme-shop"
+        : "";
   const refresh = useCallback(async () => {
     try {
       const cart: CartView = await api("cart");
@@ -70,9 +72,9 @@ export function StoreShell({
   return (
     <CartContext value={{ count, refresh }}>
       <div
-        className={`kairos storefront${hub ? " is-hub" : roomTheme}${compactNav ? " has-fragrance-menu" : ""}${fragranceLanding ? " is-fragrance-landing" : ""}`}
+        className={`kairos storefront${roomTheme}${compactNav ? " has-fragrance-menu" : ""}${fragranceLanding ? " is-fragrance-landing" : ""}`}
       >
-        {!hub && !fragranceLanding && (
+        {!fragranceLanding && (
           <div className="announcement">
             {settings.announcement}{" "}
             <span>
@@ -83,7 +85,7 @@ export function StoreShell({
         <header
           className="k-header"
           onKeyDown={(event) => {
-            if (compactNav && open && event.key === "Escape") {
+            if (open && event.key === "Escape") {
               setOpen(false);
               event.currentTarget
                 .querySelector<HTMLButtonElement>(".k-menu")
@@ -97,7 +99,7 @@ export function StoreShell({
             aria-label="Kairos home"
             onClick={() => setOpen(false)}
           >
-            KAIROS{!compactNav && <span>A MOMENT, CONSIDERED</span>}
+            KAIROS
           </Link>
           <button
             className="k-menu"
@@ -130,16 +132,18 @@ export function StoreShell({
             aria-label="Main navigation"
           >
             {[
-              ["/matcha", "Matcha"],
+              ["/shop", "Shop all"],
               ["/fragrance", "Fragrance"],
-              ["/about", hub ? "About" : "Our story"],
-              ...(!hub ? [["/discovery", "Find your scent"]] : []),
+              ["/matcha/products", "Matcha & tea"],
+              ["/matcha", "Café menu"],
+              ["/about", "Our story"],
             ].map(([href, name]) => (
               <Link
                 key={href}
                 href={href}
                 aria-current={
-                  pathname === href || pathname.startsWith(href + "/")
+                  pathname === href ||
+                  (href === "/fragrance" && pathname.startsWith("/fragrance/"))
                     ? "page"
                     : undefined
                 }
@@ -157,55 +161,55 @@ export function StoreShell({
           </Link>
         </header>
         {children}
-        {!hub && (
-          <footer className="k-footer">
-            <div className="footer-intro">
-              <Link href="/" className="footer-logo">
-                KAIROS
-              </Link>
-              <p>
-                Tea. Fragrance.
-                <br />A little more presence.
-              </p>
-              <span>
-                {settings.city}
-                <br />
-                {settings.opening}
-              </span>
+        <footer className="k-footer">
+          <div className="footer-intro">
+            <Link href="/" className="footer-logo">
+              KAIROS
+            </Link>
+            <p>
+              Tea. Fragrance.
+              <br />A little more presence.
+            </p>
+            <span>
+              {settings.city}
+              <br />
+              {settings.opening}
+            </span>
+          </div>
+          <div className="footer-links">
+            <div>
+              <span className="k-label">Explore</span>
+              <Link href="/shop">Shop all</Link>
+              <Link href="/matcha/products">Matcha & tea</Link>
+              <Link href="/fragrance">Fragrance</Link>
+              <Link href="/matcha">Café menu</Link>
+              <Link href="/discovery">Find your scent</Link>
             </div>
-            <div className="footer-links">
-              <div>
-                <span className="k-label">Explore</span>
-                <Link href="/matcha">Matcha & tea</Link>
-                <Link href="/fragrance">Fragrance</Link>
-                <Link href="/discovery">Find your scent</Link>
-              </div>
-              <div>
-                <span className="k-label">Come closer</span>
-                <Link href="/about">Our story</Link>
-                <Link href="/reservations">Reservations</Link>
-                <Link href="/contact">Contact</Link>
-                <Link href="/faq">Questions & answers</Link>
-              </div>
-              <div>
-                <span className="k-label">The details</span>
-                {["shipping", "returns", "privacy", "terms"].map((p) => (
-                  <Link key={p} href={`/${p}`}>
-                    {p[0].toUpperCase() + p.slice(1)}
-                  </Link>
-                ))}
-                <a href="/assets/kairos-mark.svg" download>
-                  Our mark
-                </a>
-              </div>
+            <div>
+              <span className="k-label">Come closer</span>
+              <Link href="/about">Our story</Link>
+              <Link href="/reservations">Reservations</Link>
+              <Link href="/contact">Contact</Link>
+              <Link href="/faq">Questions & answers</Link>
             </div>
-            <div className="footer-bottomline">
-              <span>© {new Date().getFullYear()} Kairos</span>
-              <span>A meaningful moment, in your own time.</span>
-              <a href="#main">Back to the moment ↑</a>
+            <div>
+              <span className="k-label">The details</span>
+              {["shipping", "returns", "privacy", "terms"].map((p) => (
+                <Link key={p} href={`/${p}`}>
+                  {p[0].toUpperCase() + p.slice(1)}
+                </Link>
+              ))}
+              <a href="/assets/kairos-mark.svg" download>
+                Our mark
+              </a>
             </div>
-          </footer>
-        )}
+          </div>
+          <div className="footer-bottomline">
+            <span>© {new Date().getFullYear()} Kairos</span>
+            <span>A meaningful moment, in your own time.</span>
+            <a href="#main">Back to top</a>
+          </div>
+        </footer>
       </div>
     </CartContext>
   );
@@ -255,48 +259,50 @@ export function ProductCard({
   product: Item;
   editorial?: boolean;
 }) {
-  const v = product.variants[0];
+  const price = productPrice(product);
+  const available = product.variants.some((variant) => variant.available);
+  const hasPriceRange =
+    price &&
+    product.variants.some(
+      (variant) =>
+        variant.available &&
+        variant.currency === price.currency &&
+        variant.price > price.price,
+    );
+
   return (
     <Link className="k-product" href={`/products/${product.slug}`}>
       <div className="product-frame">
         <ImageSlot
+          className={
+            product.image.includes("placeholder")
+              ? "product-image-pending"
+              : undefined
+          }
           src={product.image}
-          alt={product.name}
+          alt=""
           sizes={
             editorial
               ? "(max-width: 760px) 48vw, (max-width: 1050px) 30vw, 23vw"
               : undefined
           }
         />
-        {!editorial ? (
-          <>
-            <span className="product-badge">
-              {product.demo
-                ? "Demo selection"
-                : product.variants.some((v) => v.available)
-                  ? "Discover"
-                  : "Unavailable"}
-            </span>
-            <span className="product-arrow" aria-hidden="true">
-              ↗
-            </span>
-          </>
-        ) : (
-          !product.demo &&
-          !product.variants.some((variant) => variant.available) && (
-            <span className="product-badge">Unavailable</span>
-          )
+        {!available && !product.demo && (
+          <span className="product-badge">Sold out</span>
         )}
       </div>
       <div className="product-meta">
         <span className="k-label">{product.brand}</span>
-        <span>
-          {v ? money(v.price, v.currency) : "Unavailable"}
-          {product.demo && " · demo"}
-        </span>
+        {price && (
+          <span>
+            {hasPriceRange && "From "}
+            {money(price.price, price.currency)}
+            {product.demo && " · demo"}
+          </span>
+        )}
       </div>
       <h3>{product.name}</h3>
-      {!editorial && <p>{product.notes.join(" · ")}</p>}
+      {product.notes.length > 0 && <p>{product.notes.join(" · ")}</p>}
     </Link>
   );
 }
@@ -311,11 +317,13 @@ export function CatalogGrid({
   const [family, setFamily] = useState("all");
   const [sort, setSort] = useState("curated");
   const [inStock, setInStock] = useState(false);
-  const families = [...new Set(products.map((p) => p.family))];
-  const filtered = products
+  const collection = category
+    ? products.filter((product) => product.category === category)
+    : products;
+  const families = [...new Set(collection.map((p) => p.family))];
+  const filtered = collection
     .filter(
       (p) =>
-        (!category || p.category === category) &&
         (family === "all" || p.family === family) &&
         (!inStock || p.variants.some((v) => v.available)) &&
         `${p.name} ${p.brand} ${p.notes.join(" ")}`
@@ -324,9 +332,9 @@ export function CatalogGrid({
     )
     .sort((a, b) =>
       sort === "low"
-        ? (a.variants[0]?.price ?? 0) - (b.variants[0]?.price ?? 0)
+        ? (productPrice(a)?.price ?? 0) - (productPrice(b)?.price ?? 0)
         : sort === "high"
-          ? (b.variants[0]?.price ?? 0) - (a.variants[0]?.price ?? 0)
+          ? (productPrice(b)?.price ?? 0) - (productPrice(a)?.price ?? 0)
           : 0,
     );
   return (
@@ -336,7 +344,7 @@ export function CatalogGrid({
           Search the collection
           <input
             type="search"
-            placeholder="A note, a name, a feeling…"
+            placeholder="Product, brand, or note"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
           />
@@ -370,8 +378,7 @@ export function CatalogGrid({
         </label>
       </div>
       <p className="result-count" aria-live="polite">
-        {filtered.length} considered{" "}
-        {filtered.length === 1 ? "selection" : "selections"}
+        {filtered.length} {filtered.length === 1 ? "product" : "products"}
       </p>
       {filtered.length ? (
         <div className="k-product-grid">
@@ -381,25 +388,33 @@ export function CatalogGrid({
         </div>
       ) : (
         <div className="empty-state">
-          <h2>A little space.</h2>
-          <p>No selections match these filters.</p>
-          <button
-            className="k-button"
-            onClick={() => {
-              setQuery("");
-              setFamily("all");
-              setInStock(false);
-            }}
-          >
-            Reset filters
-          </button>
+          <h2>
+            {collection.length ? "No matching products" : "No products yet"}
+          </h2>
+          {collection.length > 0 && (
+            <button
+              className="k-button"
+              onClick={() => {
+                setQuery("");
+                setFamily("all");
+                setInStock(false);
+                setSort("curated");
+              }}
+            >
+              Reset filters
+            </button>
+          )}
         </div>
       )}
     </>
   );
 }
 export function ProductPurchase({ product }: { product: Item }) {
-  const [variantId, setVariantId] = useState(product.variants[0]?.id ?? "");
+  const [variantId, setVariantId] = useState(
+    product.variants.find((variant) => variant.available)?.id ??
+      product.variants[0]?.id ??
+      "",
+  );
   const [quantity, setQuantity] = useState(1);
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState("");
@@ -463,13 +478,16 @@ export function ProductPurchase({ product }: { product: Item }) {
         {busy
           ? "Adding…"
           : v?.available
-            ? "Add to bag ↗"
+            ? "Add to bag"
             : "Currently unavailable"}
       </button>
-      <p role="status">
-        {message}{" "}
+      <p className="purchase-feedback" role="status">
+        {message}
         {message === "Added to your bag." && (
-          <Link href="/cart">View bag →</Link>
+          <>
+            {" "}
+            <Link href="/cart">View bag</Link>
+          </>
         )}
       </p>
     </div>

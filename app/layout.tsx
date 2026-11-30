@@ -4,7 +4,7 @@ import "./coin.css";
 import "./responsive.css";
 import "./palette.css";
 import "./interiors.css";
-import "./brass-home.css";
+import "./shopping.css";
 import { env } from "@/lib/env";
 export const metadata: Metadata = {
   title: {

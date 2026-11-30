@@ -186,6 +186,22 @@ export const sampleProducts: Item[] = [
     tags: ["floral", "jasmine", "uplifted", "occasion", "soft", "fresh"],
   },
 ];
+export function productPrice(product: Item): Variant | undefined {
+  const first =
+    product.variants.find((variant) => variant.available) ??
+    product.variants[0];
+  if (!first?.available) return first;
+
+  return product.variants.reduce(
+    (lowest, variant) =>
+      variant.available &&
+      variant.currency === first.currency &&
+      variant.price < lowest.price
+        ? variant
+        : lowest,
+    first,
+  );
+}
 export const money = (amount: number, currency = "USD") =>
   new Intl.NumberFormat("en-US", { style: "currency", currency }).format(
     amount / 100,

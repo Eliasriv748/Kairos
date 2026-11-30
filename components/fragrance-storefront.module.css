@@ -7,7 +7,7 @@
   text-align: center;
 }
 
-.room h1,
+.room h2,
 .catalogHeading h2 {
   font-size: clamp(2.5rem, 5vw, 4.8rem);
   line-height: 0.95;
@@ -24,10 +24,10 @@
   position: relative;
   z-index: 2;
   width: min(100%, 460px);
-  margin: clamp(16px, 3vw, 28px) auto 0;
+  margin: 1rem 0 0;
   text-align: left;
 }
-.room .search > input {
+.shopHeading .search > input {
   display: block;
   width: 100%;
   min-height: 46px;
@@ -37,7 +37,7 @@
   color: #2b2220;
   background: #fffaf2;
 }
-.room .search > input::placeholder {
+.shopHeading .search > input::placeholder {
   color: #6a5c54;
   opacity: 1;
 }
@@ -89,11 +89,11 @@
 
 .catalog {
   background: #fff;
-  padding: clamp(26px, 5vw, 75px) 4.5% clamp(48px, 8vw, 105px);
+  padding: clamp(20px, 2.7vw, 38px) 4% clamp(48px, 7vw, 85px);
   scroll-margin-top: 1.5rem;
 }
 .catalogInner {
-  max-width: 1550px;
+  max-width: 1360px;
   margin: auto;
 }
 .catalogHeading {
@@ -107,7 +107,7 @@
 }
 .count,
 .demo {
-  font-size: 0.76rem;
+  font-size: 0.875rem;
   margin: 0.65rem 0;
 }
 .demo {
@@ -215,4 +215,30 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
     row-gap: 1.8rem;
   }
+}
+
+.shopHeading {
+  padding-block: clamp(1.25rem, 3vw, 2.4rem) 0.85rem;
+}
+.shopHeading h1 {
+  font-size: clamp(2.8rem, 6vw, 5rem);
+}
+.shopHeading .search > input {
+  font-size: 1rem;
+}
+.shopLinks {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 1.3rem;
+  margin-top: 0.35rem;
+}
+.shopLinks a {
+  display: inline-grid;
+  align-items: center;
+  min-height: 44px;
+  color: var(--kairos-red);
+  font-size: 0.875rem;
+  font-weight: 650;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
 }

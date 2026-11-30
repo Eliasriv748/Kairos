@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useId, useState, type ReactNode } from "react";
-import type { Brand, Item } from "@/lib/catalog";
+import { type Brand, type Item, productPrice } from "@/lib/catalog";
 import type { FragranceFeature } from "@/lib/content";
 import { ImageSlot, ProductCard } from "./store";
 import styles from "./fragrance-storefront.module.css";
@@ -113,7 +113,11 @@ function FeatureTile({
   image: string;
 }) {
   return (
-    <Link className={styles.feature} href={href}>
+    <Link
+      className={styles.feature}
+      href={href}
+      data-fragrance-feature={feature.kind}
+    >
       <ImageSlot
         className={styles.featureImage}
         src={image}
@@ -121,9 +125,7 @@ function FeatureTile({
         focus={feature.focus}
         sizes="(max-width: 760px) 92vw, 46vw"
       />
-      <span>
-        {name} <span aria-hidden="true">↗</span>
-      </span>
+      <span>{name}</span>
     </Link>
   );
 }
@@ -153,7 +155,7 @@ export function FragranceCatalog({
   const max =
     filters.max === "" ? Infinity : Math.round(Number(filters.max) * 100);
   const results = products.filter((product) => {
-    const price = product.variants[0]?.price;
+    const price = productPrice(product)?.price;
     return (
       (!filters.brand || product.brand === filters.brand) &&
       (!filters.family || product.family === filters.family) &&
@@ -164,14 +166,6 @@ export function FragranceCatalog({
     );
   });
   const featuresByPosition = new Map<number, ReactNode[]>();
-  const promoted = new Set(
-    active
-      ? []
-      : features
-          .filter((feature) => feature.kind === "product")
-          .map((feature) => feature.target),
-  );
-  const cards = results.filter((product) => !promoted.has(product.slug));
 
   if (!active)
     features.forEach((feature, index) => {
@@ -185,7 +179,7 @@ export function FragranceCatalog({
         feature.kind === "brand"
           ? `/fragrance/brands/${target.slug}`
           : `/products/${target.slug}`;
-      const position = Math.min(feature.after, cards.length);
+      const position = Math.min(Math.max(feature.after, 4), results.length);
       const tiles = featuresByPosition.get(position) ?? [];
       tiles.push(
         <FeatureTile
@@ -312,11 +306,11 @@ export function FragranceCatalog({
           </p>
         )}
         <div className={styles.grid}>
-          {cards.flatMap((product, index) => [
+          {results.flatMap((product, index) => [
             ...(featuresByPosition.get(index) ?? []),
             <ProductCard key={product.id} product={product} editorial />,
           ])}
-          {featuresByPosition.get(cards.length)}
+          {featuresByPosition.get(results.length)}
         </div>
       </div>
     </section>

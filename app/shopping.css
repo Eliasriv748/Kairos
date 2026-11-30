@@ -1,0 +1,312 @@
+/* The shop uses the light paper palette with lacquer-red accents. */
+.kairos.storefront.theme-shop {
+  --room-bg: #faf8f3;
+  --room-surface: #f0ece3;
+  --room-ink: #292724;
+  --room-muted: #615950;
+  --room-accent: #765831;
+  --room-line: #d4c8b9;
+  --room-recess: #ede6dc;
+  --room-selected: #e8dfcf;
+  --room-field: #fffdf8;
+  --room-hover: var(--kairos-red);
+}
+.storefront.theme-shop select {
+  color-scheme: light;
+}
+.storefront.theme-shop :focus-visible {
+  outline-color: var(--kairos-red);
+}
+.storefront .k-header {
+  padding-block: 18px;
+}
+.storefront .k-header nav,
+.storefront .k-bag,
+.storefront .k-menu {
+  font-size: 0.875rem;
+}
+.storefront .k-header nav {
+  gap: clamp(1rem, 2.5vw, 2.5rem);
+}
+.storefront .k-bag,
+.storefront .k-menu {
+  min-height: 44px;
+}
+.theme-shop .k-header nav a[aria-current] {
+  font-weight: 700;
+}
+.shop-container {
+  width: min(92%, 1360px);
+  margin-inline: auto;
+}
+.shop-home {
+  padding-block: clamp(0.9rem, 2vw, 1.75rem) clamp(3rem, 6vw, 6rem);
+}
+.shop-hero {
+  display: grid;
+  grid-template-columns: 0.96fr 1.04fr;
+  min-height: clamp(330px, 32vw, 480px);
+  background: var(--kairos-red);
+  color: #fff8ec;
+}
+.shop-hero-copy {
+  padding: clamp(2rem, 4.4vw, 4.5rem);
+  align-self: center;
+}
+.kairos .shop-hero h1 {
+  font-size: clamp(2.8rem, 4.7vw, 5.1rem);
+  line-height: 0.98;
+}
+.storefront .shop-home .shop-hero p {
+  color: #f5e6da;
+  font-size: 1rem;
+  line-height: 1.55;
+  margin-top: 1rem;
+  max-width: 35ch;
+}
+.storefront .shop-hero > .k-image {
+  min-height: 0;
+  background: #322820;
+}
+.shop-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin-top: 1.45rem;
+}
+.shop-hero-actions a {
+  display: inline-grid;
+  place-items: center;
+  min-height: 46px;
+  padding: 0.55rem 0.9rem;
+  border: 1px solid #fff8ec;
+  color: #713020;
+  background: #fff8ec;
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+.shop-hero-actions a + a {
+  color: #fff8ec;
+  background: transparent;
+}
+.shop-hero-actions a:hover {
+  background: #f1d7be;
+  color: #602118;
+}
+.storefront .shop-hero :focus-visible {
+  outline-color: #fff8ec;
+}
+.home-products {
+  padding-block: clamp(1.65rem, 3.6vw, 3.3rem);
+}
+.shop-section-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.35rem 1rem;
+  margin-bottom: 0.9rem;
+}
+.kairos :is(.shop-section-heading, .shop-discover, .shop-story) h2 {
+  font-size: clamp(2rem, 3.5vw, 3.2rem);
+}
+.shop-text-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  text-decoration: underline;
+  text-underline-offset: 0.27em;
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+.shop-text-link:hover {
+  color: var(--kairos-red);
+}
+.shop-demo {
+  font-size: 0.875rem;
+  margin-bottom: 1rem;
+}
+.home-product-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(0.75rem, 1.7vw, 1.6rem);
+}
+.storefront .home-product-grid .product-frame {
+  height: auto;
+  aspect-ratio: 1 / 1.08;
+  border: 0;
+}
+.home-product-grid .product-frame .k-image {
+  position: absolute;
+  inset: 0;
+}
+.shop-discover {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border-block: 1px solid var(--room-line);
+  margin-block: 0.5rem clamp(2rem, 4vw, 4rem);
+}
+.shop-discover section {
+  padding: clamp(1.4rem, 3vw, 2.75rem);
+  background: #f3eee5;
+}
+.shop-discover section + section {
+  border-left: 1px solid var(--room-line);
+}
+.shop-discover section > div {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 1.25rem;
+}
+.shop-discover p,
+.shop-story p {
+  margin-top: 0.45rem;
+  font-size: 1rem;
+}
+.shop-story {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  background: #f3eee5;
+}
+.shop-story > .k-image {
+  min-height: 275px;
+}
+.shop-story > div:last-child {
+  padding: clamp(1.4rem, 4vw, 4rem);
+}
+.shop-category-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.5rem;
+  margin-bottom: 0.75rem;
+  border-bottom: 1px solid var(--room-line);
+}
+.shop-category-nav a {
+  display: inline-grid;
+  align-items: center;
+  min-height: 44px;
+  font-size: 0.875rem;
+  padding-block: 0.35rem;
+  border-bottom: 2px solid transparent;
+}
+.shop-category-nav a:hover,
+.shop-category-nav a[aria-current="page"] {
+  color: var(--kairos-red);
+  border-bottom-color: var(--kairos-red);
+}
+
+.kairos .k-product .product-meta {
+  flex-wrap: wrap;
+  row-gap: 0.25rem;
+  font-size: 0.875rem;
+}
+.kairos .product-meta .k-label {
+  font-size: 0.75rem;
+}
+.kairos .k-product > p {
+  font-size: 0.875rem;
+  line-height: 1.45;
+}
+.storefront .purchase .k-button.primary {
+  min-height: 52px;
+  background: var(--kairos-red);
+  color: #fff8ec;
+  font-size: 0.95rem;
+}
+.storefront .purchase .k-button.primary:hover:not(:disabled) {
+  background: #612023;
+}
+.storefront .purchase label,
+.storefront .purchase .price small {
+  font-size: 0.875rem;
+}
+.storefront .product-detail h1 {
+  margin: 0.4rem 0 1rem;
+}
+.storefront .product-detail .purchase {
+  gap: 0.8rem 1rem;
+  margin: 0 0 1rem;
+}
+.storefront :is(.product-detail p, .catalog-tools label) {
+  font-size: 0.95rem;
+}
+.storefront .product-detail .notes span {
+  font-size: 0.8rem;
+}
+@media (max-width: 760px) {
+  .storefront .k-header nav {
+    gap: 0;
+  }
+  .shop-hero,
+  .shop-story,
+  .shop-discover {
+    grid-template-columns: 1fr;
+  }
+  .shop-hero-copy {
+    padding: 1.5rem 1.05rem;
+  }
+  .shop-hero > .k-image {
+    height: clamp(165px, 44vw, 300px);
+  }
+  .shop-hero > .k-image img {
+    object-position: 50% 57%;
+  }
+  .home-product-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 1.5rem;
+  }
+  .shop-discover section + section {
+    border-left: 0;
+    border-top: 1px solid var(--room-line);
+  }
+  .shop-story > .k-image {
+    min-height: 175px;
+  }
+  .storefront .product-detail {
+    gap: 1.3rem;
+  }
+  .storefront .product-detail > .k-image {
+    height: min(78vw, 400px);
+    min-height: 0;
+  }
+  .storefront .product-detail > div:last-child {
+    padding-top: 0;
+  }
+  .storefront .product-detail h1 {
+    font-size: clamp(2.5rem, 10vw, 3.75rem);
+  }
+}
+.storefront .product-frame .product-image-pending .image-placeholder {
+  background: var(--room-recess) url("/assets/matcha-paper-grain.png");
+}
+.product-image-pending .placeholder-cross,
+.product-image-pending .image-placeholder small {
+  display: none;
+}
+.storefront .purchase-feedback:empty {
+  min-height: 0;
+}
+.purchase-feedback a {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.storefront .shop-listing .page-intro {
+  margin-bottom: 1.25rem;
+}
+.storefront .shop-listing .page-intro p {
+  font-size: 0.875rem;
+}
+
+.storefront .shop-listing {
+  padding-top: clamp(1.25rem, 3vw, 3rem);
+}
+.storefront .shop-listing .page-intro {
+  padding-block: 0 0.25rem;
+}
+.storefront.theme-shop .bag-summary {
+  background: var(--room-surface);
+}
+.storefront.theme-shop .bag-summary .summary-row {
+  border-color: var(--room-line);
+}
