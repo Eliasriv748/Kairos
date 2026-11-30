@@ -12,9 +12,10 @@ import {
   requireAdmin,
   verifyPassword,
 } from "@/lib/security";
-import { audit, db, transaction, queueMail } from "@/lib/db";
+import { audit, content, db, transaction, queueMail } from "@/lib/db";
 import {
   cartView,
+  catalog,
   checkout,
   getCart,
   processStripeEvent,
@@ -29,7 +30,7 @@ import {
   reservationSchema,
   slotSchema,
 } from "@/lib/validation";
-import type { Item } from "@/lib/catalog";
+import type { Brand, Item } from "@/lib/catalog";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -64,11 +65,29 @@ async function read(request: Request) {
     throw new Error("Request too large");
   return JSON.parse((await readBytes(request, 250000)).toString("utf8"));
 }
+// Read-only cart, reservation, and admin views.
 export async function GET(_request: Request, context: Context) {
   const path = (await context.params).path.join("/");
   try {
     if (path === "cart") return ok(await cartView(await getCart()));
     if (path === "reservations") return ok(availableSlots());
+    if (path === "admin/fragrance-feature-targets") {
+      if (!(await admin()))
+        return NextResponse.json(
+          { error: "Authentication required" },
+          { status: 401 },
+        );
+      const products = await catalog();
+      return ok({
+        brand: content<Brand[]>("brands").map(({ slug, name }) => ({
+          slug,
+          name,
+        })),
+        product: products
+          .filter((item) => item.category === "fragrance")
+          .map(({ slug, name }) => ({ slug, name })),
+      });
+    }
     if (path === "admin") {
       const user = await admin();
       if (!user) return ok({ authenticated: false });
@@ -116,9 +135,11 @@ export async function GET(_request: Request, context: Context) {
     );
   }
 }
+// Writes for storefront forms, checkout, and admin.
 export async function POST(request: Request, context: Context) {
   const path = (await context.params).path.join("/");
   try {
+    // Verify Stripe’s signature before applying any payment updates.
     if (path === "stripe/webhook") {
       if (env().COMMERCE_PROVIDER !== "stripe")
         return NextResponse.json({ error: "Disabled" }, { status: 404 });
@@ -148,6 +169,7 @@ export async function POST(request: Request, context: Context) {
       return ok({ received: true });
     }
     checkOrigin(request);
+    // Private admin sign-in.
     if (path === "admin/login") {
       const value = z
         .object({
@@ -183,6 +205,7 @@ export async function POST(request: Request, context: Context) {
       audit(user.id, "login", "session");
       return ok({ success: true });
     }
+    // Admin requests share the session and origin checks.
     if (path.startsWith("admin/")) {
       const user = await requireAdmin();
       if (path === "admin/logout") {
@@ -195,6 +218,7 @@ export async function POST(request: Request, context: Context) {
         jar.delete("kairos_admin");
         return ok({ success: true });
       }
+      // Store an approved image and return its public path.
       if (path === "admin/upload") {
         const bytesBody = await readBytes(request, 5 * 1024 * 1024 + 10000);
         const form = await new Response(bytesBody, {
@@ -225,6 +249,7 @@ export async function POST(request: Request, context: Context) {
         return ok({ url: `/uploads/${name}` });
       }
       const body = await read(request);
+      // Validate edited copy and use the version number to prevent overwriting newer edits.
       if (path === "admin/content") {
         const { key, value, version } = z
           .object({
@@ -236,6 +261,7 @@ export async function POST(request: Request, context: Context) {
               "about",
               "flags",
               "brands",
+              "fragranceFeatures",
               "menu",
               "quiz",
               "policies",
@@ -260,6 +286,7 @@ export async function POST(request: Request, context: Context) {
         });
         return ok({ success: true });
       }
+      // Update local product data and its variants.
       if (path === "admin/product") {
         if (env().COMMERCE_PROVIDER === "shopify")
           throw new Error("Manage commerce data in Shopify.");
@@ -310,6 +337,7 @@ export async function POST(request: Request, context: Context) {
         });
         return ok({ success: true });
       }
+      // Update stock for a local variant.
       if (path === "admin/inventory") {
         if (env().COMMERCE_PROVIDER === "shopify")
           throw new Error("Manage inventory in Shopify.");
@@ -331,6 +359,7 @@ export async function POST(request: Request, context: Context) {
         });
         return ok({ success: true });
       }
+      // Create or edit a reservation slot.
       if (path === "admin/slot") {
         const value = slotSchema.parse(body);
         const id = value.id ?? randomUUID();
@@ -386,6 +415,7 @@ export async function POST(request: Request, context: Context) {
         return ok({ success: true });
       }
     }
+    // Storefront bag updates.
     if (path === "cart") {
       limit(`cart:${(await getCart())?.id ?? "new"}`, 120, 60000);
       const body = z
@@ -397,16 +427,19 @@ export async function POST(request: Request, context: Context) {
         .parse(await read(request));
       return ok(await updateCart(body.variantId, body.quantity, body.discount));
     }
+    // Create the appropriate checkout session.
     if (path === "checkout") {
       limit(`checkout:${(await getCart())?.id ?? "new"}`, 10, 60000);
       return ok(await checkout());
     }
+    // Book an available slot.
     if (path === "reservations") {
       const value = reservationSchema.parse(await read(request));
       limit(`reservation:${hash(value.email)}`, 5);
       limit("reservation:global", 100);
       return ok(reserve(value));
     }
+    // Cancel a reservation using its private token.
     if (path === "reservations/cancel") {
       const { token } = z
         .object({ token: z.string().regex(/^[a-f0-9]{64}$/) })
@@ -414,6 +447,7 @@ export async function POST(request: Request, context: Context) {
       cancelReservation(token);
       return ok({ success: true });
     }
+    // Save a contact inquiry.
     if (path === "contact") {
       const value = z
         .object({

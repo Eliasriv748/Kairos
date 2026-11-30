@@ -1,11 +1,14 @@
 import type { Metadata } from "next";
-import "./globals.css";
-import "./coin.css";
-import "./responsive.css";
-import "./palette.css";
-import "./interiors.css";
-import "./brass-home.css";
+// Global styles load in cascade order. Page-specific styles live beside their components.
+import "./styles/globals.css";
+import "./styles/coin.css";
+import "./styles/responsive.css";
+import "./styles/palette.css";
+import "./styles/interiors.css";
+import "./styles/shopping.css";
+import "./styles/brass-home.css";
 import { env } from "@/lib/env";
+// Default search metadata, share image settings, and browser icon.
 export const metadata: Metadata = {
   title: {
     default: "KAIROS — Tea, Fragrance & Meaningful Moments",

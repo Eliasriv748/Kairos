@@ -48,6 +48,7 @@ type ShopifyProduct = {
 };
 // shortcut: variants and individual collection views are capped at 100, paginate before connecting larger selections.
 const productFields = `id handle title vendor productType description tags featuredImage { url } variants(first:100) { nodes { id title availableForSale price { amount currencyCode } } }`;
+// Shopify requests and product mapping. Edit visual shopping controls in components/shared/store.tsx.
 export async function shopify<T>(
   query: string,
   variables: Record<string, unknown> = {},
@@ -93,6 +94,12 @@ function normalize(p: ShopifyProduct): Item {
     tags: p.tags,
   };
 }
+const demoFragranceImages = new Map([
+  ["green-hour", "/assets/fragrance-green-hour.webp"],
+  ["slow-embers", "/assets/fragrance-slow-embers.webp"],
+  ["white-petal", "/assets/fragrance-white-petal.webp"],
+]);
+// Catalog source selection and local availability.
 export async function catalog(): Promise<Item[]> {
   if (env().COMMERCE_PROVIDER === "shopify") {
     const items: Item[] = [];
@@ -122,6 +129,10 @@ export async function catalog(): Promise<Item[]> {
     const p = JSON.parse(row.data) as Item;
     return {
       ...p,
+      image:
+        p.demo && p.image === "/assets/placeholder.svg"
+          ? (demoFragranceImages.get(p.slug) ?? p.image)
+          : p.image,
       variants: p.variants.map((v) => {
         const stock = db()
           .prepare(
@@ -150,6 +161,7 @@ export async function collectionProducts(handle: string) {
   );
   return result.collection?.products.nodes.map(normalize) ?? [];
 }
+// Load or create the session cart for the current commerce provider.
 export async function getCart(create = false): Promise<Cart | null> {
   const jar = await cookies();
   const id = jar.get("kairos_cart")?.value;
@@ -219,6 +231,7 @@ type RemoteCart = {
     }[];
   };
 };
+// Reconcile local cart lines with Shopify.
 export async function syncShopify(cart: Cart) {
   let remote: RemoteCart | null = null;
   if (cart.remote_id)
@@ -313,6 +326,7 @@ export async function syncShopify(cart: Cart) {
     throw new Error("This discount code is not applicable to your bag.");
   return remote;
 }
+// Serialize cart writes for each session.
 export async function withCartLock<T>(
   id: string,
   work: () => Promise<T>,
@@ -392,6 +406,7 @@ async function updateCartUnlocked(
     .run(JSON.stringify(cart.lines), cart.discount, Date.now(), cart.id);
   return cartView(cart);
 }
+// Stripe client and inventory hold helpers.
 export function stripe() {
   return new Stripe(env().STRIPE_SECRET_KEY!, {
     httpClient: Stripe.createFetchHttpClient(),
@@ -416,6 +431,7 @@ export function releaseOrder(id: string, status: string) {
       .run(line.quantity, line.variantId);
   db().prepare("UPDATE orders SET status=? WHERE id=?").run(status, id);
 }
+// Checkout handoff for demo, Shopify, or Stripe.
 export async function checkout() {
   const cart = await getCart();
   if (!cart) throw new Error("Your bag is empty.");
@@ -542,6 +558,7 @@ export async function stripeCheckout(cart: Cart, view: CartView) {
     return { url: session.url, demo: false };
   }
 }
+// Apply verified Stripe events and update orders and stock.
 export function processStripeEvent(event: Stripe.Event) {
   transaction(() => {
     if (db().prepare("SELECT id FROM events WHERE id=?").get(event.id)) return;

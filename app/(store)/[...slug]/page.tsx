@@ -1,9 +1,12 @@
+import { MatchaMenu } from "@/components/cafe/matcha-menu";
 import Link from "next/link";
 import {
   FragranceBookcase,
   FragranceIndex,
-} from "@/components/fragrance-bookcase";
-import { notFound } from "next/navigation";
+} from "@/components/fragrance/fragrance-bookcase";
+import { notFound, redirect } from "next/navigation";
+import { FragranceCatalog } from "@/components/fragrance/fragrance-storefront";
+import fragranceStyles from "@/components/fragrance/fragrance-storefront.module.css";
 import { Suspense } from "react";
 import type { Metadata } from "next";
 import { content, db } from "@/lib/db";
@@ -22,30 +25,30 @@ import type {
   MenuEntry,
   FutureSection,
   SiteSettings,
-  HomeContent,
+  FragranceFeature,
 } from "@/lib/content";
 import {
   ImageSlot,
   CatalogGrid,
   ProductPurchase,
   Bag,
-} from "@/components/store";
+} from "@/components/shared/store";
 import {
   Quiz,
   ContactForm,
   ReservationForm,
   CancelReservation,
-} from "@/components/experiences";
+} from "@/components/experiences/experiences";
 type Props = { params: Promise<{ slug: string[] }> };
+// Default browser tab titles by public route.
 const titles: Record<string, string> = {
-  matcha: "The tea ritual",
-  "matcha/menu": "A cup, considered",
-  "matcha/products": "The tea collection",
-  fragrance: "The fragrance ritual",
+  matcha: "Cafe",
+  "matcha/products": "Tea to take home",
+  fragrance: "Shop fragrance",
   "fragrance/brands": "The fragrance bookcase",
   "fragrance/a-z": "Brands A–Z",
   "fragrance/products": "The fragrance collection",
-  shop: "The considered collection",
+  shop: "Shop all",
   about: "Our story",
   cart: "Your bag",
   checkout: "Your next moment",
@@ -61,6 +64,7 @@ const titles: Record<string, string> = {
   "order/success": "Your order",
   "order/cancelled": "A moment on hold",
 };
+// Search metadata for pages, products, and houses.
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const path = (await params).slug.join("/");
   const product = path.startsWith("products/")
@@ -90,6 +94,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       : {}),
   };
 }
+// Shared page heading. Change individual page copy in the route sections below.
 function Intro({
   eyebrow,
   title,
@@ -101,7 +106,7 @@ function Intro({
 }) {
   return (
     <div className="page-intro">
-      <span className="k-label">{eyebrow}</span>
+      {eyebrow && <span className="k-label">{eyebrow}</span>}
       <h1>{title}</h1>
       {copy && <p>{copy}</p>}
     </div>
@@ -111,101 +116,49 @@ export default async function Page({ params }: Props) {
   const segments = (await params).slug;
   const path = segments.join("/");
   const provider = env().COMMERCE_PROVIDER;
-  if (path === "matcha" || path === "fragrance") {
-    const tea = path === "matcha";
+  // Fragrance landing and legacy links to the catalog and bookcase.
+  if (path === "fragrance/brands") redirect("/fragrance#bookcase");
+  if (path === "fragrance/products") redirect("/fragrance#perfumes");
+  if (path === "fragrance") {
+    const brands = content<Brand[]>("brands");
+    const products = (await catalog()).filter(
+      (product) => product.category === "fragrance",
+    );
     return (
       <main id="main">
-        <section className={`landing-hero ${tea ? "" : "scent-landing"}`}>
-          <div>
-            <span className="k-label">
-              {tea
-                ? "01 / The taste of presence"
-                : "02 / The memory of a moment"}
-            </span>
-            <h1>
-              {tea ? (
-                <>
-                  The everyday,
-                  <br />
-                  <em>made ritual.</em>
-                </>
-              ) : (
-                <>
-                  A feeling,
-                  <br />
-                  <em>held in scent.</em>
-                </>
-              )}
-            </h1>
-            <p>
-              {tea
-                ? "A small gesture of attention. A bowl of matcha, thoughtfully prepared. Discover the tea side of Kairos."
-                : "Tea-inspired compositions and independent points of view. A collection to explore slowly, one story at a time."}
-            </p>
-            <Link className="k-button primary" href={`/${path}/products`}>
-              {tea ? "Explore the tea collection" : "Explore fragrance"} ↗
-            </Link>
-            <Link
-              className="k-link"
-              href={tea ? "/matcha/menu" : "/fragrance/brands"}
-            >
-              {tea ? "View the tea menu" : "Meet the houses"} ↗
-            </Link>
+        <FragranceCatalog
+          brands={brands.map(({ name, slug, image }) => ({
+            name,
+            slug,
+            image,
+          }))}
+          products={products}
+          features={content<FragranceFeature[]>("fragranceFeatures")}
+        />
+        <section
+          id="bookcase"
+          className={fragranceStyles.room}
+          aria-labelledby="bookcase-title"
+        >
+          <div className={fragranceStyles.roomHeading}>
+            <h2 id="bookcase-title">The fragrance bookcase</h2>
+            <nav aria-label="Explore fragrance">
+              <Link href="/fragrance/a-z">Brands A–Z</Link>
+              <Link href="/discovery">Find your scent</Link>
+            </nav>
           </div>
-          <ImageSlot
-            src={content<HomeContent>("home")[tea ? "teaImage" : "scentImage"]}
-            alt={tea ? "Matcha and a bamboo whisk" : "Fragrance image slot"}
-            priority
-          />
-        </section>
-        <section className="k-section">
-          <div className="section-top">
-            <div>
-              <span className="k-label">
-                {tea ? "The tea edit" : "The fragrance edit"}
-              </span>
-              <h2>
-                {tea ? (
-                  <>
-                    A slower kind of <em>discovery.</em>
-                  </>
-                ) : (
-                  <>
-                    Compositions with <em>character.</em>
-                  </>
-                )}
-              </h2>
-            </div>
-          </div>
-          <CatalogGrid
-            products={(await catalog()).filter(
-              (p) => p.category === (tea ? "matcha" : "fragrance"),
-            )}
-          />
-        </section>
-        <section className="quiet-note">
-          <span className="k-label">
-            {tea ? "In good company" : "Begin with yourself"}
-          </span>
-          <h2>
-            {tea
-              ? "From cup to composition."
-              : "There is no single right scent."}
-          </h2>
-          <p>
-            {tea
-              ? "Follow the notes of tea into our fragrance collection."
-              : "A few instincts can open a new direction. Let our discovery guide introduce you."}
-          </p>
-          <Link className="k-link" href={tea ? "/fragrance" : "/discovery"}>
-            {tea ? "Discover fragrance" : "Find your scent"} ↗
-          </Link>
+          <FragranceBookcase brands={brands} />
         </section>
       </main>
     );
   }
+  // Cafe drinks menu and its legacy route alias.
+  if (path === "matcha/menu") redirect("/matcha");
+  if (path === "matcha")
+    return <MatchaMenu entries={content<MenuEntry[]>("menu")} />;
+  // Shop All, take-home tea, and Shopify collections.
   if (
-    ["shop", "matcha/products", "fragrance/products"].includes(path) ||
+    ["shop", "matcha/products"].includes(path) ||
     segments[0] === "collections"
   ) {
     const items =
@@ -213,16 +166,31 @@ export default async function Page({ params }: Props) {
         ? await collectionProducts(segments[1])
         : await catalog();
     return (
-      <main id="main" className="k-page">
+      <main id="main" className="k-page shop-listing">
         <Intro
-          eyebrow="The Kairos edit"
+          eyebrow=""
           title={titles[path] ?? "A curated collection"}
           copy={
             items.some((p) => p.demo)
-              ? "Explore a sample catalog. These products and prices are demo data; no real payment can be made."
-              : "Thoughtfully chosen. Ready to discover at your own pace."
+              ? "Preview catalog. Products, imagery, and prices are illustrative."
+              : undefined
           }
         />
+        <nav className="shop-category-nav" aria-label="Shop categories">
+          <Link
+            href="/shop"
+            aria-current={path === "shop" ? "page" : undefined}
+          >
+            All products
+          </Link>
+          <Link href="/fragrance">Fragrance</Link>
+          <Link
+            href="/matcha/products"
+            aria-current={path === "matcha/products" ? "page" : undefined}
+          >
+            Tea to take home
+          </Link>
+        </nav>
         {path === "shop" && provider === "shopify" && (
           <nav className="collection-nav" aria-label="Shopify collections">
             {(await collections()).map((c) => (
@@ -238,63 +206,20 @@ export default async function Page({ params }: Props) {
         )}
         <CatalogGrid
           products={items}
-          category={
-            path.startsWith("matcha")
-              ? "matcha"
-              : path.startsWith("fragrance")
-                ? "fragrance"
-                : undefined
-          }
+          category={path.startsWith("matcha") ? "matcha" : undefined}
         />
       </main>
     );
   }
-  if (path === "matcha/menu")
+  // Alphabetical fragrance house directory.
+  if (path === "fragrance/a-z")
     return (
       <main id="main" className="k-page">
-        <Intro
-          eyebrow="At the tea counter"
-          title="A cup, considered."
-          copy="Sample menu. Final offerings, ingredients, allergens, and prices will be confirmed before opening."
-        />
-        <div className="tea-menu">
-          {content<MenuEntry[]>("menu").map((entry, i) => (
-            <article key={i}>
-              <div>
-                <h2>{entry.name}</h2>
-                <p>{entry.detail}</p>
-              </div>
-              <span>{entry.price}</span>
-            </article>
-          ))}
-        </div>
-        <p className="notice">
-          Please ask our team about ingredients and allergens before ordering.
-        </p>
-        <Link className="k-link" href="/matcha/products">
-          Explore tea to take home ↗
-        </Link>
+        <Intro eyebrow="Fragrance" title="Brands A–Z" />
+        <FragranceIndex brands={content<Brand[]>("brands")} />
       </main>
     );
-  if (path === "fragrance/brands" || path === "fragrance/a-z") {
-    const isIndex = path === "fragrance/a-z";
-    const brands = content<Brand[]>("brands");
-
-    return (
-      <main id="main" className="k-page">
-        <Intro
-          eyebrow="Fragrance"
-          title={isIndex ? "Brands A–Z" : "The fragrance bookcase."}
-          copy={isIndex ? undefined : "Open a book to meet the house."}
-        />
-        {isIndex ? (
-          <FragranceIndex brands={brands} />
-        ) : (
-          <FragranceBookcase brands={brands} />
-        )}
-      </main>
-    );
-  }
+  // House detail page and its products.
   if (
     segments[0] === "fragrance" &&
     segments[1] === "brands" &&
@@ -330,6 +255,7 @@ export default async function Page({ params }: Props) {
       </main>
     );
   }
+  // Product detail page, purchase controls, and search-engine product data.
   if (segments[0] === "products" && segments.length === 2) {
     const product = (await catalog()).find((p) => p.slug === segments[1]);
     if (!product) notFound();
@@ -340,9 +266,15 @@ export default async function Page({ params }: Props) {
         data-product-category={product.category}
       >
         <nav aria-label="Breadcrumb" className="breadcrumb">
-          <Link href="/shop">Collection</Link>
+          <Link href="/shop">Shop all</Link>
           <span>/</span>
-          <Link href={`/${product.category}/products`}>{product.category}</Link>
+          <Link
+            href={
+              product.category === "matcha" ? "/matcha/products" : "/fragrance"
+            }
+          >
+            {product.category === "matcha" ? "Tea to take home" : "Fragrance"}
+          </Link>
           <span>/</span>
           <span>{product.name}</span>
         </nav>
@@ -354,15 +286,15 @@ export default async function Page({ params }: Props) {
               {product.demo && " · fictional demo selection"}
             </span>
             <h1>{product.name}</h1>
+            <ProductPurchase key={product.id} product={product} />
             <p>{product.description}</p>
             <div className="notes">
               {product.notes.map((n) => (
                 <span key={n}>{n}</span>
               ))}
             </div>
-            <ProductPurchase product={product} />
             <details>
-              <summary>The considered details</summary>
+              <summary>Product details</summary>
               <p>
                 {product.category === "matcha"
                   ? "Store tea sealed, cool, and dry. Final provenance, preparation, ingredients, and allergens will be supplied with the approved catalog."
@@ -403,6 +335,7 @@ export default async function Page({ params }: Props) {
       </main>
     );
   }
+  // Our Story. The heading, story paragraphs, and image are saved in Admin.
   if (path === "about") {
     const about = content<AboutContent>("about");
     return (
@@ -434,6 +367,7 @@ export default async function Page({ params }: Props) {
       </main>
     );
   }
+  // Fragrance discovery quiz.
   if (path === "discovery")
     return (
       <main id="main" className="k-page discovery-page">
@@ -448,6 +382,7 @@ export default async function Page({ params }: Props) {
         />
       </main>
     );
+  // Shopping bag and checkout entry point.
   if (path === "cart")
     return (
       <main id="main" className="k-page">
@@ -455,6 +390,7 @@ export default async function Page({ params }: Props) {
         <Bag />
       </main>
     );
+  // Checkout handoff status and return links.
   if (path === "checkout")
     return (
       <main id="main" className="k-page">
@@ -490,6 +426,7 @@ export default async function Page({ params }: Props) {
         </div>
       </main>
     );
+  // Order status based on the confirmed commerce record.
   if (path === "order/success") {
     const cart = await getCart();
     const order = cart
@@ -534,6 +471,7 @@ export default async function Page({ params }: Props) {
       </main>
     );
   }
+  // Return path after checkout is cancelled.
   if (path === "order/cancelled")
     return (
       <main id="main" className="k-page">
@@ -547,6 +485,7 @@ export default async function Page({ params }: Props) {
         </Link>
       </main>
     );
+  // Reservations landing page and availability state.
   if (path === "reservations") {
     const flags = content<Flags>("flags");
     const slots = availableSlots();
@@ -576,6 +515,7 @@ export default async function Page({ params }: Props) {
       </main>
     );
   }
+  // Guest reservation cancellation page.
   if (path === "reservations/cancel")
     return (
       <main id="main" className="k-page">
@@ -585,6 +525,7 @@ export default async function Page({ params }: Props) {
         </Suspense>
       </main>
     );
+  // Contact form and current store details from Settings.
   if (path === "contact")
     return (
       <main id="main" className="k-page">
@@ -616,6 +557,7 @@ export default async function Page({ params }: Props) {
         </div>
       </main>
     );
+  // FAQ questions and answers from Admin.
   if (path === "faq")
     return (
       <main id="main" className="k-page prose-page">
@@ -633,6 +575,7 @@ export default async function Page({ params }: Props) {
         </Link>
       </main>
     );
+  // Public policy pages. Edit their copy and approval status in Admin.
   if (["shipping", "returns", "privacy", "terms"].includes(path)) {
     const policies = content<Record<string, string>>("policies");
     return (
@@ -653,6 +596,7 @@ export default async function Page({ params }: Props) {
       </main>
     );
   }
+  // Optional experiences enabled through Admin content.
   const future = content<FutureSection[]>("sections").find(
     (s) => s.enabled && s.slug === path,
   );

@@ -1,0 +1,78 @@
+/* Center the menu and control its maximum width. */
+.page {
+  width: min(92%, 48rem);
+  min-height: 65vh;
+  padding-block: clamp(1rem, 3vw, 2.5rem) clamp(2rem, 6vw, 5rem);
+  margin-inline: auto;
+}
+/* Title banner color, texture, and spacing. */
+.heading {
+  padding: clamp(1.6rem, 5vw, 3.5rem) 1rem;
+  background: var(--kairos-red) var(--paper-grain);
+  color: #fff8ed;
+  text-align: center;
+}
+.page .heading h1 {
+  font-size: clamp(2.5rem, 7vw, 5rem);
+  line-height: 1;
+}
+.previewNote {
+  font-size: 0.875rem;
+  text-align: center;
+  line-height: 1.45;
+  margin-top: 0.85rem;
+}
+.shopLink {
+  text-align: center;
+  color: var(--kairos-red);
+  margin-top: 1rem;
+}
+/* Drink groups and price alignment. */
+.menuSection {
+  margin-top: clamp(1.35rem, 4vw, 2.25rem);
+  scroll-margin-top: 1rem;
+}
+.page .menuSection h2 {
+  padding-block: 0.35rem 0.7rem;
+  text-align: center;
+  border-bottom: 1px solid var(--kairos-red);
+  color: var(--kairos-red);
+  font-size: clamp(1.9rem, 4vw, 3rem);
+}
+.menuSection ul {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+.menuSection li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 0.5rem 0.85rem;
+  padding: 0.95rem 0.4rem 0.95rem 0;
+  border-bottom: 1px solid var(--room-line);
+  scroll-margin-top: 1rem;
+  overflow-wrap: anywhere;
+}
+.menuSection li:target {
+  background: var(--room-surface);
+}
+.page .menuSection h3 {
+  font-family: var(--content-font, var(--sans));
+  font-size: 1rem;
+  font-weight: 750;
+  letter-spacing: 0;
+  line-height: 1.3;
+}
+.menuSection li p {
+  margin-top: 0.3rem;
+  font-size: 0.875rem;
+  line-height: 1.45;
+}
+.menuSection li > span {
+  color: var(--kairos-red);
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  max-width: 12ch;
+}

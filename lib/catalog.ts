@@ -28,6 +28,7 @@ export type Brand = {
   image: string;
   demo: boolean;
 };
+// Demo fragrance houses. House records are editable in Admin → Content.
 export const sampleBrands: Brand[] = [
   {
     slug: "study-01",
@@ -48,6 +49,7 @@ export const sampleBrands: Brand[] = [
     demo: true,
   },
 ];
+// Demo catalog fixtures. Live Shopify products are edited in Shopify.
 export const sampleProducts: Item[] = [
   {
     id: "tea-01",
@@ -186,10 +188,28 @@ export const sampleProducts: Item[] = [
     tags: ["floral", "jasmine", "uplifted", "occasion", "soft", "fresh"],
   },
 ];
+// Shared price selection for cards and filters. Prices are stored in cents.
+export function productPrice(product: Item): Variant | undefined {
+  const first =
+    product.variants.find((variant) => variant.available) ??
+    product.variants[0];
+  if (!first?.available) return first;
+
+  return product.variants.reduce(
+    (lowest, variant) =>
+      variant.available &&
+      variant.currency === first.currency &&
+      variant.price < lowest.price
+        ? variant
+        : lowest,
+    first,
+  );
+}
 export const money = (amount: number, currency = "USD") =>
   new Intl.NumberFormat("en-US", { style: "currency", currency }).format(
     amount / 100,
   );
+// Starting quiz copy and the tags used for recommendations.
 export const quizQuestions = [
   {
     id: "family",
@@ -244,6 +264,7 @@ export const quizQuestions = [
     ],
   },
 ];
+// Rank available perfumes by matching quiz answers to product tags.
 export function recommend(items: Item[], answers: Record<string, string>) {
   return items
     .filter(

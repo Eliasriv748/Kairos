@@ -67,6 +67,7 @@ try {
     "/matcha/menu",
     "/matcha/products",
     "/fragrance",
+    "/fragrance/a-z",
     "/fragrance/brands",
     "/fragrance/brands/study-01",
     "/fragrance/brands/study-02",
@@ -164,29 +165,64 @@ try {
       results.push({ device, route, status: 200, overflow: false });
     }
     await page.goto(base);
-    for (const category of ["fragrance", "matcha", "about"]) {
-      await page.goto(base);
-      const homeColor = await page
-        .locator(`#${category}`)
-        .evaluate((section) => getComputedStyle(section).backgroundColor);
-      const entrance = page.locator(
-        category === "about"
-          ? '.k-header a[href="/about"]'
-          : `.brass-entry-${category}`,
-      );
-      if (category === "about" && device === "mobile") {
-        await page.getByRole("button", { name: "Menu +" }).click();
-      }
-      await entrance.focus();
-      await page.keyboard.press("Enter");
-      await page.waitForURL(base + "/" + category);
-      assert.equal(
-        await page
-          .locator(".storefront")
-          .evaluate((store) => getComputedStyle(store).backgroundColor),
-        homeColor,
-      );
-    }
+    await page
+      .getByRole("heading", { name: "Kairos, Tea & Fragrance" })
+      .waitFor();
+    assert.equal(
+      await page.locator(".home-product-grid .k-product").count(),
+      4,
+    );
+    assert.equal(
+      await page
+        .locator(".home-product-grid .k-product")
+        .first()
+        .getAttribute("href"),
+      "/products/green-hour",
+    );
+    assert(
+      await page
+        .getByRole("link", { name: "Shop all products", exact: true })
+        .isVisible(),
+    );
+    await page.locator(".brass-entry-matcha").focus();
+    await page.keyboard.press("Enter");
+    await page.waitForURL(base + "/matcha");
+    await page
+      .getByRole("heading", { name: "Matcha & Tea", level: 1 })
+      .waitFor();
+    assert.equal(
+      await page.locator("#k-navigation a[href^='/matcha']").count(),
+      1,
+    );
+    await page
+      .getByRole("link", { name: "Shop tea to take home", exact: true })
+      .click();
+    await page.waitForURL(base + "/matcha/products");
+    assert.equal(await page.locator(".k-product").count(), 2);
+    await page.goto(base + "/matcha");
+    await page
+      .getByRole("heading", { name: "Orange Miso Matcha", level: 3 })
+      .waitFor();
+    await page.getByRole("heading", { name: "Hojicha", exact: true }).waitFor();
+    assert.equal(
+      await page.getByRole("navigation", { name: "Drink categories" }).count(),
+      0,
+    );
+    assert.equal(await page.locator("main header").innerText(), "Matcha & Tea");
+    await page.goto(base);
+    await page.locator(".brass-entry-fragrance").click();
+    await page.waitForURL(base + "/fragrance");
+    assert.deepEqual(
+      await page
+        .locator("main > section")
+        .evaluateAll((sections) => sections.map((section) => section.id)),
+      ["perfumes", "bookcase"],
+    );
+    assert.equal(await page.locator("#perfumes .k-product").count(), 3);
+    await page
+      .getByRole("link", { name: "Fragrance bookcase", exact: true })
+      .click();
+    await page.waitForURL(base + "/fragrance#bookcase");
     await page.goto(base);
     if (device === "mobile") {
       await page.getByRole("button", { name: "Menu +" }).click();
@@ -202,6 +238,49 @@ try {
         .click();
       await page.waitForURL(base + "/fragrance");
     }
+    await page.goto(base + "/fragrance");
+    if (device === "mobile") {
+      await page.getByRole("button", { name: "Menu +" }).click();
+    }
+    const navigation = page.locator("#k-navigation");
+    assert.deepEqual(await navigation.getByRole("link").allTextContents(), [
+      "Shop all",
+      "Fragrance",
+      "Cafe",
+      "Our story",
+    ]);
+    await navigation.getByRole("link", { name: "Cafe", exact: true }).waitFor();
+    if (device === "mobile") {
+      await page.keyboard.press("Escape");
+      assert.equal(
+        await page
+          .getByRole("button", { name: "Menu +" })
+          .getAttribute("aria-expanded"),
+        "false",
+      );
+    }
+    await page.getByRole("button", { name: "Search", exact: true }).click();
+    const fragranceSearch = page.getByRole("searchbox", {
+      name: "Search houses and perfumes",
+    });
+    await fragranceSearch.fill("Study No. 01");
+    await page
+      .getByRole("search")
+      .getByRole("link", { name: "Study No. 01", exact: true })
+      .waitFor();
+    await page
+      .getByRole("search")
+      .getByRole("link", { name: /The Green Hour/ })
+      .waitFor();
+    await fragranceSearch.press("Escape");
+    await page.locator("#perfumes").scrollIntoViewIfNeeded();
+    await page.getByText("Filters", { exact: true }).click();
+    await page
+      .getByLabel("Scent family", { exact: true })
+      .selectOption("woody");
+    assert.equal(await page.locator("#perfumes .k-product").count(), 1);
+    await page.getByRole("button", { name: "Clear filters" }).click();
+    assert.equal(await page.locator("#perfumes .k-product").count(), 3);
     await page.goto(base + "/shop");
     await page.getByLabel("Search the collection").fill("green hour");
     await page.waitForFunction(
@@ -219,8 +298,13 @@ try {
       () => document.querySelectorAll(".k-product").length === 1,
     );
     assert.equal(await page.locator(".k-product").count(), 1);
-    await page.goto(base + "/products/first-whisk");
-    await page.getByRole("button", { name: "Add to bag" }).click();
+    await page.goto(base);
+    await page
+      .locator(".home-product-grid")
+      .getByRole("link", { name: /First Whisk/ })
+      .click();
+    await page.waitForURL(base + "/products/first-whisk");
+    await page.getByRole("button", { name: "Add to bag", exact: true }).click();
     await page
       .getByRole("status")
       .filter({ hasText: "Added to your bag" })
@@ -275,49 +359,6 @@ try {
     );
     await context.close();
   }
-  const motionContext = await browser.newContext({
-    viewport: { width: 1440, height: 1000 },
-    reducedMotion: "no-preference",
-  });
-  const motionPage = await motionContext.newPage();
-  motionPage.on("pageerror", (error) =>
-    failures.push(`brass case interaction: ${error.message}`),
-  );
-  await motionPage.goto(base);
-  assert.deepEqual(
-    await motionPage
-      .locator(".home-room")
-      .evaluateAll((rooms) => rooms.map((room) => room.id)),
-    ["fragrance", "matcha", "about"],
-  );
-  await motionPage
-    .locator(".brass-entry-matcha")
-    .hover({ position: { x: 24, y: 250 } });
-  await motionPage.waitForFunction(() => {
-    const label = document.querySelector(".brass-entry-matcha span");
-    const lid = document.querySelector(".brass-lid-left");
-    return (
-      getComputedStyle(label).textShadow !== "none" &&
-      new DOMMatrix(getComputedStyle(lid).transform).m42 < -1
-    );
-  });
-  await motionPage.screenshot({ path: "qa/kairos-hover-desktop.png" });
-  await motionPage.mouse.move(1, 1);
-  await motionPage.locator(".brass-entry-matcha").focus();
-  await motionPage.keyboard.press("Tab");
-  assert(
-    await motionPage
-      .locator(".brass-entry-fragrance")
-      .evaluate((e) => e.matches(":focus-visible")),
-  );
-  await motionPage.emulateMedia({ reducedMotion: "reduce" });
-  assert.equal(
-    await motionPage
-      .locator(".brass-lid-right")
-      .evaluate((lid) => getComputedStyle(lid).transform),
-    "none",
-  );
-  await motionContext.close();
   const context = await browser.newContext();
   const request = context.request;
   const post = (path, body) =>
@@ -327,6 +368,8 @@ try {
     });
   let r = await request.get(base + "/api/admin");
   assert.deepEqual(await r.json(), { authenticated: false });
+  r = await request.get(base + "/api/admin/fragrance-feature-targets");
+  assert.equal(r.status(), 401);
   r = await post("admin/inventory", { variantId: "tea-01-30", stock: 999 });
   assert.equal(r.status(), 401);
   r = await request.post(base + "/api/cart", {
@@ -344,6 +387,38 @@ try {
   assert.equal(r.status(), 200);
   const admin = await (await request.get(base + "/api/admin")).json();
   assert(admin.authenticated);
+  const featurePage = await context.newPage();
+  await featurePage.goto(base + "/admin");
+  await featurePage
+    .getByText("Fragrance catalog features", { exact: true })
+    .click();
+  await featurePage.getByLabel("Feature type").selectOption("product");
+  await featurePage
+    .getByLabel("Perfume", { exact: true })
+    .selectOption("slow-embers");
+  await featurePage.getByLabel("Crop focus").selectOption("top");
+  await featurePage
+    .getByRole("button", { name: "Save fragrance features" })
+    .click();
+  await featurePage.getByText("Saved.", { exact: true }).waitFor();
+  await featurePage.goto(base + "/fragrance#perfumes");
+  const featuredPerfume = featurePage.locator(
+    '#perfumes a[data-fragrance-feature="product"][href="/products/slow-embers"]',
+  );
+  assert.equal(
+    await featurePage
+      .locator('#perfumes .k-product[href="/products/slow-embers"]')
+      .count(),
+    1,
+  );
+  assert.equal(await featuredPerfume.count(), 1);
+  assert.match(
+    await featuredPerfume
+      .locator("img")
+      .evaluate((img) => img.style.objectPosition),
+    /top$/,
+  );
+  await featurePage.close();
   const shareImage = await request.get(base + "/opengraph-image");
   assert.equal(shareImage.status(), 200);
   assert(shareImage.headers()["content-type"].includes("image/png"));

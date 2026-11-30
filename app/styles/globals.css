@@ -4,6 +4,7 @@
   --font-sans: "Manrope", Arial, sans-serif;
   --font-editorial: "Cormorant Garamond", Georgia, serif;
 }
+/* The typeface tokens used throughout the site. The local font files are declared in fonts.css. */
 :root {
   --serif: "Cormorant Garamond", Georgia, serif;
   --sans: "Manrope", Arial, sans-serif;
@@ -41,7 +42,9 @@ summary {
   background: #c41425;
   color: #f0ebe3;
 }
+/* Keyboard shortcut to the page content. */
 .skip-link {
+  font-family: var(--serif);
   position: fixed;
   z-index: 200;
   top: 10px;

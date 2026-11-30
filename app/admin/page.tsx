@@ -1,4 +1,4 @@
-import { Admin } from "@/components/admin";
+import { Admin } from "@/components/admin/admin";
 import Link from "next/link";
 export const metadata = {
   title: "Private administration",

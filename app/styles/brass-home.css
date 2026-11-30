@@ -1,53 +1,12 @@
-/* Photo-based hero and scroll sections for the Kairos homepage. */
-.kairos.is-hub {
-  position: relative;
-}
-.is-hub .k-wordmark > span {
-  display: none;
-}
-.is-hub .k-bag {
-  margin-left: 0.5rem;
-}
-.is-hub .k-bag span {
-  border-color: #fff1dc90;
-}
-.is-hub .k-header {
-  position: absolute;
-  border: 0;
-  z-index: 3;
-  inset: 0 0 auto;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 1rem;
-  padding: clamp(1.2rem, 3vw, 3.35rem) clamp(1.2rem, 3.7vw, 4.5rem);
-}
-.is-hub .k-header a {
-  text-decoration: none;
-}
-.is-hub .k-wordmark {
-  font: 400 clamp(2rem, 4vw, 4.1rem)/0.8 var(--serif);
-  letter-spacing: 0.14em;
-}
-.is-hub .k-header nav {
-  display: flex;
-  align-items: center;
-  margin-left: auto;
-  gap: clamp(0.9rem, 3vw, 3.9rem);
-}
-.is-hub .k-header nav a {
-  font-size: clamp(0.61rem, 0.95vw, 0.95rem);
-  text-transform: uppercase;
-  letter-spacing: 0.15em;
-  padding-block: 0.7rem;
-}
+/* Brass case entrance on the Kairos homepage. */
 .brass-hero {
   display: grid;
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  min-height: 100svh;
-  background: var(--kairos-red);
+  min-height: max(28rem, calc(100svh - 7.5rem));
+  background: var(--kairos-red) var(--paper-grain);
+  color: #fff8ec;
 }
 .brass-art {
   position: absolute;
@@ -60,6 +19,7 @@
   inset: 0;
   background: url("/assets/brass-case.webp") 50% 50% / cover no-repeat;
 }
+/* Adjust the label spacing on the two sides of the brass case. */
 .brass-entrances {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -69,18 +29,16 @@
 .brass-entry {
   align-self: stretch;
   display: grid;
-  align-items: center;
+  place-items: center;
   text-decoration: none;
   -webkit-tap-highlight-color: transparent;
   padding-bottom: 6rem;
 }
 .brass-entry-matcha {
-  justify-items: start;
-  padding-left: 13.4vw;
+  padding-right: 10vw;
 }
 .brass-entry-fragrance {
-  justify-items: end;
-  padding-right: 12.2vw;
+  padding-left: 10vw;
 }
 .brass-entry span {
   font: 500 clamp(1.5rem, 2.25vw, 2.6rem)/1 var(--serif);
@@ -110,58 +68,7 @@
       0 0 19px #ffba6250;
   }
 }
-.home-room {
-  min-height: 70svh;
-  background: var(--room-bg);
-  color: var(--room-ink);
-  border-top: 1px solid var(--room-line);
-  display: grid;
-  grid-template-columns: 1fr;
-  align-items: center;
-  gap: clamp(2rem, 5vw, 6rem);
-  padding: 4.5rem clamp(1.5rem, 9vw, 10rem);
-}
-.home-room:has(.k-image) {
-  grid-template-columns: 1fr 1fr;
-}
-.home-room .k-image {
-  min-height: clamp(18rem, 32vw, 33rem);
-}
-.home-room h2 {
-  font-size: clamp(3.3rem, 9vw, 8rem);
-  line-height: 0.9;
-}
-.home-room p {
-  color: inherit;
-  font-size: clamp(0.93rem, 1.5vw, 1.15rem);
-  margin: 1.6rem 0 2.5rem;
-}
-.home-room-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem 2rem;
-}
-.home-room a {
-  min-height: 44px;
-  display: inline-flex;
-  gap: 0.65rem;
-  align-items: center;
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 0.45rem;
-}
-@media (max-width: 680px) {
-  .is-hub .k-header {
-    align-items: start;
-  }
-  .is-hub .k-header nav {
-    flex-wrap: wrap;
-    gap: 0.18rem 0.72rem;
-    justify-content: end;
-  }
-  .is-hub .k-header nav a {
-    padding-block: 0.25rem;
-  }
+@media (max-width: 760px) {
   .brass-entrances {
     align-items: end;
     padding-top: 0;
@@ -183,11 +90,12 @@
     transition: none !important;
   }
 }
+/* Position the case using the artwork’s proportions and visual center. */
 .brass-art {
   inset: 50% auto auto 50%;
-  width: max(100%, calc(100svh * 1.777));
+  width: min(max(100%, calc(100svh * 1.777)), 135vw);
   aspect-ratio: 1672 / 941;
-  transform: translate(-50%, -50%);
+  transform: translate(-48%, -52%);
 }
 .brass-photo,
 .brass-lid {
@@ -202,6 +110,7 @@
     opacity 0.22s ease,
     transform 0.48s cubic-bezier(0.2, 0.65, 0.3, 1);
 }
+/* Lid masks are aligned to the current image. Recheck these if the artwork changes. */
 .brass-lid-left {
   clip-path: polygon(
     35.6% 45.75%,
@@ -233,6 +142,7 @@
   );
   transform-origin: 62.4% 37%;
 }
+/* Light the seam and lift the corresponding lid on hover or focus. */
 .brass-seams {
   position: absolute;
   width: 100%;
@@ -274,10 +184,10 @@
     transform: translateY(-0.38%) rotate(0.5deg);
   }
 }
-@media (max-width: 680px) {
+@media (max-width: 760px) {
   .brass-art {
     top: 43%;
-    width: min(250vw, calc(72svh * 1.777));
+    width: min(210vw, calc(72svh * 1.777));
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -286,22 +196,7 @@
   }
 }
 
-@media (max-width: 760px) {
-  .is-hub .k-header nav:not(.is-open) {
-    display: none;
-  }
-  .is-hub .k-header nav.is-open {
-    padding: 0.45rem 0.9rem;
-    background: var(--kairos-red);
-  }
-  .home-room:has(.k-image) {
-    grid-template-columns: 1fr;
-  }
-}
 @media print {
-  .is-hub .k-header {
-    display: none;
-  }
   .brass-hero {
     background: white;
     color: black;

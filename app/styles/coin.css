@@ -1,3 +1,4 @@
+/* Base typography, colors, and control styles. Page palettes override these in interiors.css and shopping.css. */
 .kairos {
   --ivory: #f0ebe3;
   --bronze: #a87952;
@@ -6,7 +7,7 @@
   --muted: #b7ada2;
   color: var(--ivory);
   background: var(--black);
-  font-family: var(--sans);
+  font-family: var(--content-font, var(--sans));
   font-size: 14px;
   line-height: 1.8;
   min-height: 100vh;
@@ -97,10 +98,11 @@
 }
 .k-label {
   display: block;
-  font: 500 10px/1.8 var(--sans);
+  font: 500 10px/1.8 var(--content-font, var(--sans));
   letter-spacing: 0.16em;
   text-transform: uppercase;
 }
+/* Shared announcement, wordmark, navigation, and bag. */
 .announcement {
   display: flex;
   justify-content: space-between;
@@ -126,7 +128,7 @@
 }
 .k-wordmark span {
   display: block;
-  font: 500 7px/1 var(--sans);
+  font: 500 7px/1 var(--content-font, var(--sans));
   letter-spacing: 0.18em;
   margin-top: 10px;
 }
@@ -168,6 +170,7 @@
 .k-section {
   padding: 100px 6%;
 }
+/* Standard page gutters and minimum height. */
 .k-page {
   padding: 65px 6% 110px;
   min-height: 65vh;
@@ -216,6 +219,7 @@
   height: 400px;
   overflow: hidden;
 }
+/* Shared image frame and placeholder sizing. */
 .k-image {
   position: relative;
   min-height: 200px;
@@ -256,7 +260,7 @@
   align-items: center;
 }
 .discipline-caption > span > span {
-  font-family: var(--sans);
+  font-family: var(--content-font, var(--sans));
   font-size: 22px;
 }
 .hero-coin {
@@ -293,12 +297,12 @@
   stroke-width: 3;
 }
 .coin-number {
-  font: 9px var(--sans);
+  font: 9px var(--content-font, var(--sans));
   letter-spacing: 2px;
   fill: #24190f;
 }
 .coin-label {
-  font: 600 14px var(--sans);
+  font: 600 14px var(--content-font, var(--sans));
   letter-spacing: 3px;
   fill: #21170f;
   paint-order: stroke;
@@ -476,6 +480,7 @@
   color: #c4a17e;
   margin-bottom: 18px;
 }
+/* Reusable product tile and catalog grid styles. */
 .k-product-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -628,15 +633,18 @@
   color: #bcaa98 !important;
   line-height: 1.8;
 }
+/* Footer spacing, link columns, and bottom row. */
 .k-footer {
   padding: 65px 6% 30px;
   border-top: 1px solid #493a2e;
   background: #171411;
 }
 .footer-intro {
-  display: flex;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   align-items: center;
-  justify-content: space-between;
+  justify-items: center;
+  text-align: center;
   gap: 30px;
   padding-bottom: 50px;
   border-bottom: 1px solid #43372c;
@@ -662,12 +670,13 @@
   padding: 40px 0 60px;
   gap: 30px;
   max-width: 850px;
-  margin-left: auto;
+  margin-inline: auto;
+  text-align: center;
 }
 .footer-links > div {
   display: flex;
   flex-direction: column;
-  align-items: start;
+  align-items: center;
   gap: 8px;
 }
 .footer-links .k-label {
@@ -682,8 +691,10 @@
   color: #d1aa87;
 }
 .footer-bottomline {
-  display: flex;
-  justify-content: space-between;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: center;
+  text-align: center;
   font-size: 9px;
   color: #b7a390;
   border-top: 1px solid #43372c;
@@ -756,6 +767,7 @@
 .quiet-note .k-link {
   margin: 20px auto 0;
 }
+/* Catalog search, filters, and sorting controls. */
 .catalog-tools {
   display: flex;
   align-items: end;
@@ -881,6 +893,7 @@
   color: #bfa891;
   flex-wrap: wrap;
 }
+/* Product page image, description, and buying controls. */
 .product-detail {
   display: grid;
   grid-template-columns: 1.15fr 1fr;
@@ -932,13 +945,14 @@
 }
 .price small {
   display: block;
-  font: 10px var(--sans);
+  font: 10px var(--content-font, var(--sans));
   color: #bfa58b;
   margin-top: 10px;
 }
 .purchase > p[role] {
   min-height: 24px;
 }
+/* Bag line items and order summary. */
 .bag-layout {
   display: grid;
   grid-template-columns: 1.7fr 1fr;
@@ -1022,6 +1036,7 @@
   align-items: start;
   gap: 25px;
 }
+/* Scent quiz choices, progress, and results. */
 .quiz {
   max-width: 1000px;
 }
@@ -1157,6 +1172,7 @@
   flex-wrap: wrap;
   margin-bottom: 25px;
 }
+/* Private admin layout and editors. */
 .admin-page {
   max-width: 1300px;
   margin: auto;

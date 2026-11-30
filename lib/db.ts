@@ -4,7 +4,33 @@ import { dirname, resolve } from "node:path";
 import { randomUUID } from "node:crypto";
 import { env } from "./env";
 import { sampleBrands, sampleProducts, quizQuestions } from "./catalog";
-import { defaultSettings, defaultFaq } from "./content";
+import {
+  defaultSettings,
+  defaultFaq,
+  defaultFragranceFeatures,
+  matcha116Menu,
+} from "./content";
+
+const previousSampleMenu = [
+  {
+    name: "Whisked matcha",
+    category: "Matcha",
+    detail: "Prepared with water · sample menu",
+    price: "$7 demo",
+  },
+  {
+    name: "Matcha latte",
+    category: "Matcha",
+    detail: "Milk selection to be confirmed · sample menu",
+    price: "$8 demo",
+  },
+  {
+    name: "Roasted tea",
+    category: "Tea",
+    detail: "An unhurried cup · sample menu",
+    price: "$6 demo",
+  },
+];
 
 let connection: DatabaseSync | undefined;
 export function db() {
@@ -18,6 +44,7 @@ export function db() {
     connection.exec(
       readFileSync(resolve("db/migrations/001_initial.sql"), "utf8"),
     );
+    // First-run copy and feature settings. Existing content records are edited in Admin.
     const defaults: Record<string, unknown> = {
       settings: defaultSettings,
       faq: defaultFaq,
@@ -68,6 +95,7 @@ export function db() {
         approvedPolicies: false,
       },
       brands: sampleBrands,
+      fragranceFeatures: defaultFragranceFeatures,
       quiz: quizQuestions,
       sections: [
         {
@@ -79,23 +107,7 @@ export function db() {
           seoDescription: "Future gatherings at Kairos.",
         },
       ],
-      menu: [
-        {
-          name: "Whisked matcha",
-          detail: "Prepared with water · sample menu",
-          price: "$7 demo",
-        },
-        {
-          name: "Matcha latte",
-          detail: "Milk selection to be confirmed · sample menu",
-          price: "$8 demo",
-        },
-        {
-          name: "Roasted tea",
-          detail: "An unhurried cup · sample menu",
-          price: "$6 demo",
-        },
-      ],
+      menu: matcha116Menu,
       policies: {
         shipping:
           "Shipping destinations, rates, dispatch times, and fragrance transport restrictions are awaiting business approval. No live orders are accepted in demo mode.",
@@ -111,6 +123,37 @@ export function db() {
       connection
         .prepare("INSERT OR IGNORE INTO content(key,value) VALUES(?,?)")
         .run(key, JSON.stringify(value));
+    // Fill the announced address only where the original placeholder is still in use.
+    connection
+      .prepare(
+        "UPDATE content SET value=json_set(value,'$.address',?),version=version+1 WHERE key='settings' AND json_extract(value,'$.address')=?",
+      )
+      .run(defaultSettings.address, "Address to be announced.");
+    const previousOpeningAnswer =
+      "An opening date, address, and hours have not yet been announced.";
+    connection
+      .prepare(
+        "UPDATE content SET value=replace(value,?,'An opening date and hours have not yet been announced.'),version=version+1 WHERE key='faq' AND instr(value,?)>0",
+      )
+      .run(previousOpeningAnswer, previousOpeningAnswer);
+
+    // Refresh the old starter menu in existing databases while preserving admin edits.
+    connection
+      .prepare(
+        "UPDATE content SET value=? WHERE key='menu' AND value IN (?, ?)",
+      )
+      .run(
+        JSON.stringify(matcha116Menu),
+        JSON.stringify(previousSampleMenu),
+        JSON.stringify(
+          previousSampleMenu.map(({ name, detail, price }) => ({
+            name,
+            detail,
+            price,
+          })),
+        ),
+      );
+    // Seed demo products and inventory without overwriting existing records.
     for (const product of sampleProducts) {
       connection
         .prepare("INSERT OR IGNORE INTO products(id,slug,data) VALUES(?,?,?)")
@@ -125,6 +168,7 @@ export function db() {
   }
   return connection;
 }
+// Keep related database writes atomic.
 export function transaction<T>(work: () => T): T {
   const sql = db();
   sql.exec("BEGIN IMMEDIATE");
@@ -137,6 +181,7 @@ export function transaction<T>(work: () => T): T {
     throw error;
   }
 }
+// Read the current saved content rather than the seed defaults.
 export function content<T>(key: string): T {
   const row = db().prepare("SELECT value FROM content WHERE key=?").get(key) as
     { value: string } | undefined;
