@@ -22,49 +22,77 @@ export function MatchaMenu({ entries }: { entries: MenuEntry[] }) {
       ),
     );
 
+  const menu = Array.from(categories, ([name, drinks], index) => ({
+    name,
+    drinks,
+    id: `drinks-${index + 1}`,
+  }));
+  const orangeMiso = menu
+    .flatMap(({ id, drinks }) =>
+      drinks.map((drink, index) => ({ drink, id: `${id}-${index + 1}` })),
+    )
+    .find(({ drink }) => drink.name === "Orange Miso Matcha");
+
   return (
-    <main id="main" className={`k-page ${styles.page}`}>
-      <div className={styles.heading}>
-        <h1>Café menu</h1>
-        {isMatcha116Preview && (
-          <p className={styles.previewNote}>
-            Preview using Matcha 116’s delivery menu and prices. Kairos will
-            confirm its menu and prices before opening.
-          </p>
-        )}
+    <main id="main" className={styles.page}>
+      <header className={styles.heading}>
+        <div>
+          <h1>Café menu</h1>
+          {isMatcha116Preview && (
+            <p>Menu preview using Matcha 116’s delivery prices.</p>
+          )}
+        </div>
         <Link className="shop-text-link" href="/matcha/products">
           Shop matcha &amp; tea to take home
         </Link>
-      </div>
-      <div className={styles.cards}>
-        {[...categories].map(([category, items]) => (
-          <section className={styles.card} key={category}>
-            <h2>{category}</h2>
-            <ul>
-              {items.map((item, index) => (
-                <li key={`${item.name}-${index}`}>
-                  <div className={styles.itemTitle}>
-                    <h3>{item.name}</h3>
-                    <span>{item.price}</span>
-                  </div>
-                  <p>{item.detail}</p>
-                </li>
-              ))}
-            </ul>
-          </section>
-        ))}
-      </div>
-      <div className={styles.afterMenu}>
-        {!entries.length && <p>The tea menu is coming soon.</p>}
-        <div className={styles.links}>
-          <Link className="k-button primary" href="/matcha/products">
-            Shop matcha &amp; tea
-          </Link>
-          <Link className="k-link" href="/fragrance">
-            Shop fragrance
-          </Link>
+      </header>
+
+      {orangeMiso && (
+        <a className={styles.spotlight} href={`#${orangeMiso.id}`}>
+          <div>
+            <h2>{orangeMiso.drink.name}</h2>
+            <p>{orangeMiso.drink.detail}</p>
+          </div>
+          <span>{orangeMiso.drink.price}</span>
+        </a>
+      )}
+
+      {menu.length ? (
+        <div className={styles.menuLayout}>
+          <nav className={styles.categories} aria-label="Drink categories">
+            {menu.map(({ name, id }) => (
+              <a key={id} href={`#${id}`}>
+                {name}
+              </a>
+            ))}
+          </nav>
+          <div className={styles.menuSections}>
+            {menu.map(({ name, drinks, id }) => (
+              <section
+                className={styles.menuSection}
+                key={id}
+                id={id}
+                aria-labelledby={`${id}-title`}
+              >
+                <h2 id={`${id}-title`}>{name}</h2>
+                <ul>
+                  {drinks.map((drink, index) => (
+                    <li key={index} id={`${id}-${index + 1}`}>
+                      <div>
+                        <h3>{drink.name}</h3>
+                        <p>{drink.detail}</p>
+                      </div>
+                      <span>{drink.price}</span>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            ))}
+          </div>
         </div>
-      </div>
+      ) : (
+        <p>The tea menu is coming soon.</p>
+      )}
     </main>
   );
 }

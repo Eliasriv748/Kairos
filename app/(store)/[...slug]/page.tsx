@@ -5,10 +5,7 @@ import {
   FragranceIndex,
 } from "@/components/fragrance-bookcase";
 import { notFound, redirect } from "next/navigation";
-import {
-  FragranceCatalog,
-  FragranceSearch,
-} from "@/components/fragrance-storefront";
+import { FragranceCatalog } from "@/components/fragrance-storefront";
 import fragranceStyles from "@/components/fragrance-storefront.module.css";
 import { Suspense } from "react";
 import type { Metadata } from "next";
@@ -125,25 +122,6 @@ export default async function Page({ params }: Props) {
     );
     return (
       <main id="main">
-        <div className={fragranceStyles.shopHeading}>
-          <div className="shop-container">
-            <h1>Shop fragrance</h1>
-            <FragranceSearch
-              brands={brands.map(({ name, slug }) => ({ name, slug }))}
-              products={products.map(({ name, slug, brand, notes }) => ({
-                name,
-                slug,
-                brand,
-                notes,
-              }))}
-            />
-            <div className={fragranceStyles.shopLinks}>
-              <Link href="/fragrance/a-z">Brands A–Z</Link>
-              <a href="#bookcase">Fragrance bookcase</a>
-              <Link href="/discovery">Find your scent</Link>
-            </div>
-          </div>
-        </div>
         <FragranceCatalog
           brands={brands.map(({ name, slug, image }) => ({
             name,
@@ -158,7 +136,13 @@ export default async function Page({ params }: Props) {
           className={fragranceStyles.room}
           aria-labelledby="bookcase-title"
         >
-          <h2 id="bookcase-title">The fragrance bookcase</h2>
+          <div className={fragranceStyles.roomHeading}>
+            <h2 id="bookcase-title">The fragrance bookcase</h2>
+            <nav aria-label="Explore fragrance">
+              <Link href="/fragrance/a-z">Brands A–Z</Link>
+              <Link href="/discovery">Find your scent</Link>
+            </nav>
+          </div>
           <FragranceBookcase brands={brands} />
         </section>
       </main>

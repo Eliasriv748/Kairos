@@ -7,8 +7,7 @@
   text-align: center;
 }
 
-.room h2,
-.catalogHeading h2 {
+.room h2 {
   font-size: clamp(2.5rem, 5vw, 4.8rem);
   line-height: 0.95;
   margin: 0;
@@ -22,12 +21,11 @@
 }
 .search {
   position: relative;
-  z-index: 2;
+  z-index: 3;
   width: min(100%, 460px);
-  margin: 1rem 0 0;
   text-align: left;
 }
-.shopHeading .search > input {
+.searchPanel .search > input {
   display: block;
   width: 100%;
   min-height: 46px;
@@ -37,7 +35,7 @@
   color: #2b2220;
   background: #fffaf2;
 }
-.shopHeading .search > input::placeholder {
+.searchPanel .search > input::placeholder {
   color: #6a5c54;
   opacity: 1;
 }
@@ -88,43 +86,71 @@
 }
 
 .catalog {
-  background: #fff;
-  padding: clamp(20px, 2.7vw, 38px) 4% clamp(48px, 7vw, 85px);
-  scroll-margin-top: 1.5rem;
+  --catalog-gutter: clamp(0.9rem, 2.25vw, 2.5rem);
+  background: #faf8f3 url("/assets/matcha-paper-grain.png");
+  padding: 0 var(--catalog-gutter) clamp(40px, 7vw, 92px);
+  scroll-margin-top: 1rem;
 }
 .catalogInner {
-  max-width: 1360px;
+  max-width: 1540px;
   margin: auto;
 }
 .catalogHeading {
   display: flex;
-  align-items: baseline;
+  align-items: center;
   justify-content: space-between;
-  gap: 1rem;
+  flex-wrap: wrap;
+  gap: 0 1.25rem;
+  min-height: 70px;
+  border-bottom: 1px solid var(--room-line);
 }
-.catalogHeading h2 {
-  font-size: clamp(2.1rem, 4.6vw, 3.9rem);
+.catalog .catalogHeading h1 {
+  font-size: clamp(1.9rem, 3vw, 3.2rem);
+  line-height: 1;
+  color: var(--kairos-red);
 }
-.count,
-.demo {
+.tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 1.3rem;
+}
+.tools :is(button, a, summary) {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   font-size: 0.875rem;
-  margin: 0.65rem 0;
 }
-.demo {
-  margin-bottom: 1.4rem;
+.tools :is(button, a, summary):hover {
+  color: var(--kairos-red);
+  text-decoration: underline;
+  text-underline-offset: 0.24em;
 }
 .catalogHeading .filters {
   position: relative;
-  flex-shrink: 0;
-  z-index: 1;
+  z-index: 2;
   border: 0;
   padding: 0;
 }
-.filters summary {
-  cursor: pointer;
-  min-height: 44px;
-  padding: 0.65rem 0 0.65rem 0.75rem;
-  font-size: 0.83rem;
+.filters summary::after {
+  content: "+";
+  margin-left: 0.45em;
+}
+.filters[open] summary::after {
+  content: "−";
+}
+.searchPanel {
+  padding-top: 0.85rem;
+}
+.count,
+.demo {
+  font-size: 0.8125rem;
+}
+.count {
+  margin-block: 0.65rem;
+}
+.demo {
+  margin-top: 1.75rem;
 }
 .filterPanel {
   position: absolute;
@@ -176,24 +202,40 @@
 }
 .grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: clamp(15px, 3vw, 48px);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2.25rem clamp(0.8rem, 1.3vw, 1.5rem);
   align-items: start;
-  margin-top: 1.65rem;
 }
-.grid :global(.product-frame) {
-  aspect-ratio: 3 / 4;
+.catalog .grid :global(.product-frame) {
+  aspect-ratio: 4 / 4.65;
+  border: 0;
 }
-.grid :global(.product-meta) {
-  margin-top: 0.72rem;
+.catalog .grid :global(.product-frame .k-image) {
+  position: absolute;
+  inset: 0;
+  min-height: 0;
+}
+.catalog .grid :global(.product-meta) {
+  margin: 0.6rem 0 0.2rem;
   flex-wrap: wrap;
-  row-gap: 0.3rem;
+  gap: 0.15rem 0.6rem;
 }
-.grid :global(.k-product h3) {
-  font-size: clamp(1.15rem, 2.5vw, 2rem);
+.catalog .grid :global(.k-product h3) {
+  font-size: clamp(1.4rem, 2.3vw, 2.25rem);
 }
-.grid :global(.k-product:hover h3) {
+.catalog .grid :global(.k-product > p) {
+  margin-top: 0.3rem;
+}
+.catalog .grid :global(.k-product:hover h3) {
   color: var(--kairos-red);
+}
+.catalog .grid :global(.k-product img) {
+  transition: transform 0.45s ease;
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .catalog .grid :global(.k-product:hover img) {
+    transform: scale(1.045);
+  }
 }
 .feature {
   grid-column: span 2;
@@ -210,35 +252,39 @@
   height: auto;
   min-height: 0;
 }
-@media (max-width: 760px) {
-  .grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    row-gap: 1.8rem;
-  }
+.roomHeading {
+  display: grid;
+  justify-items: center;
+  gap: 0.6rem;
+  padding-top: 1.3rem;
 }
-
-.shopHeading {
-  padding-block: clamp(1.25rem, 3vw, 2.4rem) 0.85rem;
-}
-.shopHeading h1 {
-  font-size: clamp(2.8rem, 6vw, 5rem);
-}
-.shopHeading .search > input {
-  font-size: 1rem;
-}
-.shopLinks {
+.roomHeading nav {
   display: flex;
   flex-wrap: wrap;
-  column-gap: 1.3rem;
-  margin-top: 0.35rem;
+  justify-content: center;
+  column-gap: 1.5rem;
 }
-.shopLinks a {
-  display: inline-grid;
+.roomHeading a {
+  display: inline-flex;
   align-items: center;
   min-height: 44px;
-  color: var(--kairos-red);
   font-size: 0.875rem;
-  font-weight: 650;
   text-decoration: underline;
-  text-underline-offset: 0.2em;
+  text-underline-offset: 0.25em;
+}
+@media (max-width: 760px) {
+  .catalogHeading {
+    display: block;
+    padding-top: 0.9rem;
+  }
+  .tools {
+    gap: 0 clamp(0.6rem, 3vw, 1.3rem);
+  }
+  .filters {
+    margin-left: auto;
+  }
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 1.4rem;
+  }
 }

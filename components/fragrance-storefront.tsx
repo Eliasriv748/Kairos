@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useId, useState, type ReactNode } from "react";
+import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { type Brand, type Item, productPrice } from "@/lib/catalog";
 import type { FragranceFeature } from "@/lib/content";
 import { ImageSlot, ProductCard } from "./store";
@@ -10,7 +10,7 @@ import styles from "./fragrance-storefront.module.css";
 const searchable = (text: string) =>
   text.normalize("NFKD").replace(/\p{M}/gu, "").toLocaleLowerCase();
 
-export function FragranceSearch({
+function FragranceSearch({
   brands,
   products,
 }: {
@@ -19,6 +19,10 @@ export function FragranceSearch({
 }) {
   const [query, setQuery] = useState("");
   const id = useId();
+  const field = useRef<HTMLInputElement>(null);
+  useEffect(() => {
+    field.current?.focus();
+  }, []);
   const term = searchable(query.trim());
   const houses = term
     ? brands
@@ -42,6 +46,7 @@ export function FragranceSearch({
       aria-label="Fragrance search"
       onKeyDown={(event) => {
         if (event.key === "Escape" && query) {
+          event.preventDefault();
           setQuery("");
           event.currentTarget.querySelector("input")?.focus();
         }
@@ -52,6 +57,7 @@ export function FragranceSearch({
       </label>
       <input
         id={id}
+        ref={field}
         type="search"
         value={query}
         placeholder="Search houses and perfumes"
@@ -150,6 +156,9 @@ export function FragranceCatalog({
   features: FragranceFeature[];
 }) {
   const [filters, setFilters] = useState(emptyFilters);
+  const [searchOpen, setSearchOpen] = useState(false);
+  const searchToggle = useRef<HTMLButtonElement>(null);
+  const searchId = useId();
   const active = Object.values(filters).filter(Boolean).length;
   const min = filters.min === "" ? 0 : Math.round(Number(filters.min) * 100);
   const max =
@@ -201,101 +210,129 @@ export function FragranceCatalog({
     >
       <div className={styles.catalogInner}>
         <div className={styles.catalogHeading}>
-          <h2 id="fragrance-catalog-title">All fragrances</h2>
-          <details className={styles.filters}>
-            <summary>Filters{active > 0 ? ` (${active})` : ""}</summary>
-            <div className={styles.filterPanel}>
-              <label>
-                House
-                <select
-                  aria-label="House"
-                  value={filters.brand}
-                  onChange={(event) =>
-                    setFilters({ ...filters, brand: event.target.value })
-                  }
-                >
-                  <option value="">All houses</option>
-                  {options(products.map((product) => product.brand)).map(
-                    (brand) => (
-                      <option key={brand}>{brand}</option>
-                    ),
-                  )}
-                </select>
-              </label>
-              <label>
-                Scent family
-                <select
-                  aria-label="Scent family"
-                  value={filters.family}
-                  onChange={(event) =>
-                    setFilters({ ...filters, family: event.target.value })
-                  }
-                >
-                  <option value="">All families</option>
-                  {options(products.map((product) => product.family)).map(
-                    (family) => (
-                      <option key={family}>{family}</option>
-                    ),
-                  )}
-                </select>
-              </label>
-              <fieldset className={styles.price}>
-                <legend>Price (USD)</legend>
+          <h1 id="fragrance-catalog-title">Fragrance</h1>
+          <div className={styles.tools}>
+            <button
+              ref={searchToggle}
+              type="button"
+              className={styles.searchToggle}
+              aria-expanded={searchOpen}
+              aria-controls={searchId}
+              onClick={() => setSearchOpen(!searchOpen)}
+            >
+              {searchOpen ? "Close search" : "Search"}
+            </button>
+            <a className={styles.bookcaseLink} href="#bookcase">
+              Fragrance bookcase
+            </a>
+            <details className={styles.filters}>
+              <summary>Filters{active > 0 ? ` (${active})` : ""}</summary>
+              <div className={styles.filterPanel}>
                 <label>
-                  Min
-                  <input
-                    type="number"
-                    min="0"
-                    step="0.01"
-                    value={filters.min}
+                  House
+                  <select
+                    aria-label="House"
+                    value={filters.brand}
                     onChange={(event) =>
-                      setFilters({ ...filters, min: event.target.value })
+                      setFilters({ ...filters, brand: event.target.value })
                     }
-                  />
+                  >
+                    <option value="">All houses</option>
+                    {options(products.map((product) => product.brand)).map(
+                      (brand) => (
+                        <option key={brand}>{brand}</option>
+                      ),
+                    )}
+                  </select>
                 </label>
                 <label>
-                  Max
-                  <input
-                    type="number"
-                    min="0"
-                    step="0.01"
-                    value={filters.max}
+                  Scent family
+                  <select
+                    aria-label="Scent family"
+                    value={filters.family}
                     onChange={(event) =>
-                      setFilters({ ...filters, max: event.target.value })
+                      setFilters({ ...filters, family: event.target.value })
                     }
-                  />
+                  >
+                    <option value="">All families</option>
+                    {options(products.map((product) => product.family)).map(
+                      (family) => (
+                        <option key={family}>{family}</option>
+                      ),
+                    )}
+                  </select>
                 </label>
-              </fieldset>
-              <label className={styles.stock}>
-                <input
-                  type="checkbox"
-                  checked={filters.available}
-                  onChange={(event) =>
-                    setFilters({ ...filters, available: event.target.checked })
-                  }
-                />{" "}
-                In stock only
-              </label>
-              {active > 0 && (
-                <button
-                  type="button"
-                  className={styles.reset}
-                  onClick={() => setFilters(emptyFilters)}
-                >
-                  Clear filters
-                </button>
-              )}
-            </div>
-          </details>
+                <fieldset className={styles.price}>
+                  <legend>Price (USD)</legend>
+                  <label>
+                    Min
+                    <input
+                      type="number"
+                      min="0"
+                      step="0.01"
+                      value={filters.min}
+                      onChange={(event) =>
+                        setFilters({ ...filters, min: event.target.value })
+                      }
+                    />
+                  </label>
+                  <label>
+                    Max
+                    <input
+                      type="number"
+                      min="0"
+                      step="0.01"
+                      value={filters.max}
+                      onChange={(event) =>
+                        setFilters({ ...filters, max: event.target.value })
+                      }
+                    />
+                  </label>
+                </fieldset>
+                <label className={styles.stock}>
+                  <input
+                    type="checkbox"
+                    checked={filters.available}
+                    onChange={(event) =>
+                      setFilters({
+                        ...filters,
+                        available: event.target.checked,
+                      })
+                    }
+                  />{" "}
+                  In stock only
+                </label>
+                {active > 0 && (
+                  <button
+                    type="button"
+                    className={styles.reset}
+                    onClick={() => setFilters(emptyFilters)}
+                  >
+                    Clear filters
+                  </button>
+                )}
+              </div>
+            </details>
+          </div>
+        </div>
+        <div
+          id={searchId}
+          hidden={!searchOpen}
+          className={styles.searchPanel}
+          onKeyDown={(event) => {
+            if (event.key === "Escape" && !event.defaultPrevented) {
+              setSearchOpen(false);
+              searchToggle.current?.focus();
+            }
+          }}
+        >
+          {searchOpen && (
+            <FragranceSearch brands={brands} products={products} />
+          )}
         </div>
         <p className={styles.count} aria-live="polite">
           {results.length} {results.length === 1 ? "perfume" : "perfumes"}
         </p>
-        {products.some((product) => product.demo) && (
-          <p className={styles.demo}>
-            Demo catalog. Product imagery and prices are illustrative.
-          </p>
-        )}
         {!results.length && (
           <p>
             {min > max
@@ -312,6 +349,11 @@ export function FragranceCatalog({
           ])}
           {featuresByPosition.get(results.length)}
         </div>
+        {products.some((product) => product.demo) && (
+          <p className={styles.demo}>
+            Preview collection. Product imagery and prices are illustrative.
+          </p>
+        )}
       </div>
     </section>
   );

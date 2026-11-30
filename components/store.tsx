@@ -281,11 +281,7 @@ export function ProductCard({
           }
           src={product.image}
           alt=""
-          sizes={
-            editorial
-              ? "(max-width: 760px) 48vw, (max-width: 1050px) 30vw, 23vw"
-              : undefined
-          }
+          sizes={editorial ? "(max-width: 760px) 48vw, 32vw" : undefined}
         />
         {!available && !product.demo && (
           <span className="product-badge">Sold out</span>

@@ -196,8 +196,15 @@ try {
       .click();
     await page.waitForURL(base + "/matcha");
     await page.getByRole("heading", { name: "Café menu" }).waitFor();
-    await page.getByRole("heading", { name: "Orange Miso Matcha" }).waitFor();
+    await page
+      .getByRole("heading", { name: "Orange Miso Matcha", level: 3 })
+      .waitFor();
     await page.getByRole("heading", { name: "Hojicha", exact: true }).waitFor();
+    await page
+      .getByRole("navigation", { name: "Drink categories" })
+      .getByRole("link", { name: "Hojicha" })
+      .click();
+    await page.waitForURL(base + "/matcha#drinks-2");
     await page.goto(base);
     await page
       .getByRole("link", { name: "Shop fragrance", exact: true })
@@ -236,6 +243,7 @@ try {
       .getByRole("link", { name: "Matcha & tea" })
       .waitFor();
     await page.keyboard.press("Escape");
+    await page.getByRole("button", { name: "Search", exact: true }).click();
     const fragranceSearch = page.getByRole("searchbox", {
       name: "Search houses and perfumes",
     });
